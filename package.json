@@ -1,0 +1,12 @@
+{
+  "name": "dinamize-copilot",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Ferramentas de desenvolvimento do Dinamize Copilot (sem dependências).",
+  "scripts": {
+    "test": "node --test tests/extension/*.test.mjs",
+    "validate": "python3 scripts/validate.py",
+    "build": "python3 scripts/build_dist.py"
+  }
+}

@@ -1,0 +1,15 @@
+# Build
+dist/
+*.zip
+!distribution/releases/.gitkeep
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+# Nunca versionar segredos
+.env
+.env.*
+*.pem
+*.key
+credentials*.json
+.claude/settings.local.json

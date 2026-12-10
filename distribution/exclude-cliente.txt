@@ -1,0 +1,5 @@
+# Arquivos do plugin que NÃO entram no pacote do cliente (caminhos relativos a plugins/dinamize/).
+# Motivo: contêm nomes de clientes/contas de teste, histórico interno de treinamento ou backlog interno.
+# Os arquivos continuam no repositório e no pacote interno.
+TRAINING_LOG.md
+backlog/backlog.md

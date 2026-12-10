@@ -1,0 +1,24 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: Conteúdo da extensão atualizado
+        run: python3 scripts/build_content.py && git diff --exit-code chrome-extension/data
+      - name: Validação do repositório
+        run: python3 scripts/validate.py
+      - name: Testes da extensão
+        run: npm test
+      - name: Validação oficial do plugin e marketplace
+        run: npx --yes @anthropic-ai/claude-code plugin validate .

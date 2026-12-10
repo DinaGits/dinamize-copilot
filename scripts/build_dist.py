@@ -1,0 +1,49 @@
+#!/usr/bin/env python3
+"""Gera os pacotes de distribuição em dist/.
+
+- dinamize-copilot-interno-vX.zip  : plugin completo (time Dinamize)
+- dinamize-copilot-cliente-vX.zip  : plugin sem os arquivos de distribution/exclude-cliente.txt
+- dinamize-copilot-chrome-vX.zip   : extensão pronta para "Carregar sem compactação" ou Chrome Web Store
+- SHA256SUMS.txt
+"""
+import hashlib, json, pathlib, subprocess, sys, zipfile
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+PLUGIN, EXT, DIST = ROOT / "plugins" / "dinamize", ROOT / "chrome-extension", ROOT / "dist"
+
+STUB = ("# Arquivo interno não distribuído\n\n"
+        "Este arquivo existe apenas no pacote interno da Dinamize. No pacote do cliente, registre "
+        "aprendizados e o ponto de parada na memória operacional (pasta `AGENTE_DINAMIZE`, ver "
+        "`skills/dinamize-copilot/references/00-memoria-operacional.md`) ou informe o CS Dinamize.\n")
+
+def is_hidden(rel: str) -> bool:
+    return any(part.startswith(".") and part != ".claude-plugin" for part in rel.split("/"))
+
+def zipdir(src: pathlib.Path, out: pathlib.Path, skip=frozenset(), stub=False):
+    with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
+        for p in sorted(src.rglob("*")):
+            rel = p.relative_to(src).as_posix()
+            if p.is_dir() or is_hidden(rel):
+                continue
+            if rel in skip:
+                if stub and rel.endswith(".md"):
+                    z.writestr(rel, STUB)  # mantém o caminho para não quebrar referências
+                continue
+            z.write(p, rel)
+
+def main() -> int:
+    subprocess.run([sys.executable, str(ROOT / "scripts" / "build_content.py")], check=True)
+    v = json.loads((PLUGIN / ".claude-plugin" / "plugin.json").read_text())["version"]
+    DIST.mkdir(exist_ok=True)
+    skip = {l.strip() for l in (ROOT / "distribution" / "exclude-cliente.txt").read_text().splitlines() if l.strip() and not l.startswith("#")}
+    outs = [DIST / f"dinamize-copilot-interno-v{v}.zip", DIST / f"dinamize-copilot-cliente-v{v}.zip", DIST / f"dinamize-copilot-chrome-v{v}.zip"]
+    zipdir(PLUGIN, outs[0])
+    zipdir(PLUGIN, outs[1], skip, stub=True)
+    zipdir(EXT, outs[2], {"README.md"})
+    sums = "".join(f"{hashlib.sha256(o.read_bytes()).hexdigest()}  {o.name}\n" for o in outs)
+    (DIST / "SHA256SUMS.txt").write_text(sums)
+    print(sums)
+    return 0
+
+if __name__ == "__main__":
+    sys.exit(main())
