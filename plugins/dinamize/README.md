@@ -31,3 +31,8 @@ v0.2.0, não homologada em conta real; as skills novas reaproveitam as referênc
 
 ## v0.3.0 — Agente sênior (10/12/2026)
 Base de conhecimento modular na raiz (`KNOWLEDGE_INDEX.md` é o ponto de entrada), matriz de competências (`CAPABILITIES.md`), log de treinamento, playbooks de ciclo de vida, cenários por segmento, casos de teste e backlog. Skills novas: `dinamize-estrategia-crm` e `dinamize-diagnostico`. Nada das versões anteriores foi removido.
+
+## Instalação (Dinamize Copilot 0.1.0)
+- Claude (web, desktop, Cowork): Personalizar → Plugins → Adicionar → Enviar plugin (zip da Release).
+- Claude Code: `/plugin install dinamize-copilot --marketplace DinaGits/dinamize-copilot` (requer acesso ao repositório privado).
+- Repositório e documentação: `DinaGits/dinamize-copilot` (`docs/deployment.md`).

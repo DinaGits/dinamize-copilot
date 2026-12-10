@@ -64,3 +64,8 @@ Ver histórico original do plugin (referências 00–13 e skills de execução).
 ## 0.3.11 — 10/12/2026
 - `knowledge/segmentacao-e-dados.md`: seções de importação por arquivo (3 passos, início imediato no passo 3) e detalhes do construtor de segmentação (operadores por tipo, degraus de "dias atrás", combinar salva o filtro).
 - `TRAINING_LOG.md`: Sessão 11. Nada removido.
+
+## Dinamize Copilot 0.1.0 — 10/12/2026 (primeira versão distribuível)
+- Plugin renomeado para distribuição: `name` = `dinamize-copilot`, `displayName` = "Dinamize Copilot", `version` = 0.1.0. Conteúdo idêntico ao build interno Nexos.jr 0.3.11 (todas as skills, referências 00–13, knowledge, playbooks, cenários, templates, testes e backlog).
+- Passa a ser versionado no repositório `dinamize-copilot` (pasta `plugins/dinamize/`), com marketplace em `.claude-plugin/marketplace.json`.
+- Removido: nada.
