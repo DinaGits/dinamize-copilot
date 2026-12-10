@@ -1,0 +1,66 @@
+# CHANGELOG
+
+## 0.3.0 — 10/12/2026
+### Adicionado
+- Base de conhecimento modular: `AGENTS.md`, `KNOWLEDGE_INDEX.md`, `CAPABILITIES.md`, `TRAINING_LOG.md`, `GLOSSARY.md`, `knowledge/`, `playbooks/`, `scenarios/`, `templates/`, `tests/`, `backlog/`.
+- Skill `dinamize-estrategia-crm` (objetivo de negócio → plano operacional).
+- Skill `dinamize-diagnostico` (diagnóstico de conta com template).
+- Achado validado de repique (L1) e regra Pausar → Salvar anexados às referências 05, 06 e 13.
+
+### Alterado
+- Roteamento do `dinamize-copilot` e do `dinamize-nexos-jr` passa a apontar para a base nova (linhas adicionadas, nada removido).
+- README: seção da versão 0.3.0 adicionada.
+
+### Removido
+- Nada.
+
+## 0.2.2 e anteriores
+Ver histórico original do plugin (referências 00–13 e skills de execução).
+
+## 0.3.1 — 10/12/2026
+- Adicionado `templates/email-boas-vindas.html` e resultados dos testes de modelo, envio agendado, repique, filtro de exclusão, A/B e WhatsApp em `knowledge/`.
+- Matriz de competências atualizada (repique 4, modelos de e-mail 4). Nada removido.
+
+## 0.3.2
+- Procedimento validado: e-mail do Dinamize Studio (E-mail Factory) → modelo Dinamize via "Em branco (com código fonte)".
+
+## 0.3.3
+- Novo `knowledge/dinamize-studio.md`: guia completo do Dinamize Studio (primeiro acesso e já configurado) e importação do HTML como modelo.
+- `dinamize-email-campanhas` passa a chamar o Studio para gerar HTML de e-mail.
+
+## 0.3.4 — 10/12/2026
+### Adicionado
+- `knowledge/relatorios-extracao-analise.md`: mapa dos Relatórios (E-mail, Consolidado, Consumo, Envio de relatório), abas do detalhe do envio, método de extração e de análise.
+- `knowledge/email-perfeito-por-cliente.md`: banners com IA no Studio (5 passos + variação), limites (vitrine só upload, banner secundário sem campo de link, "R$" vazio), acabamento no CKEditor e checklist final.
+- Seção 10 em `knowledge/dinamize-studio.md` (Criar banner com IA).
+- Roteamento para os novos arquivos em `dinamize-relatorios-crm` e `dinamize-email-campanhas`.
+### Alterado
+- Versão 0.3.4. Nada removido.
+
+## 0.3.5 — 10/12/2026
+- Novo `knowledge/popups-cupom-fluxo-conversao.md`: editor de pop-ups, duplicar para outro site, cupom fictício, fluxo de Conversão por formulário, renomear fluxo e contorno para colar HTML no CKEditor.
+- Adicionado ao `TRAINING_LOG.md` (Sessão 6), ao `KNOWLEDGE_INDEX.md`, a `knowledge/fluxos-automacao.md`, a `knowledge/erros-e-limitacoes.md` e à skill `dinamize-popup-incrivel`.
+- Nova diretriz: testes no site scriptlari.dinamizeweb.com.br e com cupons fictícios. Nada removido.
+
+## 0.3.6 — 10/12/2026
+- Novo `knowledge/landing-pages.md`: criar landing page no editor padrão, modelos, edição de blocos, bloco Formulário (lista, campos obrigatórios, decisão de atualização), Data de término obrigatória, salvar sem publicar.
+- Adicionado ao `TRAINING_LOG.md` (Sessão 7), ao `KNOWLEDGE_INDEX.md`, à referência `09-captacao-sites.md` (aprendizados validados) e à `13-fontes-e-lacunas.md` (lacunas). Nada removido.
+
+## 0.3.7 — 10/12/2026
+- Diretriz do usuário: landing pages sempre no editor **Dinamize Builder**. Registrada em `knowledge/landing-pages.md`, na skill `dinamize-automacoes-captacao`, na referência `09-captacao-sites.md` e no `TRAINING_LOG.md`. Nada removido.
+
+## 0.3.8 — 10/12/2026
+- `knowledge/landing-pages.md`: nova seção "Dinamize Builder" (conversão irreversível → duplicar antes; rascunho automático; abas e barra; Configurações do documento com CSS/JS global; Código customizado; arrastar blocos; Identificador como id/âncora; salvar sem publicar; lacunas).
+- `TRAINING_LOG.md`: Sessão 8. Nada removido.
+
+## 0.3.9 — 10/12/2026
+- `knowledge/segmentacao-e-dados.md`: seção "Campos da lista e agrupadores" (tipos do help com limites, procedimento validado, dropdown de Tipo por coordenada, aviso do Numérico, tipo não editável).
+- `TRAINING_LOG.md`: Sessão 9. Nada removido.
+
+## 0.3.10 — 10/12/2026
+- `knowledge/relatorios-extracao-analise.md` §10: descanso de contatos com softbounce via Relatório > ERROS > Atualização cadastral (Data de descanso).
+- `TRAINING_LOG.md`: Sessão 10. Nada removido.
+
+## 0.3.11 — 10/12/2026
+- `knowledge/segmentacao-e-dados.md`: seções de importação por arquivo (3 passos, início imediato no passo 3) e detalhes do construtor de segmentação (operadores por tipo, degraus de "dias atrás", combinar salva o filtro).
+- `TRAINING_LOG.md`: Sessão 11. Nada removido.

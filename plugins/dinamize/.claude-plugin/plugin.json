@@ -1,0 +1,16 @@
+{
+  "name": "dinamize-nexos-jr",
+  "version": "0.3.11",
+  "description": "Nexos.jr: copiloto sênior de Marketing e CRM que guia o time de CS por um menu navegável, opera a Dinamize de forma autônoma pelo Claude in Chrome e mantém memória operacional persistente no Google Drive (AGENTE_DINAMIZE).",
+  "author": {
+    "name": "Vinicius Alves - Dinamize"
+  },
+  "keywords": [
+    "dinamize",
+    "crm",
+    "marketing",
+    "copiloto",
+    "nexos"
+  ],
+  "displayName": "Dinamize Copilot V2"
+}
