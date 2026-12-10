@@ -1,0 +1,541 @@
+{
+  "schema": 1,
+  "categories": [
+    "Marketing",
+    "CRM",
+    "E-commerce",
+    "Automação",
+    "Campanhas",
+    "Segmentação",
+    "Relatórios",
+    "Estratégia",
+    "Configuração",
+    "Aprendizado",
+    "Solução de problemas",
+    "Atendimento"
+  ],
+  "commands": [
+    {
+      "id": "menu-nexos",
+      "nome": "Abrir o menu Nexos",
+      "categoria": "Aprendizado",
+      "descricao": "Mostra o menu do copiloto e direciona para a skill certa.",
+      "objetivo": "Descobrir o que o copiloto faz.",
+      "prompt": "Nexos, abrir menu Dinamize.",
+      "skills": [
+        "dinamize-nexos-jr"
+      ],
+      "prerequisitos": [
+        "Plugin Dinamize Copilot instalado no Claude"
+      ],
+      "nivel": 1,
+      "confirmacao": "Não",
+      "contexto": [
+        "*"
+      ],
+      "evidencia": "VP"
+    },
+    {
+      "id": "tela-explicar",
+      "nome": "Explicar esta tela",
+      "categoria": "Aprendizado",
+      "descricao": "Explica para que serve a tela atual e o que cada área faz.",
+      "objetivo": "Entender a funcionalidade antes de mexer.",
+      "prompt": "Estou na tela \"{tela}\" ({modulo}) da Dinamize. Explique para que ela serve, o que cada área faz, os cuidados e os próximos passos recomendados. Só leitura: não altere nada.",
+      "skills": [
+        "dinamize-copilot"
+      ],
+      "prerequisitos": [
+        "Claude in Chrome conectado, para ler a tela"
+      ],
+      "nivel": 1,
+      "confirmacao": "Não",
+      "contexto": [
+        "*"
+      ],
+      "evidencia": "VP"
+    },
+    {
+      "id": "campos-orientar",
+      "nome": "Orientar o preenchimento",
+      "categoria": "Aprendizado",
+      "descricao": "Explica campo a campo o que preencher e o impacto de cada opção.",
+      "objetivo": "Preencher corretamente na primeira vez.",
+      "prompt": "Na tela \"{tela}\" da Dinamize, me oriente campo a campo: o que preencher, opções recomendadas e o impacto de cada escolha. Não salve nada; eu preencho.",
+      "skills": [
+        "dinamize-copilot"
+      ],
+      "prerequisitos": [],
+      "nivel": 1,
+      "confirmacao": "Não",
+      "contexto": [
+        "segmentacao-nova",
+        "importacao",
+        "modelo-novo",
+        "score",
+        "*"
+      ],
+      "evidencia": "VP"
+    },
+    {
+      "id": "erros-identificar",
+      "nome": "Identificar erros de configuração",
+      "categoria": "Solução de problemas",
+      "descricao": "Compara a configuração atual com erros e limitações conhecidos.",
+      "objetivo": "Encontrar o que está impedindo o resultado.",
+      "prompt": "Analise a tela \"{tela}\" da Dinamize e identifique possíveis erros de configuração, comparando com os erros e limitações conhecidos (knowledge/erros-e-limitacoes.md). Não altere nada; liste o problema, a evidência e a correção sugerida.",
+      "skills": [
+        "dinamize-diagnostico",
+        "dinamize-copilot"
+      ],
+      "prerequisitos": [],
+      "nivel": 1,
+      "confirmacao": "Não",
+      "contexto": [
+        "*"
+      ],
+      "evidencia": "VP"
+    },
+    {
+      "id": "base-avaliar",
+      "nome": "Avaliar minha base de contatos",
+      "categoria": "CRM",
+      "descricao": "Diagnóstico somente leitura: temperatura, captação, dados de compra, envios e bloqueios.",
+      "objetivo": "Saber a saúde da base e os 3 próximos passos.",
+      "prompt": "Faça um diagnóstico somente leitura da minha conta Dinamize (lista principal): temperatura da base, captação, dados de compra, envios recentes, automações e bloqueios. Entregue com contagens agregadas e os 3 próximos passos priorizados.",
+      "skills": [
+        "dinamize-diagnostico"
+      ],
+      "prerequisitos": [
+        "Saber qual é a lista principal"
+      ],
+      "nivel": 1,
+      "confirmacao": "Não",
+      "contexto": [
+        "dashboard",
+        "segmentacao",
+        "conversoes",
+        "*"
+      ],
+      "evidencia": "VP"
+    },
+    {
+      "id": "segmentacao-criar",
+      "nome": "Criar uma segmentação",
+      "categoria": "Segmentação",
+      "descricao": "Monta um filtro salvo com os rótulos reais da interface e confere a contagem.",
+      "objetivo": "Ter o público certo para envios e fluxos.",
+      "prompt": "Crie na Dinamize uma segmentação para: [descreva o público]. Antes, verifique se já existe filtro equivalente. Salve com nome claro e me diga a contagem de contatos aptos.",
+      "skills": [
+        "dinamize-contatos-segmentacao"
+      ],
+      "prerequisitos": [
+        "Lista definida"
+      ],
+      "nivel": 2,
+      "confirmacao": "Só se for editar filtro existente em uso",
+      "contexto": [
+        "segmentacao",
+        "segmentacao-nova"
+      ],
+      "evidencia": "VP"
+    },
+    {
+      "id": "contatos-quentes",
+      "nome": "Separar contatos quentes",
+      "categoria": "Segmentação",
+      "descricao": "Usa a classificação nativa Temperatura → Quentes.",
+      "objetivo": "Falar com quem engaja (90 dias).",
+      "prompt": "Na Dinamize, crie (ou reaproveite) a segmentação de contatos quentes pela classificação nativa Temperatura → Quentes na lista [nome da lista] e me informe a contagem por temperatura (quentes, mornos, frios).",
+      "skills": [
+        "dinamize-contatos-segmentacao"
+      ],
+      "prerequisitos": [],
+      "nivel": 2,
+      "confirmacao": "Não",
+      "contexto": [
+        "segmentacao",
+        "segmentacao-nova"
+      ],
+      "evidencia": "VP"
+    },
+    {
+      "id": "email-criar-campanha",
+      "nome": "Criar uma campanha de e-mail",
+      "categoria": "Campanhas",
+      "descricao": "Prepara o envio em rascunho, com revisão pré-disparo; agendamento só com aprovação.",
+      "objetivo": "Colocar uma campanha de e-mail de pé com segurança.",
+      "prompt": "Crie na Dinamize um envio de e-mail para [objetivo/oferta], público [segmentação], data sugerida [data]. Reaproveite modelo existente, deixe em rascunho, rode a revisão pré-disparo e me peça aprovação com o resumo completo antes de agendar.",
+      "skills": [
+        "dinamize-email-campanhas"
+      ],
+      "prerequisitos": [
+        "Modelo de e-mail ou conteúdo",
+        "Domínio de envio validado"
+      ],
+      "nivel": 4,
+      "confirmacao": "Sim — antes de agendar/enviar",
+      "contexto": [
+        "envio-email",
+        "campanhas"
+      ],
+      "evidencia": "VP"
+    },
+    {
+      "id": "email-studio",
+      "nome": "Criar e-mail no Dinamize Studio",
+      "categoria": "Marketing",
+      "descricao": "Gera o HTML no Studio e importa como modelo na Dinamize.",
+      "objetivo": "Ter um e-mail bonito e reutilizável.",
+      "prompt": "Crie um e-mail de [objetivo] para a marca [nome/site] no Dinamize Studio e importe como modelo na Dinamize (Em branco com código fonte). Troque textos fictícios por fatos da marca e liste as pendências.",
+      "skills": [
+        "dinamize-email-campanhas"
+      ],
+      "prerequisitos": [
+        "Acesso ao Dinamize Studio"
+      ],
+      "nivel": 2,
+      "confirmacao": "Não (não envia nada)",
+      "contexto": [
+        "studio",
+        "modelo-novo",
+        "envio-email"
+      ],
+      "evidencia": "VP"
+    },
+    {
+      "id": "whatsapp-campanha",
+      "nome": "Criar uma campanha de WhatsApp",
+      "categoria": "Campanhas",
+      "descricao": "Prepara envio pontual de WhatsApp; depende de modelo aprovado pela Meta.",
+      "objetivo": "Comunicar por WhatsApp com consentimento.",
+      "prompt": "Prepare na Dinamize uma campanha de WhatsApp para [objetivo], público [segmentação]. Verifique se há modelo aprovado e consentimento do canal; deixe pronto e me peça aprovação antes de disparar.",
+      "skills": [
+        "dinamize-automacoes-captacao"
+      ],
+      "prerequisitos": [
+        "WhatsApp Business configurado",
+        "Modelo aprovado pela Meta"
+      ],
+      "nivel": 4,
+      "confirmacao": "Sim — antes de disparar",
+      "contexto": [
+        "envio-whatsapp"
+      ],
+      "evidencia": "PV"
+    },
+    {
+      "id": "repique",
+      "nome": "Montar repique (reenvio para quem não abriu)",
+      "categoria": "Campanhas",
+      "descricao": "Cria o fluxo de repique vinculado ao envio original, pausado.",
+      "objetivo": "Recuperar aberturas sem duplicar envio.",
+      "prompt": "Monte um repique na Dinamize para o envio [nome do envio original], para quem não visualizou após [2 dias]. O envio original precisa estar agendado e ainda não disparado. Deixe o fluxo pausado e me peça aprovação para ativar.",
+      "skills": [
+        "dinamize-email-campanhas",
+        "dinamize-copilot"
+      ],
+      "prerequisitos": [
+        "Envio original agendado e não disparado"
+      ],
+      "nivel": 4,
+      "confirmacao": "Sim — para ativar o fluxo",
+      "contexto": [
+        "envio-email",
+        "fluxo-novo",
+        "fluxos"
+      ],
+      "evidencia": "VP"
+    },
+    {
+      "id": "automacao-configurar",
+      "nome": "Configurar uma automação",
+      "categoria": "Automação",
+      "descricao": "Monta fluxo (gatilho, espera, ação) em rascunho pausado.",
+      "objetivo": "Automatizar uma etapa do relacionamento.",
+      "prompt": "Configure na Dinamize um fluxo de automação para [objetivo], gatilho [ex.: entrada de novos contatos], ações [ex.: e-mail de boas-vindas]. Verifique fluxos existentes para não duplicar, salve PAUSADO (Pausar → Salvar) e me peça aprovação antes de ativar.",
+      "skills": [
+        "dinamize-automacoes-captacao"
+      ],
+      "prerequisitos": [
+        "Lista definida",
+        "E-mail/modelo da ação"
+      ],
+      "nivel": 4,
+      "confirmacao": "Sim — para ativar",
+      "contexto": [
+        "fluxo-novo",
+        "fluxos",
+        "ia-assistente-fluxo"
+      ],
+      "evidencia": "VP"
+    },
+    {
+      "id": "carrinho-abandonado",
+      "nome": "Configurar abandono de carrinho",
+      "categoria": "E-commerce",
+      "descricao": "Fluxo de carrinho abandonado; depende de lead tracking/captura de compras.",
+      "objetivo": "Recuperar vendas perdidas no checkout.",
+      "prompt": "Verifique se minha conta Dinamize tem lead tracking/captura de compras ativa. Se tiver, monte o fluxo de carrinho abandonado (modelo Carrinho abandonado) pausado, com sequência sugerida pelo playbook de abandono, e me peça aprovação para ativar. Se não tiver, explique o que falta.",
+      "skills": [
+        "dinamize-automacoes-captacao",
+        "dinamize-estrategia-crm"
+      ],
+      "prerequisitos": [
+        "Script de lead tracking no site",
+        "Captura de compras ativa"
+      ],
+      "nivel": 4,
+      "confirmacao": "Sim — para ativar",
+      "contexto": [
+        "fluxo-novo",
+        "fluxos"
+      ],
+      "evidencia": "DO+PV"
+    },
+    {
+      "id": "recompra-oportunidades",
+      "nome": "Identificar oportunidades de recompra",
+      "categoria": "E-commerce",
+      "descricao": "Plano de recompra com base no ciclo do produto e nos dados de compra disponíveis.",
+      "objetivo": "Aumentar a recompra.",
+      "prompt": "Identifique oportunidades de recompra na minha conta Dinamize: verifique se há dados de compra (Data da última compra, RFM) e monte um plano de recompra com público, gatilho (Verificação diária), intervalo e métricas, seguindo o playbook de pós-compra. Não ative nada.",
+      "skills": [
+        "dinamize-estrategia-crm"
+      ],
+      "prerequisitos": [
+        "Dados de compra (lead tracking ou importação)"
+      ],
+      "nivel": 2,
+      "confirmacao": "Não (só plano)",
+      "contexto": [
+        "segmentacao-rfm",
+        "fluxo-novo",
+        "dashboard"
+      ],
+      "evidencia": "DO+PV"
+    },
+    {
+      "id": "recuperacao-clientes",
+      "nome": "Criar estratégia de recuperação de clientes",
+      "categoria": "CRM",
+      "descricao": "Reativação de inativos sem confundir com temperatura.",
+      "objetivo": "Trazer de volta quem parou de comprar ou engajar.",
+      "prompt": "Monte uma estratégia de recuperação de clientes inativos na Dinamize para [segmento da loja]: critério de inatividade, público, sequência, oferta autorizada, frequência e métricas, conforme o playbook de reativação. Entregue o plano; execução só em rascunho.",
+      "skills": [
+        "dinamize-estrategia-crm"
+      ],
+      "prerequisitos": [],
+      "nivel": 2,
+      "confirmacao": "Não (só plano)",
+      "contexto": [
+        "segmentacao",
+        "dashboard",
+        "*"
+      ],
+      "evidencia": "VP"
+    },
+    {
+      "id": "estrategia-crm",
+      "nome": "Criar uma estratégia de CRM",
+      "categoria": "Estratégia",
+      "descricao": "Transforma um objetivo de negócio em plano operacional na Dinamize.",
+      "objetivo": "Ter uma régua de relacionamento coerente.",
+      "prompt": "Quero [objetivo de negócio, ex.: aumentar recompra em 90 dias]. Monte um plano de CRM na Dinamize com público, recurso, gatilho, sequência e métricas, indicando o nível de evidência de cada parte.",
+      "skills": [
+        "dinamize-estrategia-crm"
+      ],
+      "prerequisitos": [
+        "Segmento da loja e prazo"
+      ],
+      "nivel": 2,
+      "confirmacao": "Não (só plano)",
+      "contexto": [
+        "dashboard",
+        "*"
+      ],
+      "evidencia": "VP"
+    },
+    {
+      "id": "calendario-sazonal",
+      "nome": "Planejar campanhas sazonais",
+      "categoria": "Estratégia",
+      "descricao": "Calendário de campanhas por data comercial.",
+      "objetivo": "Planejar o mês/trimestre.",
+      "prompt": "Monte um calendário de campanhas para [período] para minha loja de [segmento] na Dinamize: datas comerciais, público, canal, peça e métrica, usando o template de plano de campanha.",
+      "skills": [
+        "dinamize-estrategia-crm"
+      ],
+      "prerequisitos": [],
+      "nivel": 2,
+      "confirmacao": "Não",
+      "contexto": [
+        "ia-calendario",
+        "dashboard",
+        "*"
+      ],
+      "evidencia": "VP"
+    },
+    {
+      "id": "resultados-analisar",
+      "nome": "Analisar resultados",
+      "categoria": "Relatórios",
+      "descricao": "Lê relatórios e entrega análise com taxas sobre entregues e 3 recomendações.",
+      "objetivo": "Saber o que funcionou e o que melhorar.",
+      "prompt": "Analise os resultados dos meus envios da Dinamize em [período]: entregas, aberturas, cliques, descadastros, bounces e spam, comparados com a média da conta. Marque o que é dado e o que é hipótese e traga 3 recomendações. Não exporte nada.",
+      "skills": [
+        "dinamize-relatorios-crm"
+      ],
+      "prerequisitos": [],
+      "nivel": 1,
+      "confirmacao": "Não (exportação exigiria)",
+      "contexto": [
+        "relatorio-consolidado",
+        "relatorio-envio",
+        "relatorio-consumo",
+        "campanhas",
+        "dashboard"
+      ],
+      "evidencia": "VP"
+    },
+    {
+      "id": "campanhas-melhorar",
+      "nome": "Melhorar minhas campanhas",
+      "categoria": "Marketing",
+      "descricao": "Revisa assunto, público, frequência e conteúdo com base nos resultados.",
+      "objetivo": "Aumentar abertura e cliques.",
+      "prompt": "Revise minhas últimas campanhas de e-mail na Dinamize e proponha melhorias de assunto, pré-header, público, frequência e conteúdo, com base nos relatórios. Só leitura e proposta.",
+      "skills": [
+        "dinamize-relatorios-crm",
+        "dinamize-email-campanhas"
+      ],
+      "prerequisitos": [],
+      "nivel": 1,
+      "confirmacao": "Não",
+      "contexto": [
+        "envio-email",
+        "relatorio-consolidado",
+        "relatorio-envio"
+      ],
+      "evidencia": "VP"
+    },
+    {
+      "id": "automacoes-auditar",
+      "nome": "Auditar minhas automações",
+      "categoria": "Automação",
+      "descricao": "Lista fluxos ativos/pausados, gatilhos e riscos (duplicidade, antigos de carrinho).",
+      "objetivo": "Garantir que as automações fazem sentido.",
+      "prompt": "Audite os fluxos de automação da minha conta Dinamize: ativos, pausados, gatilhos, ações, sobreposições e fluxos antigos de carrinho/produto (anteriores a 04/12/2023). Não altere nada; entregue achados e recomendações.",
+      "skills": [
+        "dinamize-diagnostico",
+        "dinamize-automacoes-captacao"
+      ],
+      "prerequisitos": [],
+      "nivel": 1,
+      "confirmacao": "Não",
+      "contexto": [
+        "fluxos"
+      ],
+      "evidencia": "VP"
+    },
+    {
+      "id": "landing-page",
+      "nome": "Criar landing page (rascunho)",
+      "categoria": "Marketing",
+      "descricao": "Cria LP no Dinamize Builder e salva sem publicar.",
+      "objetivo": "Captar leads com página própria.",
+      "prompt": "Crie uma landing page na Dinamize para [objetivo], com formulário para a lista [lista] e data de término [data]. Use o Dinamize Builder, salve sem publicar e confira que está \"Não publicada\". Publicar só com minha aprovação.",
+      "skills": [
+        "dinamize-automacoes-captacao"
+      ],
+      "prerequisitos": [
+        "Lista de destino",
+        "Conteúdo/oferta"
+      ],
+      "nivel": 4,
+      "confirmacao": "Sim — para publicar",
+      "contexto": [
+        "landing-pages"
+      ],
+      "evidencia": "VP"
+    },
+    {
+      "id": "popup-roleta",
+      "nome": "Criar pop-up ou roleta (inativo)",
+      "categoria": "Marketing",
+      "descricao": "Cria pop-up visual a partir de até 6 perguntas, sempre inativo.",
+      "objetivo": "Captar contatos no site.",
+      "prompt": "Crie um pop-up (roleta ou outro formato) para o site [site] da marca [nome] no editor de pop-ups da Dinamize. Salve como inativo e não altere regras de exibição.",
+      "skills": [
+        "dinamize-popup-incrivel"
+      ],
+      "prerequisitos": [
+        "Site cadastrado na Dinamize"
+      ],
+      "nivel": 2,
+      "confirmacao": "Sim — para ativar (fora do escopo da skill)",
+      "contexto": [
+        "*"
+      ],
+      "evidencia": "VP"
+    },
+    {
+      "id": "importar-contatos",
+      "nome": "Importar contatos",
+      "categoria": "Configuração",
+      "descricao": "Importação por arquivo com validação de colunas e consentimento.",
+      "objetivo": "Trazer a base para a Dinamize.",
+      "prompt": "Quero importar contatos para a lista [lista] na Dinamize a partir do arquivo [nome]. Valide colunas, mapeamento e consentimento e me apresente o impacto antes do passo 3 (que inicia a importação na hora). Só importe com minha aprovação.",
+      "skills": [
+        "dinamize-contatos-segmentacao"
+      ],
+      "prerequisitos": [
+        "Arquivo com consentimento",
+        "Lista definida"
+      ],
+      "nivel": 4,
+      "confirmacao": "Sim — antes do passo 3",
+      "contexto": [
+        "importacao",
+        "importacao-historico"
+      ],
+      "evidencia": "VP"
+    },
+    {
+      "id": "softbounce-descanso",
+      "nome": "Colocar softbounces em descanso",
+      "categoria": "Solução de problemas",
+      "descricao": "Aplica Data de descanso a contatos com softbounce pelo relatório de erros.",
+      "objetivo": "Proteger a reputação de envio.",
+      "prompt": "No relatório do envio [nome] da Dinamize, identifique os contatos com softbounce (Conta indisponível, Caixa cheia) e me apresente a quantidade. Aplicar a atualização cadastral (Data de descanso) só com minha aprovação.",
+      "skills": [
+        "dinamize-relatorios-crm"
+      ],
+      "prerequisitos": [],
+      "nivel": 4,
+      "confirmacao": "Sim — atualização em massa",
+      "contexto": [
+        "relatorio-envio"
+      ],
+      "evidencia": "VP"
+    },
+    {
+      "id": "atendo-orientar",
+      "nome": "Dúvida sobre o Dinamize Atendo",
+      "categoria": "Atendimento",
+      "descricao": "Orientação geral; o plugin ainda não tem base validada do Atendo.",
+      "objetivo": "Encaminhar dúvidas de atendimento.",
+      "prompt": "Tenho uma dúvida sobre o Dinamize Atendo: [dúvida]. Responda com base na documentação oficial (help.dinamize.com) e deixe claro o que não está validado no Dinamize Copilot. Não opere nada.",
+      "skills": [
+        "dinamize-copilot"
+      ],
+      "prerequisitos": [],
+      "nivel": 1,
+      "confirmacao": "Não",
+      "contexto": [
+        "*"
+      ],
+      "evidencia": "PE"
+    }
+  ]
+}

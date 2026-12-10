@@ -1,0 +1,7 @@
+.dz-copilot-highlight {
+  outline: 3px solid #EA5456 !important;
+  outline-offset: 3px !important;
+  box-shadow: 0 0 0 6px rgba(234, 84, 86, 0.25) !important;
+  border-radius: 4px;
+  transition: outline-color 0.2s ease;
+}

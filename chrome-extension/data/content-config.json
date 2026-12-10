@@ -1,0 +1,4 @@
+{
+  "remoteManifestUrl": null,
+  "_nota": "Defina a URL HTTPS do content-manifest.json publicado em host aprovado e adicione o host em host_permissions."
+}

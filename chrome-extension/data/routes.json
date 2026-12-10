@@ -1,0 +1,763 @@
+{
+  "schema": 1,
+  "screens": [
+    {
+      "id": "dashboard",
+      "product": "marketing",
+      "module": "Início",
+      "name": "Dashboard",
+      "match": {
+        "host": "panel.dinamize.com",
+        "hashPattern": "^#!/mkt/dash"
+      },
+      "description": "Visão geral da conta: funil de vendas e indicadores.",
+      "evidence": "VP",
+      "suggestions": [
+        "base-avaliar",
+        "estrategia-crm",
+        "resultados-analisar",
+        "menu-nexos"
+      ],
+      "guides": [],
+      "tips": [
+        {
+          "text": "O funil de vendas fica zerado quando a conta não tem captura de compras (lead tracking).",
+          "evidence": "VP"
+        }
+      ],
+      "alerts": [],
+      "highlights": []
+    },
+    {
+      "id": "segmentacao-nova",
+      "product": "marketing",
+      "module": "Contatos",
+      "name": "Nova segmentação",
+      "match": {
+        "host": "panel.dinamize.com",
+        "hashPattern": "^#!/mkt/contact/segmentation-new/"
+      },
+      "description": "Construtor de filtro com abas de dados, comportamento e conversões.",
+      "evidence": "VP",
+      "suggestions": [
+        "segmentacao-criar",
+        "contatos-quentes",
+        "campos-orientar"
+      ],
+      "guides": [
+        "segmentacao-quentes"
+      ],
+      "tips": [
+        {
+          "text": "Contato quente = Temperatura → Quentes (visualizou ≥1 e-mail nos últimos 90 dias). Mornos 91–180, frios > 180.",
+          "evidence": "DO+VP"
+        },
+        {
+          "text": "Combinar condições salva o filtro: confira o nome antes.",
+          "evidence": "VP"
+        }
+      ],
+      "alerts": [
+        {
+          "level": "info",
+          "text": "Antes de criar, procure um filtro equivalente já salvo (compare condições, não só o nome).",
+          "evidence": "VP"
+        }
+      ],
+      "highlights": []
+    },
+    {
+      "id": "segmentacao-rfm",
+      "product": "marketing",
+      "module": "Contatos",
+      "name": "Matriz RFM",
+      "match": {
+        "host": "panel.dinamize.com",
+        "hashPattern": "^#!/mkt/contact/segmentation-rfm/"
+      },
+      "description": "Configuração da matriz Recência, Frequência e Valor.",
+      "evidence": "VP",
+      "suggestions": [
+        "recompra-oportunidades",
+        "base-avaliar"
+      ],
+      "guides": [],
+      "tips": [
+        {
+          "text": "Os grupos RFM só têm dados com captura de compras ativa.",
+          "evidence": "DO+PV"
+        }
+      ],
+      "alerts": [],
+      "highlights": []
+    },
+    {
+      "id": "segmentacao",
+      "product": "marketing",
+      "module": "Contatos",
+      "name": "Segmentações da lista",
+      "match": {
+        "host": "panel.dinamize.com",
+        "hashPattern": "^#!/mkt/contact/segmentation/"
+      },
+      "description": "Lista de filtros salvos da lista de contatos.",
+      "evidence": "VP",
+      "suggestions": [
+        "segmentacao-criar",
+        "contatos-quentes",
+        "base-avaliar"
+      ],
+      "guides": [
+        "segmentacao-quentes"
+      ],
+      "tips": [
+        {
+          "text": "Editar um filtro usado por automação ativa muda o público dela: trate como alteração com confirmação.",
+          "evidence": "VP"
+        }
+      ],
+      "alerts": [],
+      "highlights": [
+        {
+          "label": "Nova segmentação",
+          "text": "Nova segmentação",
+          "evidence": "PE"
+        }
+      ]
+    },
+    {
+      "id": "conversoes",
+      "product": "marketing",
+      "module": "Contatos",
+      "name": "Conversões",
+      "match": {
+        "host": "panel.dinamize.com",
+        "hashPattern": "^#!/mkt/contact/integrationsList/"
+      },
+      "description": "Contatos convertidos por formulário/integração, com status.",
+      "evidence": "VP",
+      "suggestions": [
+        "erros-identificar",
+        "base-avaliar"
+      ],
+      "guides": [],
+      "tips": [],
+      "alerts": [
+        {
+          "level": "warning",
+          "text": "\"Exportar contatos\" é ação crítica (nível 4): exige aprovação explícita.",
+          "evidence": "VP"
+        }
+      ],
+      "highlights": []
+    },
+    {
+      "id": "score",
+      "product": "marketing",
+      "module": "Contatos",
+      "name": "Score",
+      "match": {
+        "host": "panel.dinamize.com",
+        "hashPattern": "^#!/mkt/contact/score/"
+      },
+      "description": "Configurações de pontuação de contatos.",
+      "evidence": "VP",
+      "suggestions": [
+        "tela-explicar",
+        "campos-orientar"
+      ],
+      "guides": [],
+      "tips": [],
+      "alerts": [],
+      "highlights": []
+    },
+    {
+      "id": "importacao-historico",
+      "product": "marketing",
+      "module": "Contatos",
+      "name": "Histórico de importações",
+      "match": {
+        "host": "panel.dinamize.com",
+        "hashPattern": "^#!/mkt/contact/import-list/"
+      },
+      "description": "Status e quantidade de cada importação.",
+      "evidence": "VP",
+      "suggestions": [
+        "importar-contatos",
+        "erros-identificar"
+      ],
+      "guides": [],
+      "tips": [],
+      "alerts": [],
+      "highlights": []
+    },
+    {
+      "id": "importacao",
+      "product": "marketing",
+      "module": "Contatos",
+      "name": "Importar contatos",
+      "match": {
+        "host": "panel.dinamize.com",
+        "hashPattern": "^#!/mkt/contact/import/"
+      },
+      "description": "Importação de contatos por arquivo em 3 passos.",
+      "evidence": "VP",
+      "suggestions": [
+        "importar-contatos",
+        "campos-orientar"
+      ],
+      "guides": [
+        "importacao"
+      ],
+      "tips": [],
+      "alerts": [
+        {
+          "level": "warning",
+          "text": "\"Próximo passo\" no passo 3 inicia a importação na hora, sem tela de resumo. Revise mapeamento e consentimento antes.",
+          "evidence": "VP"
+        }
+      ],
+      "highlights": []
+    },
+    {
+      "id": "envio-email",
+      "product": "marketing",
+      "module": "Envios",
+      "name": "Envios de e-mail",
+      "match": {
+        "host": "panel.dinamize.com",
+        "hashPattern": "^#!/mkt/send/\\?t=email"
+      },
+      "description": "Envios pontuais de e-mail: criação, público, agendamento.",
+      "evidence": "VP",
+      "suggestions": [
+        "email-criar-campanha",
+        "repique",
+        "campanhas-melhorar",
+        "email-studio"
+      ],
+      "guides": [
+        "pre-disparo",
+        "repique"
+      ],
+      "tips": [
+        {
+          "text": "Público pode usar todos, marcador, temperatura, filtro, importação ou matriz RFM, com filtro de exclusão.",
+          "evidence": "VP"
+        },
+        {
+          "text": "Teste A/B aceita até 6 versões.",
+          "evidence": "DO"
+        }
+      ],
+      "alerts": [
+        {
+          "level": "warning",
+          "text": "Agendar ou enviar é ação crítica: confirme público, assunto, remetente, data e fuso antes.",
+          "evidence": "VP"
+        },
+        {
+          "level": "info",
+          "text": "Repique por não abertura precisa ser montado ANTES do disparo do envio original.",
+          "evidence": "VP"
+        }
+      ],
+      "highlights": []
+    },
+    {
+      "id": "envio-sms",
+      "product": "marketing",
+      "module": "Envios",
+      "name": "Envios de SMS",
+      "match": {
+        "host": "panel.dinamize.com",
+        "hashPattern": "^#!/mkt/send/\\?t=sms"
+      },
+      "description": "Envios de SMS.",
+      "evidence": "VP",
+      "suggestions": [
+        "tela-explicar",
+        "estrategia-crm"
+      ],
+      "guides": [],
+      "tips": [],
+      "alerts": [
+        {
+          "level": "warning",
+          "text": "Disparo de SMS é ação crítica e exige consentimento do canal.",
+          "evidence": "DO"
+        }
+      ],
+      "highlights": []
+    },
+    {
+      "id": "envio-whatsapp",
+      "product": "marketing",
+      "module": "Envios",
+      "name": "WhatsApp",
+      "match": {
+        "host": "panel.dinamize.com",
+        "hashPattern": "^#!/mkt/send/\\?t=whatsapp"
+      },
+      "description": "Envio pontual, gerenciamento de modelos e ícone no site.",
+      "evidence": "VP",
+      "suggestions": [
+        "whatsapp-campanha",
+        "tela-explicar"
+      ],
+      "guides": [],
+      "tips": [
+        {
+          "text": "Sem modelo aprovado pela Meta não há disparo.",
+          "evidence": "VP"
+        }
+      ],
+      "alerts": [],
+      "highlights": []
+    },
+    {
+      "id": "envio-push",
+      "product": "marketing",
+      "module": "Envios",
+      "name": "Web Push",
+      "match": {
+        "host": "panel.dinamize.com",
+        "hashPattern": "^#!/mkt/send/\\?t=push"
+      },
+      "description": "Envios de Web Push.",
+      "evidence": "VP",
+      "suggestions": [
+        "tela-explicar"
+      ],
+      "guides": [],
+      "tips": [],
+      "alerts": [],
+      "highlights": []
+    },
+    {
+      "id": "modelo-novo",
+      "product": "marketing",
+      "module": "Envios",
+      "name": "Novo modelo de e-mail",
+      "match": {
+        "host": "panel.dinamize.com",
+        "hashPattern": "^#!/mkt/send/models-new"
+      },
+      "description": "Criação de modelo (inclui \"Em branco (com código fonte)\").",
+      "evidence": "VP",
+      "suggestions": [
+        "email-studio",
+        "email-criar-campanha"
+      ],
+      "guides": [
+        "studio-para-modelo"
+      ],
+      "tips": [
+        {
+          "text": "Para HTML do Studio: Em branco (com código fonte) → Código-Fonte → colar → Concluir → Salvar modelo.",
+          "evidence": "VP"
+        },
+        {
+          "text": "O código-fonte do CKEditor fecha tags enquanto se digita: cole o HTML inteiro de uma vez.",
+          "evidence": "VP"
+        }
+      ],
+      "alerts": [],
+      "highlights": []
+    },
+    {
+      "id": "fluxo-novo",
+      "product": "marketing",
+      "module": "Automação",
+      "name": "Novo fluxo",
+      "match": {
+        "host": "panel.dinamize.com",
+        "hashPattern": "^#!/mkt/send/workflow/new/"
+      },
+      "description": "Escolha de modelo de fluxo ou \"Crie do zero\".",
+      "evidence": "VP",
+      "suggestions": [
+        "automacao-configurar",
+        "carrinho-abandonado",
+        "recompra-oportunidades",
+        "repique"
+      ],
+      "guides": [
+        "fluxo-pausado",
+        "repique"
+      ],
+      "tips": [
+        {
+          "text": "Modelos: Crie do zero, Boas-vindas, Aniversário, Conversão, Carrinho abandonado, Produto visitado, Produtos de interesse, Recompra.",
+          "evidence": "VP"
+        },
+        {
+          "text": "Fluxos não são retroativos.",
+          "evidence": "DO"
+        }
+      ],
+      "alerts": [
+        {
+          "level": "warning",
+          "text": "Salvar automação = ATIVA. Para rascunho clique primeiro em \"Pausar automação\" e só depois em \"Salvar automação\".",
+          "evidence": "DO+VP"
+        }
+      ],
+      "highlights": [
+        {
+          "label": "Pausar automação",
+          "text": "Pausar automação",
+          "evidence": "VP"
+        },
+        {
+          "label": "Salvar automação",
+          "text": "Salvar automação",
+          "evidence": "VP"
+        }
+      ]
+    },
+    {
+      "id": "fluxos",
+      "product": "marketing",
+      "module": "Automação",
+      "name": "Fluxos de automação",
+      "match": {
+        "host": "panel.dinamize.com",
+        "hashPattern": "^#!/mkt/send/workflow/"
+      },
+      "description": "Lista e edição de fluxos.",
+      "evidence": "VP",
+      "suggestions": [
+        "automacoes-auditar",
+        "automacao-configurar",
+        "repique"
+      ],
+      "guides": [
+        "fluxo-pausado"
+      ],
+      "tips": [
+        {
+          "text": "Restrições de fim de semana/horário não valem para o gatilho Verificação diária.",
+          "evidence": "VP"
+        }
+      ],
+      "alerts": [
+        {
+          "level": "warning",
+          "text": "Salvar automação = ATIVA. Pausar → Salvar para manter como rascunho.",
+          "evidence": "DO+VP"
+        }
+      ],
+      "highlights": [
+        {
+          "label": "Pausar automação",
+          "text": "Pausar automação",
+          "evidence": "VP"
+        },
+        {
+          "label": "Salvar automação",
+          "text": "Salvar automação",
+          "evidence": "VP"
+        }
+      ]
+    },
+    {
+      "id": "landing-pages",
+      "product": "marketing",
+      "module": "Captação",
+      "name": "Landing pages",
+      "match": {
+        "host": "panel.dinamize.com",
+        "hashPattern": "^#!/mkt/send/landing-page"
+      },
+      "description": "Lista de landing pages (Publicada / Não publicada).",
+      "evidence": "VP",
+      "suggestions": [
+        "landing-page",
+        "tela-explicar"
+      ],
+      "guides": [
+        "landing-page-rascunho"
+      ],
+      "tips": [
+        {
+          "text": "Data de término é obrigatória para salvar.",
+          "evidence": "VP"
+        },
+        {
+          "text": "Use o editor Dinamize Builder (diretriz interna).",
+          "evidence": "VP"
+        }
+      ],
+      "alerts": [
+        {
+          "level": "warning",
+          "text": "Converter para o Dinamize Builder é irreversível: duplique a LP antes (Opções > Duplicar).",
+          "evidence": "VP"
+        },
+        {
+          "level": "info",
+          "text": "Salvar não publica; publicar é ação crítica.",
+          "evidence": "VP"
+        }
+      ],
+      "highlights": []
+    },
+    {
+      "id": "campanhas",
+      "product": "marketing",
+      "module": "Envios",
+      "name": "Campanhas",
+      "match": {
+        "host": "panel.dinamize.com",
+        "hashPattern": "^#!/mkt/send/campaign"
+      },
+      "description": "Agrupador de envios.",
+      "evidence": "VP",
+      "suggestions": [
+        "email-criar-campanha",
+        "resultados-analisar"
+      ],
+      "guides": [],
+      "tips": [],
+      "alerts": [],
+      "highlights": []
+    },
+    {
+      "id": "webhooks",
+      "product": "marketing",
+      "module": "Integrações",
+      "name": "Webhooks",
+      "match": {
+        "host": "panel.dinamize.com",
+        "hashPattern": "^#!/mkt/webhooks"
+      },
+      "description": "Webhooks por lista.",
+      "evidence": "VP",
+      "suggestions": [
+        "tela-explicar",
+        "erros-identificar"
+      ],
+      "guides": [],
+      "tips": [],
+      "alerts": [
+        {
+          "level": "warning",
+          "text": "Um \"Salvar\" pode ativar o webhook: trate como ação crítica.",
+          "evidence": "IN"
+        }
+      ],
+      "highlights": []
+    },
+    {
+      "id": "relatorio-consumo",
+      "product": "marketing",
+      "module": "Relatórios",
+      "name": "Relatório de consumo",
+      "match": {
+        "host": "panel.dinamize.com",
+        "hashPattern": "^#!/mkt/report/extract"
+      },
+      "description": "Consumo por canal, período, campanha, equipe, usuário e lista.",
+      "evidence": "VP",
+      "suggestions": [
+        "resultados-analisar"
+      ],
+      "guides": [
+        "analise-relatorio"
+      ],
+      "tips": [],
+      "alerts": [],
+      "highlights": []
+    },
+    {
+      "id": "relatorio-consolidado",
+      "product": "marketing",
+      "module": "Relatórios",
+      "name": "Relatório consolidado",
+      "match": {
+        "host": "panel.dinamize.com",
+        "hashPattern": "^#!/mkt/report/(preview-)?consolidated"
+      },
+      "description": "Pontuais, automação, comparativo mensal, descadastros.",
+      "evidence": "VP",
+      "suggestions": [
+        "resultados-analisar",
+        "campanhas-melhorar"
+      ],
+      "guides": [
+        "analise-relatorio"
+      ],
+      "tips": [],
+      "alerts": [],
+      "highlights": []
+    },
+    {
+      "id": "relatorio-envio",
+      "product": "marketing",
+      "module": "Relatórios",
+      "name": "Relatório do envio",
+      "match": {
+        "host": "panel.dinamize.com",
+        "hashPattern": "^#!/mkt/report/(send|action)/"
+      },
+      "description": "Detalhe do envio: resumo, links, erros, pedidos.",
+      "evidence": "VP",
+      "suggestions": [
+        "resultados-analisar",
+        "softbounce-descanso",
+        "campanhas-melhorar"
+      ],
+      "guides": [
+        "analise-relatorio",
+        "softbounce-descanso"
+      ],
+      "tips": [
+        {
+          "text": "Calcule taxas sobre entregues; com menos de 1.000 entregues fale em tendência.",
+          "evidence": "VP"
+        }
+      ],
+      "alerts": [
+        {
+          "level": "warning",
+          "text": "Download, CSV e Exportar contatos exigem aprovação explícita.",
+          "evidence": "VP"
+        }
+      ],
+      "highlights": []
+    },
+    {
+      "id": "ia-calendario",
+      "product": "marketing",
+      "module": "IA",
+      "name": "Calendário inteligente",
+      "match": {
+        "host": "panel.dinamize.com",
+        "hashPattern": "^#!/mkt/ia/calendario-inteligente"
+      },
+      "description": "Sugestão de calendário por IA.",
+      "evidence": "VP",
+      "suggestions": [
+        "calendario-sazonal"
+      ],
+      "guides": [],
+      "tips": [],
+      "alerts": [
+        {
+          "level": "info",
+          "text": "Erro conhecido E2: pode rodar 40–90 s sem retorno. Alternativa: plano manual com o comando Calendário sazonal.",
+          "evidence": "VP"
+        }
+      ],
+      "highlights": []
+    },
+    {
+      "id": "ia-assistente-fluxo",
+      "product": "marketing",
+      "module": "IA",
+      "name": "Assistente de fluxo",
+      "match": {
+        "host": "panel.dinamize.com",
+        "hashPattern": "^#!/mkt/ia/assistente-fluxo"
+      },
+      "description": "Sugestão de fluxo por IA.",
+      "evidence": "VP",
+      "suggestions": [
+        "automacao-configurar"
+      ],
+      "guides": [],
+      "tips": [],
+      "alerts": [
+        {
+          "level": "info",
+          "text": "Erro conhecido E2: pode não retornar. Monte o fluxo pelo comando Configurar automação.",
+          "evidence": "VP"
+        }
+      ],
+      "highlights": []
+    },
+    {
+      "id": "configuracoes",
+      "product": "marketing",
+      "module": "Configurações",
+      "name": "Configurações",
+      "match": {
+        "host": "panel.dinamize.com",
+        "hashPattern": "^#!/mkt/config"
+      },
+      "description": "Integrações, sites, lead tracking, campos.",
+      "evidence": "VP",
+      "suggestions": [
+        "erros-identificar",
+        "tela-explicar"
+      ],
+      "guides": [],
+      "tips": [],
+      "alerts": [
+        {
+          "level": "info",
+          "text": "Erro conhecido E1: em algumas contas abre em branco. Abra chamado em Ajuda > Chamados.",
+          "evidence": "VP"
+        },
+        {
+          "level": "warning",
+          "text": "Domínio, DKIM, SPF, DNS e permissões são ações críticas.",
+          "evidence": "VP"
+        }
+      ],
+      "highlights": []
+    },
+    {
+      "id": "studio",
+      "product": "studio",
+      "module": "Dinamize Studio",
+      "name": "Dinamize Studio",
+      "match": {
+        "host": "studio.dinamize.com.br",
+        "hashPattern": ".*"
+      },
+      "description": "Gerador de HTML de e-mail com IA; o HTML vai para Modelos na Dinamize.",
+      "evidence": "VP",
+      "suggestions": [
+        "email-studio"
+      ],
+      "guides": [
+        "studio-para-modelo"
+      ],
+      "tips": [
+        {
+          "text": "Identidade (marca e cores) é uma por conta: não sobrescreva sem autorização.",
+          "evidence": "VP"
+        },
+        {
+          "text": "Finalizar → \"Copiar código HTML\" e cole imediatamente na Dinamize.",
+          "evidence": "VP"
+        }
+      ],
+      "alerts": [],
+      "highlights": []
+    },
+    {
+      "id": "painel",
+      "product": "marketing",
+      "module": "Painel",
+      "name": "Painel Dinamize Marketing",
+      "match": {
+        "host": "panel.dinamize.com",
+        "hashPattern": ".*"
+      },
+      "description": "Tela ainda não mapeada no Dinamize Copilot.",
+      "evidence": "PE",
+      "suggestions": [
+        "tela-explicar",
+        "menu-nexos",
+        "base-avaliar"
+      ],
+      "guides": [],
+      "tips": [],
+      "alerts": [],
+      "highlights": []
+    }
+  ]
+}

@@ -1,0 +1,228 @@
+{
+  "schema": 1,
+  "guides": [
+    {
+      "id": "pre-disparo",
+      "titulo": "Revisão pré-disparo de e-mail",
+      "contexto": [
+        "envio-email",
+        "campanhas"
+      ],
+      "evidencia": "VP",
+      "fonte": "plugins/dinamize/skills/dinamize-copilot/references/04-email-modelos-envios.md",
+      "passos": [
+        "Confirme conta, lista e envio.",
+        "Revise público: filtro, exclusões e número de aptos (anote o horário da leitura).",
+        "Confira assunto, pré-header e remetente.",
+        "Abra a prévia: links, personalização, descadastro, imagens.",
+        "Cheque envios recentes ao mesmo público (frequência).",
+        "Escolha \"Agendar envio\" — nunca \"Enviar agora\" sem aprovação."
+      ],
+      "checklist": [
+        "Público e exclusões corretos",
+        "Assunto e remetente revisados",
+        "Links testados",
+        "Link de descadastro presente",
+        "Data, hora e fuso conferidos",
+        "Aprovação explícita registrada"
+      ]
+    },
+    {
+      "id": "repique",
+      "titulo": "Repique para quem não abriu",
+      "contexto": [
+        "envio-email",
+        "fluxo-novo",
+        "fluxos"
+      ],
+      "evidencia": "VP",
+      "fonte": "plugins/dinamize/skills/dinamize-copilot/references/06-piloto-repique.md",
+      "passos": [
+        "Agende o envio original (não dispare).",
+        "Crie fluxo do zero → Comportamento do contato → Não visualizaram → \"Um envio pontual específico (Não enviados)\".",
+        "Selecione o envio original agendado.",
+        "Defina a espera (ex.: Após 2 dias).",
+        "Ação Enviar e-mail → Criar novo (novo assunto recomendado).",
+        "Pausar automação → Salvar automação → confira \"Pausado\" na lista.",
+        "Ativação só com aprovação, antes do disparo do original."
+      ],
+      "checklist": [
+        "Original agendado e ainda não enviado",
+        "Fluxo vinculado ao envio exato",
+        "Espera definida",
+        "Fluxo salvo como Pausado"
+      ]
+    },
+    {
+      "id": "fluxo-pausado",
+      "titulo": "Salvar fluxo sem ativar",
+      "contexto": [
+        "fluxo-novo",
+        "fluxos"
+      ],
+      "evidencia": "DO+VP",
+      "fonte": "plugins/dinamize/knowledge/fluxos-automacao.md",
+      "passos": [
+        "Monte gatilho, esperas e ações.",
+        "Clique em \"Pausar automação\" e confirme.",
+        "Confira \"Tarefa pausada\" nas tarefas.",
+        "Clique em \"Salvar automação\".",
+        "Volte à lista e confira o status Pausado."
+      ],
+      "checklist": [
+        "Pausado antes de salvar",
+        "Status Pausado na lista"
+      ]
+    },
+    {
+      "id": "landing-page-rascunho",
+      "titulo": "Landing page sem publicar",
+      "contexto": [
+        "landing-pages"
+      ],
+      "evidencia": "VP",
+      "fonte": "plugins/dinamize/knowledge/landing-pages.md",
+      "passos": [
+        "Se a LP existir no editor padrão, duplique antes (conversão para o Builder é irreversível).",
+        "Nova landing page: título e Data de término (pelo calendário).",
+        "Editar conteúdo → Dinamize Builder.",
+        "Bloco Formulário: lista de destino e campos obrigatórios.",
+        "Salve sem publicar e confira \"Não publicada\" na lista.",
+        "Se aparecer rascunho automático, escolha continuar a edição."
+      ],
+      "checklist": [
+        "Data de término definida",
+        "Formulário com lista correta",
+        "Status Não publicada"
+      ]
+    },
+    {
+      "id": "popup-inativo",
+      "titulo": "Pop-up inativo",
+      "contexto": [
+        "*"
+      ],
+      "evidencia": "VP",
+      "fonte": "plugins/dinamize/knowledge/popups-cupom-fluxo-conversao.md",
+      "passos": [
+        "Novo pop-up: mude a Situação para Inativo antes de tudo.",
+        "Edite só a parte visual.",
+        "\"O pop-up deve aparecer quando\" é regra: pergunte ao usuário.",
+        "Salve e confira na lista (domínio expandido) a Situação Inativo.",
+        "Duplicar pop-up reaproveita o mesmo formulário."
+      ],
+      "checklist": [
+        "Situação Inativo",
+        "Regras não alteradas",
+        "Cupom fictício em testes"
+      ]
+    },
+    {
+      "id": "importacao",
+      "titulo": "Importação de contatos",
+      "contexto": [
+        "importacao",
+        "importacao-historico"
+      ],
+      "evidencia": "VP",
+      "fonte": "plugins/dinamize/knowledge/segmentacao-e-dados.md",
+      "passos": [
+        "Contatos > Importar → selecione a lista.",
+        "Passo 1: arquivo; passo 2: mapeamento de colunas para campos.",
+        "Revise consentimento e campos antes do passo 3.",
+        "Atenção: \"Próximo passo\" no passo 3 inicia a importação na hora.",
+        "Confira o Histórico de importações (status Finalizado e quantidade)."
+      ],
+      "checklist": [
+        "Consentimento comprovado",
+        "Colunas mapeadas",
+        "Aprovação antes do passo 3"
+      ]
+    },
+    {
+      "id": "segmentacao-quentes",
+      "titulo": "Contatos quentes por Temperatura",
+      "contexto": [
+        "segmentacao",
+        "segmentacao-nova"
+      ],
+      "evidencia": "DO+VP",
+      "fonte": "plugins/dinamize/knowledge/segmentacao-e-dados.md",
+      "passos": [
+        "Nova segmentação → aba de comportamento → Temperatura → Quentes.",
+        "Salve com nome claro.",
+        "Confira a contagem de aptos.",
+        "Use no passo Público do envio ou como filtro de fluxo."
+      ],
+      "checklist": [
+        "Não recalcular com janelas de abertura",
+        "Contagem conferida"
+      ]
+    },
+    {
+      "id": "analise-relatorio",
+      "titulo": "Leitura de relatório",
+      "contexto": [
+        "relatorio-envio",
+        "relatorio-consolidado",
+        "relatorio-consumo"
+      ],
+      "evidencia": "VP",
+      "fonte": "plugins/dinamize/knowledge/relatorios-extracao-analise.md",
+      "passos": [
+        "Anote público, entregues, abriram, clicaram, descadastros, spam e não entregues.",
+        "Taxa de abertura = abriram ÷ entregues; CTR = clicaram ÷ entregues; CTOR = clicaram ÷ abriram.",
+        "Descadastro e spam sobre entregues; bounce sobre público.",
+        "Compare com a média dos últimos envios do mesmo tipo (Consolidado).",
+        "Menos de 1.000 entregues: fale em tendência.",
+        "Receita só se a aba Pedidos mostrar."
+      ],
+      "checklist": [
+        "Taxas sobre entregues",
+        "Comparação com a média",
+        "Sem exportação sem aprovação"
+      ]
+    },
+    {
+      "id": "studio-para-modelo",
+      "titulo": "Do Dinamize Studio para Modelo",
+      "contexto": [
+        "studio",
+        "modelo-novo"
+      ],
+      "evidencia": "VP",
+      "fonte": "plugins/dinamize/knowledge/dinamize-studio.md",
+      "passos": [
+        "No Studio: confira a identidade da marca (uma por conta).",
+        "Modelos prontos ou Gerar com IA → editor → Finalizar → \"Copiar código HTML\".",
+        "Na Dinamize: Novo modelo → Em branco (com código fonte) → Código-Fonte.",
+        "Cole o HTML de uma vez → Concluir → Salvar modelo.",
+        "Troque textos fictícios e fotos por fatos e URLs reais."
+      ],
+      "checklist": [
+        "Identidade não sobrescrita",
+        "HTML colado inteiro",
+        "Pendências listadas"
+      ]
+    },
+    {
+      "id": "softbounce-descanso",
+      "titulo": "Descanso de softbounces",
+      "contexto": [
+        "relatorio-envio"
+      ],
+      "evidencia": "VP",
+      "fonte": "plugins/dinamize/knowledge/relatorios-extracao-analise.md",
+      "passos": [
+        "Relatório do envio → aba ERROS.",
+        "Softbounce = Conta indisponível e Caixa cheia (hardbounce fica fora).",
+        "Aplicar > Atualização cadastral → Data de descanso.",
+        "Só aplique com aprovação (atualização em massa)."
+      ],
+      "checklist": [
+        "Só softbounces selecionados",
+        "Aprovação registrada"
+      ]
+    }
+  ]
+}
