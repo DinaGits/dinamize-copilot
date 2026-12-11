@@ -18,7 +18,7 @@ jobs:
       - name: Gerar pacotes a partir do commit de homologação
         run: |
           test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
-          python3 scripts/build_dist.py
+          python3 scripts/build_dist.py --homologacao
           mkdir homologacao
           cp dist/dinamize-copilot-chrome-v0.2.1.zip homologacao/
           cp dist/dinamize-copilot-cliente-v0.2.2.zip homologacao/
@@ -33,7 +33,7 @@ jobs:
           1. Extraia o artefato do GitHub Actions e confira a integridade com `sha256sum -c SHA256SUMS.txt` (Linux) ou `shasum -a 256 -c SHA256SUMS.txt` (macOS). No PowerShell, use `Get-FileHash -Algorithm SHA256` e compare com a lista.
           2. No Chrome 116 ou superior, extraia o ZIP da extensão. Abra `chrome://extensions`, habilite **Modo do desenvolvedor** e use **Carregar sem compactação** para selecionar a pasta com `manifest.json`.
           3. Na conta Claude do piloto, abra **Personalizar → Plugins → Adicionar → Enviar plugin** e selecione o ZIP do cliente inteiro. Digite **Copilot** em uma conversa para conferir a instalação. Se a organização gerencia plugins, peça ao administrador para enviar o mesmo ZIP.
-          4. Conecte o Claude in Chrome, entre na conta Dinamize de teste e abra o painel lateral. Em **Configurar**, desative a verificação automática de atualizações e use o conteúdo embutido neste candidato.
+          4. Conecte o Claude in Chrome, entre na conta Dinamize de teste e abra o painel lateral. O candidato usa o conteúdo embutido e o plugin deste mesmo artefato.
           GUIDE
           } > homologacao/INSTALACAO.md
           cd homologacao

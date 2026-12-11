@@ -17,6 +17,7 @@ export async function loadContent() {
   const manifest = await bundled('content-manifest.json');
   const data = { version: manifest.version, embeddedVersion: manifest.version, source: 'embutido', canRollback: false };
   for (const f of CONTENT_FILES) data[f.replace('.json', '')] = await bundled(f);
+  if (!(await getConfig()).channelUrl) return data;
   try {
     const { [CACHE_KEY]: cache } = await chrome.storage.local.get(CACHE_KEY);
     // A versão recebida só é usada se não for mais antiga que a embutida (após atualizar a extensão, vale a embutida).

@@ -79,6 +79,7 @@ function nativeGuide() {
 
 // ---------- avisos de atualização ----------
 function updateBanners() {
+  if (!state.config.channelUrl) return [];
   const out = [];
   const plug = state.info?.plugin;
   const known = state.prefs.pluginAck || EXT_VERSION;
@@ -199,7 +200,9 @@ async function renderConfig() {
     el('h3', {}, 'Instalar ou atualizar o plugin no Claude'),
     el('ol', { class: 'steps' },
       market ? el('li', {}, 'Recomendado: no Claude, abra Personalizar → Plugins → Adicionar marketplace e cole ', el('code', {}, market), '. Depois instale "Dinamize Copilot". Para atualizar, clique em Atualizar no marketplace.') : null,
-      el('li', {}, 'Ou baixe o arquivo do plugin na página de instalação e envie em Personalizar → Plugins → Adicionar → Enviar plugin.'),
+      el('li', {}, config.installPageUrl
+        ? 'Ou baixe o ZIP do plugin na página de instalação e envie em Personalizar → Plugins → Adicionar → Enviar plugin.'
+        : 'No Claude, abra Personalizar → Plugins → Adicionar → Enviar plugin e selecione o ZIP do plugin que veio com o pacote de homologação.'),
       el('li', {}, 'Em empresas (Team/Enterprise), o administrador pode instalar para todos.'),
       el('li', {}, 'Teste: no Claude, escreva "Copilot".')),
     el('div', { class: 'row' },
@@ -209,9 +212,9 @@ async function renderConfig() {
       link('https://claude.com/claude-for-chrome', 'Claude in Chrome')),
     el('h3', {}, 'Atualizações'),
     el('p', {}, `Extensão ${EXT_VERSION} · conteúdo ${data.version} (${data.source})`),
-    info ? el('p', { class: 'muted', style: 'font-size:12px' }, `Última verificação: ${new Date(info.checkedAt).toLocaleString('pt-BR')} · plugin mais recente: ${info.plugin?.version || '—'}`) : null,
-    el('label', { class: 'check', for: 'auto-check' }, auto, 'Verificar atualizações automaticamente (no máximo 2 vezes por dia)'),
-    el('div', { class: 'row' },
+    config.channelUrl && info ? el('p', { class: 'muted', style: 'font-size:12px' }, `Última verificação: ${new Date(info.checkedAt).toLocaleString('pt-BR')} · plugin mais recente: ${info.plugin?.version || '—'}`) : null,
+    config.channelUrl ? el('label', { class: 'check', for: 'auto-check' }, auto, 'Verificar atualizações automaticamente (no máximo 2 vezes por dia)') : null,
+    config.channelUrl ? el('div', { class: 'row' },
       el('button', { class: 'btn ghost small', onclick: async () => {
         try {
           const r = await checkForUpdate(state.data.version);
@@ -223,9 +226,9 @@ async function renderConfig() {
       data.canRollback ? el('button', { class: 'btn ghost small', onclick: async () => {
         const v = await rollbackContent(); state.data = await loadContent(); renderAll();
         toast(v ? `Voltou para o conteúdo ${v}.` : 'Voltou para o conteúdo original da extensão.');
-      } }, 'Voltar versão anterior') : null),
+      } }, 'Voltar versão anterior') : null) : el('p', { class: 'muted' }, 'Homologação privada. Use os arquivos da mesma execução no GitHub Actions.'),
     el('h3', {}, 'Privacidade'),
-    el('p', { class: 'muted', style: 'font-size:12px' }, 'O painel reconhece a tela pela URL da aba ativa e usa textos visíveis para destacar controles. As atualizações baixam arquivos públicos. Inicie a conversa no painel oficial do Claude.'),
+    el('p', { class: 'muted', style: 'font-size:12px' }, 'O painel reconhece a tela pela URL da aba ativa e usa textos visíveis para destacar controles. Inicie a conversa no painel oficial do Claude.'),
   );
 }
 
