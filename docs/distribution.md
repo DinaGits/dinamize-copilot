@@ -60,7 +60,7 @@ Atualizar o GitHub **não** atualiza sozinho um plugin já instalado.
 
 Avisos de versão:
 - O canal publica `plugin.version` e `plugin.minVersion`. A extensão mostra **"Nova versão do plugin"** até o cliente clicar em **Já atualizei**.
-- Cada pedido preparado pela extensão leva `Versão mínima do plugin: X`. A skill `dinamize-nexos-jr` conhece a versão instalada e avisa o usuário se estiver desatualizada.
+- Cada pedido preparado pela extensão leva `Versão mínima do plugin: X`. A skill `dinamize-menu` conhece a versão instalada e avisa o usuário se estiver desatualizada.
 
 ### Rollback
 - Cliente: botão **Voltar versão anterior** (conteúdo da extensão).
@@ -68,7 +68,7 @@ Avisos de versão:
 
 ## Como publicar uma versão (mantenedor)
 1. Mesclar o PR aprovado em `main` (CI verde).
-2. Subir versões: `plugins/dinamize/.claude-plugin/plugin.json`, `chrome-extension/manifest.json`, linha de versão em `skills/dinamize-nexos-jr/SKILL.md` e `content/VERSION` (só o conteúdo pode subir sozinho).
+2. Subir versões: `plugins/dinamize/.claude-plugin/plugin.json`, `chrome-extension/manifest.json`, linha de versão em `skills/dinamize-menu/SKILL.md` e `content/VERSION` (só o conteúdo pode subir sozinho).
 3. Gerar o canal com a chave privada (fora do repositório): `python3 scripts/build_channel.py --out ../dinamize-copilot-dist --key ~/chaves/dinamize-canal-assinatura.pem --notes "o que mudou"`. Se o segredo `DZ_CHANNEL_SIGNING_KEY` estiver configurado no GitHub, o workflow Release anexa `dinamize-copilot-canal.zip` ao rascunho.
 4. Conferir e publicar no repositório público (`git add -A && git commit && git push`). O GitHub Pages atualiza em ~1 minuto.
 5. Publicar o rascunho da release no repositório privado.

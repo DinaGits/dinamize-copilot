@@ -9,10 +9,10 @@ Você vai precisar de: conta **paga** do Claude (Pro, Max, Team ou Enterprise), 
 3. **Adicione o plugin.** No Claude: **Personalizar → Plugins → Adicionar marketplace**, cole `DinaGits/dinamize-copilot-dist` e instale **Dinamize Copilot**. Sem essa opção? Baixe o plugin na página de instalação e use **Adicionar → Enviar plugin**.
 4. **Instale o Claude in Chrome** (extensão oficial da Anthropic) e entre com a sua conta Claude.
 5. **Abra o painel da Dinamize** e clique no ícone vermelho do Dinamize Copilot.
-6. **Escolha uma tarefa** (ou busque em Comandos) e clique em **Usar no Claude in Chrome**: o pedido é copiado com o contexto da tela. Abra o Claude in Chrome e cole (Ctrl+V).
+6. **Abra o painel Cowork do Claude in Chrome** sobre a aba Dinamize. Digite **Copilot** para ver o menu ou descreva a tarefa diretamente. Use a extensão Dinamize apenas se quiser consultar os guias.
 7. O Claude executa como especialista e **pede sua aprovação** antes de enviar, agendar, ativar, publicar, importar, exportar ou excluir.
 
-Teste rápido: no Claude, escreva **Nexos**. O menu do Dinamize Copilot deve aparecer.
+Teste rápido: no Claude, escreva **Copilot**. O menu do Dinamize Copilot deve aparecer.
 
 ## Atualizações
 - **Conteúdo da extensão** (telas, comandos, guias): automático, com assinatura digital verificada.

@@ -37,10 +37,3 @@ export function buildPrompt(command, ctx = {}) {
 }
 
 export { NIVEIS };
-
-/** Limite seguro para abrir o Claude com o prompt já preenchido (claude.ai/new?q=, ~14 mil caracteres). */
-export const MAX_PREFILL = 12000;
-export function claudePrefillUrl(prompt, base = 'https://claude.ai/new') {
-  if (!prompt || prompt.length > MAX_PREFILL) return null;
-  return `${base}?q=${encodeURIComponent(prompt)}`;
-}

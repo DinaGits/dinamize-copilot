@@ -3,9 +3,8 @@
 import { loadContent, checkForUpdate, autoCheck, rollbackContent, getConfig, getChannelInfo, getPrefs, setPrefs } from '../services/content-store.js';
 import { isNewer } from '../services/update-channel.js';
 import { matchScreen, commandsForScreen, guidesForScreen } from '../services/context-matcher.js';
-import { buildPrompt, claudePrefillUrl, NIVEIS } from '../services/prompt-builder.js';
+import { NIVEIS } from '../services/prompt-builder.js';
 
-const CLAUDE_URL = 'https://claude.ai/new';
 const PANEL_URL = 'https://panel.dinamize.com/';
 const EXT_VERSION = chrome.runtime.getManifest().version;
 const state = { data: null, ctx: null, match: { screen: null, hash: '' }, cat: null, query: '', config: {}, info: null, prefs: {} };
@@ -28,7 +27,6 @@ function toast(msg) {
   clearTimeout(toast._t); toast._t = setTimeout(() => { t.hidden = true; }, 2600);
 }
 const lvl = (n) => el('span', { class: `lvl lvl-${n}`, title: NIVEIS[n] }, `Nível ${n}`);
-const badge = (e) => e ? el('span', { class: 'badge', title: 'Nível de evidência' }, e) : null;
 
 // ---------- abas ----------
 document.querySelectorAll('.tabs button').forEach((b) => b.addEventListener('click', () => selectTab(b.dataset.tab)));
@@ -63,52 +61,20 @@ function commandCard(c) {
 }
 
 function showCommand(c) {
-  const prompt = buildPrompt(c, { screen: state.match.screen, pluginMinVersion: state.info?.plugin?.minVersion });
-  const ta = el('textarea', { 'aria-label': 'Prompt preparado (editável)' }); ta.value = prompt;
-  const confirmNeeded = c.nivel >= 4;
-  const handoff = el('p', { class: 'muted', role: 'status' },
-    'Mantenha a aba da Dinamize aberta. Abra Claude in Chrome pelo ícone do Claude, cole o pedido e revise antes de enviar.');
   openSheet(
-    el('h2', {}, c.nome, ' ', lvl(c.nivel), badge(c.evidencia)),
-    el('p', { class: 'muted' }, c.descricao),
-    confirmNeeded ? el('div', { class: 'alert warning' }, 'Ação crítica: o Claude vai preparar tudo e pedir sua aprovação explícita antes de enviar, agendar, ativar, publicar, importar ou excluir.') : null,
-    el('dl', {},
-      el('dt', {}, 'Objetivo'), el('dd', {}, c.objetivo),
-      el('dt', {}, 'Categoria'), el('dd', {}, c.categoria),
-      el('dt', {}, 'Skills'), el('dd', {}, c.skills.join(', ')),
-      el('dt', {}, 'Pré-requisitos'), el('dd', {}, c.prerequisitos.length ? c.prerequisitos.join('; ') : 'Nenhum'),
-      el('dt', {}, 'Confirmação'), el('dd', {}, c.confirmacao),
-    ),
-    el('h3', {}, 'Prompt (edite os [campos] antes de usar)'),
-    ta,
-    el('div', { class: 'row' },
-      el('button', { class: 'btn', onclick: async () => {
-        if (await copy(ta.value)) {
-          handoff.textContent = 'Pedido copiado. Abra Claude in Chrome nesta aba, cole e revise antes de enviar.';
-        } else {
-          ta.select();
-          handoff.textContent = 'Cópia automática indisponível. Copie o texto selecionado e cole no Claude in Chrome.';
-        }
-      } }, 'Usar no Claude in Chrome'),
-      el('button', { class: 'btn ghost', onclick: async () => {
-        const url = claudePrefillUrl(ta.value, CLAUDE_URL);
-        if (!url && ta.value && !(await copy(ta.value))) {
-          ta.select();
-          handoff.textContent = 'Copie o texto selecionado ou reduza o tamanho do pedido antes de abrir o Claude.';
-          return;
-        }
-        try {
-          await chrome.tabs.create({ url: url || CLAUDE_URL });
-          if (!url && ta.value) handoff.textContent = 'Pedido copiado. Cole no Claude e revise antes de enviar.';
-        } catch {
-          handoff.textContent = 'A aba do Claude não abriu. Tente novamente ou copie o pedido para Claude in Chrome.';
-        }
-      } }, 'Abrir no Claude (nova aba)'),
-    ),
-    handoff,
-    el('p', { class: 'muted' }, 'Para planejar no chat, use a nova aba. Ao abri-la, o texto editado segue para claude.ai no endereço da página. Retire dados sensíveis antes de abrir.'),
-    el('button', { class: 'btn ghost small', onclick: () => { closeSheet(); selectTab('config'); } }, 'Configurar o Claude'),
+    el('h2', {}, c.nome, ' ', lvl(c.nivel)),
+    el('p', {}, c.objetivo),
+    c.prerequisitos.length ? el('ul', {}, c.prerequisitos.map((item) => el('li', {}, item))) : null,
+    c.nivel >= 3 ? el('p', { class: 'alert warning' }, 'Revise a proposta do Claude e aprove explicitamente antes de qualquer ação crítica.') : null,
+    nativeGuide(),
   );
+}
+
+function nativeGuide() {
+  return el('div', { class: 'card' },
+    el('h3', {}, 'Converse no Claude in Chrome'),
+    el('p', {}, 'Na aba da Dinamize, abra o painel Cowork pelo ícone da extensão oficial do Claude. Descreva o que deseja fazer com suas próprias palavras. Acompanhe e aprove as ações no painel do Claude. Se o painel clássico abrir, use o Cowork com Claude in Chrome conectado.'),
+    el('button', { class: 'btn ghost small', onclick: () => { closeSheet(); selectTab('config'); } }, 'Configurar o Claude'));
 }
 
 // ---------- avisos de atualização ----------
@@ -138,7 +104,7 @@ function renderInicio() {
   const { data, ctx, match } = state;
   const chip = $('ctx-chip');
   if (!ctx?.onDinamize) {
-    chip.textContent = 'Fora da Dinamize'; chip.className = 'chip muted';
+    chip.textContent = ctx?.unavailable ? 'Contexto indisponível' : 'Fora da Dinamize'; chip.className = 'chip muted';
     root.replaceChildren(
       ...updateBanners(),
       el('div', { class: 'card' },
@@ -151,15 +117,15 @@ function renderInicio() {
     return;
   }
   const s = match.screen;
-  chip.textContent = s ? `${s.module} · ${s.name}` : 'Tela não mapeada'; chip.className = 'chip';
-  const nodes = [...updateBanners()];
+  chip.textContent = s ? [s.module, s.name].filter(Boolean).join(' · ') : 'Tela não mapeada'; chip.className = 'chip';
+  const nodes = [...updateBanners(), nativeGuide()];
   if (s) {
     nodes.push(el('div', { class: 'card screen' },
       el('div', { class: 'crumb' }, s.product === 'studio' ? 'Dinamize Studio' : 'Dinamize Marketing', ' › ', s.module),
-      el('h2', {}, s.name, badge(s.evidence)),
+      el('h2', {}, s.name),
       el('p', {}, s.description)));
-    s.alerts.forEach((a) => nodes.push(el('div', { class: `alert ${a.level}` }, a.text, badge(a.evidence))));
-    if (s.tips.length) nodes.push(el('h3', {}, 'Boas práticas'), el('ul', { class: 'tips' }, s.tips.map((t) => el('li', {}, t.text, badge(t.evidence)))));
+    s.alerts.forEach((a) => nodes.push(el('div', { class: `alert ${a.level}` }, a.text)));
+    if (s.tips.length) nodes.push(el('h3', {}, 'Boas práticas'), el('ul', { class: 'tips' }, s.tips.map((t) => el('li', {}, t.text))));
     if (s.highlights.length) nodes.push(el('h3', {}, 'Mostrar na tela'), el('div', { class: 'row' },
       s.highlights.map((h) => el('button', { class: 'btn ghost small', onclick: () => highlight(h.text) }, '◎ ', h.label))));
   }
@@ -187,13 +153,13 @@ $('busca').addEventListener('input', (e) => { state.query = e.target.value; rend
 function guideCard(g) {
   return el('div', { class: 'card cmd', role: 'button', tabindex: '0', onclick: () => showGuide(g) },
     el('div', {}, el('div', { class: 't' }, g.titulo), el('div', { class: 'd' }, `${g.passos.length} passos · ${g.checklist.length} itens de checklist`)),
-    badge(g.evidencia));
+  );
 }
 async function showGuide(g) {
   const key = 'check:' + g.id;
   const saved = (await chrome.storage.local.get(key))[key] || {};
   openSheet(
-    el('h2', {}, g.titulo, badge(g.evidencia)),
+    el('h2', {}, g.titulo),
     el('ol', { class: 'steps' }, g.passos.map((p) => el('li', {}, p))),
     el('h3', {}, 'Checklist'),
     ...g.checklist.map((item, i) => {
@@ -201,7 +167,6 @@ async function showGuide(g) {
       cb.addEventListener('change', () => { saved[i] = cb.checked; chrome.storage.local.set({ [key]: saved }); });
       return el('label', { class: 'check', for: `${g.id}-${i}` }, cb, item);
     }),
-    el('p', { class: 'muted', style: 'font-size:12px' }, 'Fonte: ', g.fonte),
   );
 }
 function renderGuias() {
@@ -225,7 +190,7 @@ async function renderConfig() {
   const market = config.marketplace;
   $('tab-config').replaceChildren(
     el('h2', {}, 'Preparar o ambiente'),
-    el('p', { class: 'muted' }, 'A extensão funciona sozinha como guia. Para o Claude executar tarefas, complete os itens abaixo.'),
+    el('p', { class: 'muted' }, 'A lista registra sua configuração manual. Confira a conta, o estado da conexão e as permissões no Claude in Chrome.'),
     ...items.map(([id, text]) => {
       const cb = el('input', { type: 'checkbox', id: 'setup-' + id }); cb.checked = !!saved[id];
       cb.addEventListener('change', () => { saved[id] = cb.checked; chrome.storage.local.set({ [key]: saved }); });
@@ -236,7 +201,7 @@ async function renderConfig() {
       market ? el('li', {}, 'Recomendado: no Claude, abra Personalizar → Plugins → Adicionar marketplace e cole ', el('code', {}, market), '. Depois instale "Dinamize Copilot". Para atualizar, clique em Atualizar no marketplace.') : null,
       el('li', {}, 'Ou baixe o arquivo do plugin na página de instalação e envie em Personalizar → Plugins → Adicionar → Enviar plugin.'),
       el('li', {}, 'Em empresas (Team/Enterprise), o administrador pode instalar para todos.'),
-      el('li', {}, 'Teste: no Claude, escreva "Nexos".')),
+      el('li', {}, 'Teste: no Claude, escreva "Copilot".')),
     el('div', { class: 'row' },
       market ? el('button', { class: 'btn ghost', onclick: async () => toast((await copy(market)) ? 'Endereço do marketplace copiado.' : 'Não foi possível copiar.') }, 'Copiar marketplace') : null,
       config.installPageUrl ? link(config.installPageUrl, 'Página de instalação') : null,
@@ -260,7 +225,7 @@ async function renderConfig() {
         toast(v ? `Voltou para o conteúdo ${v}.` : 'Voltou para o conteúdo original da extensão.');
       } }, 'Voltar versão anterior') : null),
     el('h3', {}, 'Privacidade'),
-    el('p', { class: 'muted', style: 'font-size:12px' }, 'A extensão só lê o endereço e o título das abas da Dinamize e textos de botões quando você pede um destaque. O destaque usa textos visíveis. As atualizações baixam arquivos públicos. Se você abrir o Claude em nova aba a partir de um comando, o texto do pedido segue no endereço da página. Se copiar, você escolhe onde colar.'),
+    el('p', { class: 'muted', style: 'font-size:12px' }, 'O painel reconhece a tela pela URL da aba ativa e usa textos visíveis para destacar controles. As atualizações baixam arquivos públicos. Inicie a conversa no painel oficial do Claude.'),
   );
 }
 
@@ -270,19 +235,46 @@ async function refreshMeta() {
 }
 
 // ---------- contexto ----------
-function applyContext(ctx) {
-  state.ctx = ctx;
-  state.match = ctx?.url ? matchScreen(ctx.url, state.data.routes.screens) : { screen: null, hash: '' };
+let windowId;
+let contextRevision = 0;
+
+async function refreshContext() {
+  const revision = ++contextRevision;
+  let context;
+  try {
+    const [tab] = await chrome.tabs.query({ active: true, windowId });
+    const match = matchScreen(tab?.url, state.data.routes.screens);
+    const onDinamize = match.host === 'panel.dinamize.com' || match.host === 'studio.dinamize.com.br';
+    context = { tabId: tab?.id, onDinamize, match };
+  } catch {
+    context = { unavailable: true, match: { screen: null } };
+  }
+  if (revision !== contextRevision) return;
+  state.ctx = context;
+  state.match = context.match;
   renderInicio();
 }
-chrome.runtime.onMessage.addListener((msg) => { if (msg?.type === 'context' && state.data) applyContext(msg.context); });
+
+chrome.tabs.onActivated.addListener((info) => {
+  if (info.windowId === windowId) void refreshContext();
+});
+chrome.tabs.onUpdated.addListener((_id, change, tab) => {
+  if (tab.active && tab.windowId === windowId && (change.url || change.status === 'complete')) {
+    void refreshContext();
+  }
+});
+chrome.runtime.onMessage.addListener((msg, sender) => {
+  if (msg?.type === 'nav' && sender.frameId === 0 && sender.tab?.active && sender.tab.windowId === windowId) {
+    void refreshContext();
+  }
+});
 
 (async function init() {
   state.data = await loadContent();
   await refreshMeta();
   renderComandos(); renderGuias(); renderConfig();
-  const ctx = await chrome.runtime.sendMessage({ type: 'getContext' }).catch(() => null);
-  applyContext(ctx);
+  windowId = (await chrome.windows.getCurrent()).id;
+  await refreshContext();
   const r = await autoCheck(state.data.version);
   if (r) {
     await refreshMeta();

@@ -2,7 +2,7 @@
 
 | # | Limitação | Alternativa implementada | O que destrava |
 |---|---|---|---|
-| T1 | Não existe interface oficial para uma extensão de terceiros enviar comandos autenticados ao Claude ou ao Claude in Chrome | Prompt contextual preparado no painel → copiar → abrir `claude.ai/new` (ou colar no painel do Claude in Chrome). Não se usa parâmetro de URL não documentado, cookies nem endpoints privados | Uma API oficial da Anthropic para isso |
+| T1 | Fluxo nativo no Claude | O piloto usa Cowork no Chrome ou Cowork com Claude in Chrome conectado. Veja [integração](claude-integration.md). |
 | T2 | A assinatura do Claude não é credencial de API | A extensão não chama IA; o cliente usa a própria conta | — |
 | T3 | Repositório privado não pode servir conteúdo à extensão sem token, e token não pode ir na extensão | Conteúdo embutido em cada versão da extensão; mecanismo de atualização remota (só JSON + SHA-256) pronto e desativado (`data/content-config.json`) | Aprovar um host público só com conteúdo do cliente (ex.: GitHub Pages de um repo público `dinamize-copilot-content`, ou CDN da Dinamize) e adicioná-lo em `host_permissions` |
 | T4 | Extensão não publicada na Chrome Web Store | Instalação "Carregar sem compactação" a partir do zip | Conta de desenvolvedor Chrome Web Store da Dinamize, política de privacidade pública e autorização para publicar |
@@ -19,7 +19,7 @@
 
 | # | Situação | Detalhe |
 |---|---|---|
-| T1 | [ATUALIZADO em 11/12/2026] Parcialmente resolvido | `https://claude.ai/new?q=` preenche o pedido sem enviar (verificado na prática em 11/12/2026). Botão "Abrir no Claude (nova aba)". Continua sem API oficial para abrir o painel do Claude in Chrome ou selecionar skill. Ver `docs/compatibility.md`. |
+| T1 | Fluxo nativo no Claude | O piloto usa Cowork no Chrome ou Cowork com Claude in Chrome conectado. Veja [integração](claude-integration.md). |
 | T3 | [SUBSTITUÍDO por `docs/distribution.md`] | Canal público assinado (`dinamize-copilot-dist` + GitHub Pages). Não precisa de `host_permissions`: GitHub Pages responde com CORS aberto. Assinatura ECDSA além do SHA-256. Ativo quando o repositório público for criado (depende de autorização). |
 | T4 | Pendente de autorização | Chrome Web Store: US$ 5 únicos; publicar como "não listado". Política de privacidade: usar a seção de privacidade da página de instalação. |
 | T7 | Resolvido no pacote do cliente | `distribution/sanitize-cliente.json` + overlay de memória opcional. Repositório e pacote interno intactos. |

@@ -5,7 +5,7 @@ description: "Faz diagnóstico somente leitura de uma conta Dinamize (base, temp
 
 # Diagnóstico de conta Dinamize
 
-Siga as regras gerais do Nexos.jr e `${CLAUDE_PLUGIN_ROOT}/AGENTS.md`. Este diagnóstico **não altera nada**: só navega e lê.
+Siga as regras gerais do Copilot e `${CLAUDE_PLUGIN_ROOT}/AGENTS.md`. Este diagnóstico **não altera nada**: só navega e lê.
 
 ## Procedimento
 1. Confirme conta e lista principal. Use o mapa `${CLAUDE_PLUGIN_ROOT}/knowledge/navegacao.md` para ir direto às telas.

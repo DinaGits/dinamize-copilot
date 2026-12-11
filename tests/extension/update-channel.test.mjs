@@ -2,7 +2,6 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { canonical, verifySignature, validateContent, fetchChannel, promote, rollback, sha256Hex, isNewer } from '../../chrome-extension/services/update-channel.js';
-import { claudePrefillUrl, buildPrompt, MAX_PREFILL } from '../../chrome-extension/services/prompt-builder.js';
 
 const fx = JSON.parse(readFileSync(new URL('../fixtures/channel-signature.json', import.meta.url)));
 const read = (f) => readFileSync(new URL('../../content/' + f, import.meta.url), 'utf8');
@@ -88,14 +87,4 @@ test('rollback volta para a versão anterior e depois para a embutida', () => {
 
 test('comparação de versões', () => {
   assert.ok(isNewer('0.10.0', '0.9.9')); assert.ok(!isNewer('0.2.0', '0.2.0')); assert.ok(!isNewer('0.1.9', '0.2.0'));
-});
-
-test('abrir no Claude: URL preenchida e limite de tamanho', () => {
-  const cmd = content.commands.commands[0];
-  const p = buildPrompt(cmd, { pluginMinVersion: '0.2.0' });
-  assert.match(p, /Versão mínima do plugin: 0\.2\.0\./);
-  const url = claudePrefillUrl(p);
-  assert.ok(url.startsWith('https://claude.ai/new?q='));
-  assert.equal(decodeURIComponent(url.split('?q=')[1]), p);
-  assert.equal(claudePrefillUrl('x'.repeat(MAX_PREFILL + 1)), null);
 });

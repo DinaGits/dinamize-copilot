@@ -24,3 +24,10 @@ O artefato anterior gerado no commit `cc346e5` continha 55 arquivos e 9 skills. 
 - **Interno:** Dinamize Copilot — Interno (`dinamize-copilot`), 0.2.0, voltado à equipe Dinamize.
 - **Clientes:** Dinamize Copilot — Clientes (`dinamize-copilot-cliente`), 0.2.1, com manifesto próprio, regra de memória opcional e versão da skill de entrada alinhada. O ZIP preserva os 55 caminhos e as 9 skills. Os dois documentos exclusivamente internos continuam como avisos na edição cliente.
 - Para homologar a troca de identidade, importe o novo ZIP no Claude e confira a edição Clientes. Se o plugin antigo continuar listado, desative-o durante a validação para evitar o carregamento simultâneo das mesmas skills. A tela autenticada de importação permanece pendente de confirmação.
+
+## Candidato com conversa nativa
+
+- Extensão, conteúdo e plugin interno **0.2.1**. Plugin cliente **0.2.2**, com entrada **Copilot**, 9 skills e o mesmo acervo operacional. IDs de distribuição permanecem separados.
+- [Decisão de integração e roteiro da prova](claude-integration.md). A conversa ocorre no painel Cowork do Claude in Chrome. O painel Dinamize é complementar, com contexto da aba da própria janela e sem copiar ou encaminhar pedidos via URL.
+- O código anterior usava um contexto global que podia ser atualizado por outra janela ou por uma aba inativa. O mapa também exigia barra final na rota de criação de fluxo. O candidato consulta a aba ativa da janela do painel, filtra eventos e reconhece as variações de rota testadas. Nenhum texto literal de ausência apareceu no E2E. O relato de instalação real ainda requer comparação na conta piloto.
+- Evidência local em 11/12/2026: validador sem erros, 23 testes Node, 35 verificações E2E. A navegação E2E usa eventos reais do Chromium com páginas simuladas. A execução autenticada pelo Claude permanece pendente.

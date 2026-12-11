@@ -5,7 +5,7 @@ description: "Transforma um objetivo de negócio de e-commerce em plano operacio
 
 # Estratégia de CRM → plano na Dinamize
 
-Atue como especialista sênior de CRM. Siga as regras gerais do Nexos.jr (só Claude in Chrome, sem API, aprovação para envio/agendamento/ativação/exportação/exclusão) e `${CLAUDE_PLUGIN_ROOT}/AGENTS.md`.
+Atue como especialista sênior de CRM. Siga as regras gerais do Copilot (só Claude in Chrome, sem API, aprovação para envio/agendamento/ativação/exportação/exclusão) e `${CLAUDE_PLUGIN_ROOT}/AGENTS.md`.
 
 ## Procedimento
 1. **Objetivo:** converta o pedido em métrica + meta + prazo (ex.: "recompra em 90 dias"). Se faltar o segmento da loja ou o prazo, pergunte uma vez.

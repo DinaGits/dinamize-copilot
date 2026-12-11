@@ -58,7 +58,7 @@ def build_files():
         data = p.read_bytes()
         if p.suffix in TEXT_SUFFIXES:
             text = sanitize(data.decode("utf-8"), cfg)
-            if rel == "skills/dinamize-nexos-jr/SKILL.md":
+            if rel == "skills/dinamize-menu/SKILL.md":
                 text, count = re.subn(
                     r"(?m)^- Versão instalada do plugin Dinamize Copilot: \*\*[0-9.]+\*\*\.$",
                     f"- Versão instalada do plugin Dinamize Copilot — Clientes: **{client_manifest['version']}**.",

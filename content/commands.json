@@ -16,14 +16,14 @@
   ],
   "commands": [
     {
-      "id": "menu-nexos",
-      "nome": "Abrir o menu Nexos",
+      "id": "menu-Copilot",
+      "nome": "Abrir o menu Copilot",
       "categoria": "Aprendizado",
       "descricao": "Mostra o menu do copiloto e direciona para a skill certa.",
       "objetivo": "Descobrir o que o copiloto faz.",
-      "prompt": "Nexos, abrir menu Dinamize.",
+      "prompt": "Copilot, abrir menu Dinamize.",
       "skills": [
-        "dinamize-nexos-jr"
+        "dinamize-menu"
       ],
       "prerequisitos": [
         "Plugin Dinamize Copilot instalado no Claude"

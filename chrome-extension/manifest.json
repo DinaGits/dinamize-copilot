@@ -2,8 +2,8 @@
   "manifest_version": 3,
   "name": "Dinamize Copilot",
   "short_name": "Dinamize Copilot",
-  "version": "0.2.0",
-  "description": "Guia contextual da plataforma Dinamize: sugestões por tela, biblioteca de comandos, checklists e integração com o seu Claude.",
+  "version": "0.2.1",
+  "description": "Guia contextual do Dinamize Copilot: sugestões por tela, checklists e configuração para operar no Claude in Chrome.",
   "default_locale": "pt_BR",
   "minimum_chrome_version": "116",
   "icons": {

@@ -6,9 +6,8 @@ import os
 import pathlib
 import tempfile
 
-from urllib.parse import parse_qs, urlparse
 
-from playwright.async_api import async_playwright
+from playwright.async_api import async_playwright, expect
 
 from prepare_channels import prepare
 
@@ -24,10 +23,10 @@ def check(name, ok, detail=""):
     results.append((name, bool(ok), detail)); print(("OK  " if ok else "FALHA ") + name, detail)
 
 ROUTES = [
- ("#!/mkt/dash", "Dashboard"), ("#!/mkt/contact/segmentation/", None), ("#!/mkt/contact/segmentation-new/", None),
- ("#!/mkt/contact/import/", None), ("#!/mkt/send/?t=email", None), ("#!/mkt/send/models-new", None),
- ("#!/mkt/send/workflow/new/61", None), ("#!/mkt/send/workflow/", None), ("#!/mkt/send/landing-page", None),
- ("#!/mkt/report/consolidated", None), ("#!/mkt/report/send/123", None), ("#!/mkt/config", None), ("#!/mkt/algo-novo", None),
+ ("#!/mkt/dash", "Dashboard"), ("#!/mkt/contact/segmentation/", "Segmentações da lista"), ("#!/mkt/contact/segmentation-new/", "Nova segmentação"),
+ ("#!/mkt/contact/import/", "Importar contatos"), ("#!/mkt/send/?t=email", "Envios de e-mail"), ("#!/mkt/send/models-new", "Novo modelo de e-mail"),
+ ("#!/mkt/send/workflow/new/61", "Novo fluxo"), ("#!/mkt/send/workflow/new", "Novo fluxo"), ("#/mkt/send/workflow/new", "Novo fluxo"), ("mkt/send/workflow/new", "Novo fluxo"), ("#!/mkt/send/workflow/", "Fluxos de automação"), ("#!/mkt/send/landing-page", "Landing pages"),
+ ("#!/mkt/report/consolidated", "Relatório consolidado"), ("#!/mkt/report/send/123", "Relatório do envio"), ("#!/mkt/config", "Configurações"), ("#!/mkt/algo-novo", "Painel Dinamize Marketing"),
 ]
 
 async def main(workdir):
@@ -67,49 +66,38 @@ async def main(workdir):
         info = await sw.evaluate("chrome.storage.local.get(['channelInfo','contentCache'])")
         check(f"verificação automática baixou conteúdo {new_content} assinado", info.get("contentCache", {}).get("active", {}).get("version") == new_content)
         await b.reload(); await b.wait_for_timeout(1200)
-        # Navegação por módulos
-        await a.goto("https://panel.dinamize.com/" + ROUTES[0][0]); await a.wait_for_timeout(500)
-        for h, _ in ROUTES:
-            await a.goto("https://panel.dinamize.com/" + h); await a.wait_for_timeout(700)
-            ctxv = (await sw.evaluate("chrome.storage.session.get('currentContext')"))["currentContext"]
-            await sw.evaluate("(c) => chrome.runtime.sendMessage({type:'context', context:c})", ctxv); await b.wait_for_timeout(250)
-            chip = await b.inner_text("#ctx-chip")
-            check(f"tela reconhecida {h}", chip and chip != "Fora da Dinamize", chip)
-        await a.goto("https://panel.dinamize.com/#!/mkt/send/workflow/new/61"); await a.wait_for_timeout(700)
-        ctxv = (await sw.evaluate("chrome.storage.session.get('currentContext')"))["currentContext"]
-        await sw.evaluate("(c) => chrome.runtime.sendMessage({type:'context', context:c})", ctxv); await b.wait_for_timeout(400)
+        # Navegação real entre abas e rotas sem injetar mensagens de contexto.
+        await a.bring_to_front()
+        chip = b.locator("#ctx-chip")
+        for route, label in ROUTES:
+            await a.goto("https://panel.dinamize.com/" + route)
+            if label:
+                await expect(chip).to_contain_text(label)
+            else:
+                await expect(chip).not_to_have_text("Fora da Dinamize")
+            check(f"tela reconhecida {route}", True, await chip.inner_text())
+        await a.evaluate("history.pushState({}, '', '/mkt/send/workflow/new?origem=piloto')")
+        await expect(chip).to_contain_text("Novo fluxo")
+        check("SPA com pushState atualiza contexto", True)
+        other = await b.evaluate("chrome.windows.create({url:'about:blank', focused:true})")
+        await expect(chip).to_contain_text("Novo fluxo")
+        check("painel mantém contexto da própria janela", True)
+        await b.evaluate("(id) => chrome.windows.remove(id)", other["id"])
+        await a.bring_to_front()
         inicio = await b.inner_text("#tab-inicio")
         check(f"aviso de nova versão do plugin ({new_plugin})", f"Nova versão do plugin no Claude: {new_plugin}" in inicio)
         await b.screenshot(path=str(OUT / "esta-tela-aviso.png"))
         await b.click("text=Já atualizei"); await b.wait_for_timeout(300)
         check("'Já atualizei' some com o aviso", "Nova versão do plugin" not in await b.inner_text("#tab-inicio"))
-        # Comando: prompt com versão mínima e abertura no Claude
-        await b.click("#tab-inicio .card.cmd >> nth=0"); await b.wait_for_timeout(300)
-        prompt = await b.input_value("#sheet-content textarea")
-        check("prompt contém contexto da tela", "módulo Automação" in prompt or "tela" in prompt, prompt.splitlines()[1][:90] if len(prompt.splitlines())>1 else "")
-        check("prompt contém versão mínima do plugin", f"Versão mínima do plugin: {new_plugin}." in prompt)
-        check("prompt sem e-mail da página", "joao@cliente.com" not in prompt)
-        # chrome.tabs.create pode iniciar a navegação antes de Playwright interceptá-la.
-        await b.evaluate("""() => {
-            const create = chrome.tabs.create.bind(chrome.tabs);
-            chrome.tabs.create = ({ url }) => {
-                globalThis.testClaudeUrl = url;
-                return create({ url: 'about:blank' });
-            };
-        }""")
-        async with ctx.expect_page() as newp:
-            await b.click("text=Abrir no Claude (nova aba)")
-        np = await newp.value
-        url = await b.evaluate("globalThis.testClaudeUrl")
-        q = parse_qs(urlparse(url).query).get("q", [""])[0]
-        check("Abrir no Claude preenche o pedido", url.startswith("https://claude.ai/new?q=") and q == prompt)
-        await np.close()
-        await b.click("text=Usar no Claude in Chrome"); await b.wait_for_timeout(300)
-        check("Usar no Claude in Chrome copia e orienta", "Pedido copiado" in await b.inner_text("#sheet-content [role=status]"))
-        check("Abertura do chat explica envio pela URL", "no endereço da página" in await b.inner_text("#sheet-content"))
+        await b.click("#tab-inicio .card.cmd >> nth=0")
+        detail = await b.inner_text("#sheet-content")
+        check("Orientação usa o painel oficial", "converse no claude in chrome" in detail.lower())
+        check("Sugestão sem prompt ou metadados operacionais", not await b.locator("#sheet-content textarea").count()
+              and "Skills" not in detail and "joao@cliente.com" not in detail)
+        check("Contexto visível sem null", "null" not in (await chip.inner_text()).lower())
         await b.screenshot(path=str(OUT / "comando.png"))
-        await b.click("text=Configurar o Claude")
-        check("Comando oferece atalho para configuração", await b.locator("#tab-config").is_visible())
+        await b.click("#sheet-content >> text=Configurar o Claude")
+        check("Sugestão oferece atalho para configuração", await b.locator("#tab-config").is_visible())
         # Comandos e guias
         await b.click("button[data-tab=comandos]"); await b.fill("#busca", f"atualizado {new_content}"); await b.wait_for_timeout(200)
         check("conteúdo novo aparece na biblioteca", f"atualizado {new_content}" in await b.inner_text("#lista-comandos"))
@@ -129,8 +117,10 @@ async def main(workdir):
         t = await b.inner_text("#toast"); check("canal fora do ar não quebra", "indisponível" in t, t)
         # Fora da Dinamize
         c = await ctx.new_page(); await c.goto("about:blank"); await c.bring_to_front(); await c.wait_for_timeout(500)
-        out = (await sw.evaluate("chrome.storage.session.get('currentContext')"))["currentContext"]
-        check("fora da Dinamize não lê URL", out.get("url") is None and not out.get("onDinamize"))
+        await expect(chip).to_have_text("Fora da Dinamize")
+        await a.bring_to_front()
+        await expect(chip).to_contain_text("Novo fluxo")
+        check("troca de abas atualiza e restaura contexto", True)
         hosts = sorted({u.split("/")[2] for u in requests if u.startswith("http")})
         check("rede: só hosts esperados", set(hosts) <= {"panel.dinamize.com", "dinagits.github.io"}, ",".join(hosts))
         check("sem erros de console", not [e for e in errors if "404" not in e[1] and "Failed to load" not in e[1]], str(errors)[:300])

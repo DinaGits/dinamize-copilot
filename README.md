@@ -32,7 +32,7 @@ Equipe interna (repositório privado): `/plugin marketplace add DinaGits/dinamiz
 
 ## Como usar
 
-No Claude, diga **"Nexos"** ou **"abrir menu Dinamize"**. Para operar a plataforma, a extensão **Claude in Chrome** precisa estar conectada e a sessão da Dinamize logada. Na extensão Dinamize Copilot, abra o painel lateral no painel da Dinamize para ver sugestões da tela atual, a biblioteca de comandos e os guias.
+No painel Cowork do Claude in Chrome, digite **Copilot** ou descreva sua tarefa em linguagem natural. Para operar a plataforma, a extensão **Claude in Chrome** precisa estar conectada e a sessão da Dinamize logada. Na extensão Dinamize Copilot, abra o painel lateral no painel da Dinamize para ver sugestões da tela atual, a biblioteca de comandos e os guias.
 
 ## Desenvolvimento
 
@@ -51,4 +51,4 @@ Fluxo de contribuição: [CONTRIBUTING.md](CONTRIBUTING.md). Atualização de co
 
 ## Estado
 
-A base v0.2.0 está no PR #1. Consulte o [estado técnico](docs/project-status.md) para resultados e pendências do piloto comercial.
+A integração em avaliação está descrita em [Claude no Dinamize Copilot](docs/claude-integration.md). A base v0.2.0 está no PR #1. Consulte o [estado técnico](docs/project-status.md) para resultados e pendências do piloto comercial.

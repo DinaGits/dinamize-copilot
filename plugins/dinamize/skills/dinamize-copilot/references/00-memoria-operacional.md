@@ -1,6 +1,6 @@
 # 00 — Memória operacional (Google Drive): consultar, executar, registrar e aprender
 
-Este protocolo vale para **toda** execução feita por qualquer skill deste plugin (`dinamize-copilot`, `dinamize-nexos-jr`, `dinamize-contatos-segmentacao`, `dinamize-email-campanhas`, `dinamize-automacoes-captacao`, `dinamize-relatorios-crm`, `dinamize-popup-incrivel`), sempre que a tarefa envolver operar a conta de um cliente na Dinamize. Ele usa as ferramentas `mcp__Google_Drive__*` (ou o conector Google Drive disponível na sessão) para ler e gravar a pasta `AGENTE_DINAMIZE`, que é a memória operacional persistente entre execuções.
+Este protocolo vale para **toda** execução feita por qualquer skill deste plugin (`dinamize-copilot`, `dinamize-menu`, `dinamize-contatos-segmentacao`, `dinamize-email-campanhas`, `dinamize-automacoes-captacao`, `dinamize-relatorios-crm`, `dinamize-popup-incrivel`), sempre que a tarefa envolver operar a conta de um cliente na Dinamize. Ele usa as ferramentas `mcp__Google_Drive__*` (ou o conector Google Drive disponível na sessão) para ler e gravar a pasta `AGENTE_DINAMIZE`, que é a memória operacional persistente entre execuções.
 
 Se o conector do Google Drive não estiver disponível nesta sessão, informe a limitação ao usuário, continue a tarefa pelas instruções normais da skill (sem o passo de memória) e avise no fechamento que o registro/consulta não pôde ser feito.
 
@@ -57,7 +57,7 @@ Se a pasta `AGENTE_DINAMIZE` (ou qualquer uma das entradas acima) não existir a
 ## Regra 2 — Executar
 
 1. Siga o procedimento validado quando disponível; adapte só os parâmetros variáveis.
-2. Selecione a skill apropriada para a tarefa (ver roteamento em `dinamize-nexos-jr`) e use o navegador conectado à conta do cliente (Claude in Chrome, conforme as regras de cada skill).
+2. Selecione a skill apropriada para a tarefa (ver roteamento em `dinamize-menu`) e use o navegador conectado à conta do cliente (Claude in Chrome, conforme as regras de cada skill).
 3. Verifique se os elementos da interface correspondem ao procedimento. Se encontrar divergências, não insista cegamente no procedimento antigo — **interrompa a reprodução automática** e investigue a mudança antes de seguir por hipótese.
 4. Registre dificuldades e desvios encontrados durante a execução (vão para o relatório da Regra 3).
 5. Verifique se a operação foi realmente concluída inspecionando a tela (reabra a entidade ou confira a listagem); evite cliques extras de confirmação sem motivo.

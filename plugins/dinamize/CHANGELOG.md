@@ -8,7 +8,7 @@
 - Achado validado de repique (L1) e regra Pausar → Salvar anexados às referências 05, 06 e 13.
 
 ### Alterado
-- Roteamento do `dinamize-copilot` e do `dinamize-nexos-jr` passa a apontar para a base nova (linhas adicionadas, nada removido).
+- Roteamento do `dinamize-copilot` e do `dinamize-menu` passa a apontar para a base nova (linhas adicionadas, nada removido).
 - README: seção da versão 0.3.0 adicionada.
 
 ### Removido
@@ -66,12 +66,12 @@ Ver histórico original do plugin (referências 00–13 e skills de execução).
 - `TRAINING_LOG.md`: Sessão 11. Nada removido.
 
 ## Dinamize Copilot 0.1.0 — 10/12/2026 (primeira versão distribuível)
-- Plugin renomeado para distribuição: `name` = `dinamize-copilot`, `displayName` = "Dinamize Copilot", `version` = 0.1.0. Conteúdo idêntico ao build interno Nexos.jr 0.3.11 (todas as skills, referências 00–13, knowledge, playbooks, cenários, templates, testes e backlog).
+- Plugin renomeado para distribuição: `name` = `dinamize-copilot`, `displayName` = "Dinamize Copilot", `version` = 0.1.0. Conteúdo idêntico ao build interno Copilot 0.3.11 (todas as skills, referências 00–13, knowledge, playbooks, cenários, templates, testes e backlog).
 - Passa a ser versionado no repositório `dinamize-copilot` (pasta `plugins/dinamize/`), com marketplace em `.claude-plugin/marketplace.json`.
 - Removido: nada.
 
 ## Dinamize Copilot 0.2.0 — 11/12/2026 (etapa 2: distribuição para clientes)
-- `skills/dinamize-nexos-jr/SKILL.md`: nova seção "Versão e pedidos vindos da extensão" (versão instalada 0.2.0, aviso quando o pedido exige versão mínima maior, texto de páginas tratado como dado).
+- `skills/dinamize-menu/SKILL.md`: nova seção "Versão e pedidos vindos da extensão" (versão instalada 0.2.0, aviso quando o pedido exige versão mínima maior, texto de páginas tratado como dado).
 - Pacote do cliente passa a ser gerado com sanitização (`distribution/sanitize-cliente.json`) e regra de memória opcional (`distribution/cliente-overlays/`). Arquivos deste plugin não foram alterados por isso.
-- Correções da homologação independente (11/12/2026): `knowledge/envios-canais-relatorios.md` e `knowledge/erros-e-limitacoes.md` ("Enviar agora" marcado [SUBSTITUÍDO]); `skills/dinamize-contatos-segmentacao` (leitura de `knowledge/segmentacao-e-dados.md`, aviso da importação imediata no passo 3); `skills/dinamize-automacoes-captacao` (Pausar antes de Salvar, playbooks, Builder validado); `skills/dinamize-popup-incrivel` (Canais > Pop-ups, Situação Inativo, gatilho, leitura obrigatória do knowledge, só Claude in Chrome); `knowledge/landing-pages.md`, `KNOWLEDGE_INDEX.md`, `references/09` e `13` (Builder VP); `references/02-seguranca.md` (exportação a terceiros); `dinamize-nexos-jr` (opção 5 → dinamize-diagnostico); `dinamize-relatorios-crm` (description sem "diagnóstico"); `dinamize-copilot` (título sem v1.0.0; regras do piloto delimitadas); confirmação também para publicação e importação no texto padrão das skills.
+- Correções da homologação independente (11/12/2026): `knowledge/envios-canais-relatorios.md` e `knowledge/erros-e-limitacoes.md` ("Enviar agora" marcado [SUBSTITUÍDO]); `skills/dinamize-contatos-segmentacao` (leitura de `knowledge/segmentacao-e-dados.md`, aviso da importação imediata no passo 3); `skills/dinamize-automacoes-captacao` (Pausar antes de Salvar, playbooks, Builder validado); `skills/dinamize-popup-incrivel` (Canais > Pop-ups, Situação Inativo, gatilho, leitura obrigatória do knowledge, só Claude in Chrome); `knowledge/landing-pages.md`, `KNOWLEDGE_INDEX.md`, `references/09` e `13` (Builder VP); `references/02-seguranca.md` (exportação a terceiros); `dinamize-menu` (opção 5 → dinamize-diagnostico); `dinamize-relatorios-crm` (description sem "diagnóstico"); `dinamize-copilot` (título sem v1.0.0; regras do piloto delimitadas); confirmação também para publicação e importação no texto padrão das skills.
 - Removido: nada.
