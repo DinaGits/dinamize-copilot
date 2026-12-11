@@ -1,16 +1,20 @@
 name: Release
 on:
-  push:
-    tags: ['v*.*.*']
   workflow_dispatch:
     inputs:
       version:
         description: 'Versão (ex.: v0.1.0). O tag é criado quando o rascunho for publicado.'
         required: true
 permissions:
-  contents: write
+  contents: read
+concurrency:
+  group: release-${{ inputs.version }}
+  cancel-in-progress: false
 jobs:
   release:
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -18,6 +22,18 @@ jobs:
         with: { python-version: '3.12' }
       - uses: actions/setup-node@v4
         with: { node-version: '22' }
+      - name: Conferir versão
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          python3 - <<'PY_VERSION'
+          import json, os, re
+          with open("chrome-extension/manifest.json") as f:
+              expected = "v" + json.load(f)["version"]
+          version = os.environ["VERSION"]
+          if not re.fullmatch(r"v[0-9]+\.[0-9]+\.[0-9]+", version) or version != expected:
+              raise SystemExit(f"Informe a versão do manifesto: {expected}")
+          PY_VERSION
       - run: python3 scripts/validate.py && npm test
       - run: python3 scripts/build_dist.py
       - name: Canal público assinado (só se o segredo DZ_CHANNEL_SIGNING_KEY existir)
@@ -28,13 +44,18 @@ jobs:
             pip install --quiet cryptography
             python3 scripts/build_channel.py --out canal
             (cd canal && zip -qr ../dist/dinamize-copilot-canal.zip . -x '.git/*')
+            (cd dist && sha256sum dinamize-copilot-canal.zip >> SHA256SUMS.txt)
           else
             echo "Segredo DZ_CHANNEL_SIGNING_KEY ausente: canal não gerado (publique com build_channel.py localmente)."
           fi
       - name: Criar Release (rascunho)
         env:
           GH_TOKEN: ${{ github.token }}
-          VERSION: ${{ inputs.version || github.ref_name }}
+          VERSION: ${{ inputs.version }}
         run: |
+          if gh release view --json tagName --jq .tagName -- "$VERSION" >/dev/null 2>&1; then
+            echo "Já existe uma release para essa versão. Revise o rascunho ou a release existente."
+            exit 1
+          fi
           gh release create "$VERSION" dist/*.zip dist/SHA256SUMS.txt \
             --draft --target "$GITHUB_SHA" --title "Dinamize Copilot $VERSION" --notes-file CHANGELOG.md

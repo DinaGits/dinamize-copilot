@@ -20,3 +20,9 @@ Data: 11/12/2026. Escopo: extensão Chrome 0.2.0, plugin 0.2.0 (pacote do client
 - **Chave de assinatura:** quem tiver a chave privada pode publicar conteúdo aceito pela extensão. Guardar em gerenciador de senhas e no segredo `DZ_CHANNEL_SIGNING_KEY`; em caso de vazamento, gerar nova chave e publicar nova versão da extensão com a nova chave pública.
 - **Instalação em modo desenvolvedor:** enquanto a extensão não estiver na Chrome Web Store, o Chrome mostra o aviso de extensões em modo desenvolvedor e não atualiza o código automaticamente.
 - **Operação pelo Claude in Chrome:** as ações na Dinamize são executadas pelo Claude do cliente; a segurança depende das regras do plugin e das confirmações do próprio Claude in Chrome.
+
+## Revisão da preparação comercial
+
+- Os pedidos gerados passaram a usar somente nomes de produto, módulo e tela do catálogo como contexto da aba. Um teste inclui identificador numérico, segmento textual e parâmetro fictício na rota e verifica que nenhum deles entra no pedido.
+- Ao escolher «Abrir no Claude», o navegador recebe uma URL com o texto editado no parâmetro `q`. A aprovação para enviar a mensagem ocorre no Claude, depois dessa transferência. O painel informa o caminho do texto antes de o usuário escolher a ação.
+- O E2E usa uma chave descartável em uma cópia temporária da extensão e testa aceitação da assinatura, adulteração e rollback sem acessar o canal real.

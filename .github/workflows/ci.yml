@@ -22,3 +22,22 @@ jobs:
         run: npm test
       - name: Validação oficial do plugin e marketplace
         run: npx --yes @anthropic-ai/claude-code plugin validate .
+
+  extension-e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Preparar Chromium e dependências de teste
+        run: |
+          python3 -m pip install -r tests/e2e/requirements.txt
+          python3 -m playwright install --with-deps --no-shell chromium
+      - name: Testar extensão com páginas simuladas
+        run: python3 tests/e2e/run_extension_e2e.py
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: extension-e2e
+          path: test-results/extension
+          if-no-files-found: ignore

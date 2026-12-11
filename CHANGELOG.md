@@ -2,6 +2,12 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). O histórico detalhado do conhecimento do plugin está em `plugins/dinamize/CHANGELOG.md` e `plugins/dinamize/TRAINING_LOG.md`.
 
+## [Não lançado]
+
+- Handoff pelo painel com instruções persistentes, recuperação de falha de cópia e acesso à configuração. Pedidos gerados usam contexto da tela sem valores da rota.
+- E2E automatizado no CI com chave efêmera para o canal simulado. O processo retorna erro quando uma verificação falha.
+- Release em rascunho por disparo manual na main, com validação da versão e checksum do ZIP do canal quando gerado.
+
 ## [0.2.0] — 2026-12-11
 ### Adicionado
 - Canal público de distribuição (`scripts/build_channel.py`): marketplace do Claude, página de instalação, downloads e manifesto `stable.json` assinado (ECDSA P-256), para clientes sem acesso ao GitHub privado. Publicação depende de autorização.

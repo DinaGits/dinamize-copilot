@@ -37,7 +37,7 @@ Disponibilidade muda com frequência: confirme em support.claude.com antes de pr
 ## Publicar uma versão
 1. Atualize as versões (`plugin.json`, `marketplace.json`, `chrome-extension/manifest.json`, `package.json`) e o `CHANGELOG.md`.
 2. `python3 scripts/validate.py && npm test`.
-3. Merge na `main`, tag `vX.Y.Z` e push da tag. O workflow `release.yml` cria a Release com os zips.
+3. Após aprovação e merge na `main`, execute manualmente o workflow Release na `main` com a versão `vX.Y.Z`. Ele cria um rascunho. O mantenedor revisa os artefatos e publica após aprovação. A publicação do rascunho cria o tag.
 4. Clientes: reenviar o zip (upload com o mesmo nome substitui a versão anterior). Organizações com GitHub sync: disparar sincronização.
 
 ## Atualização

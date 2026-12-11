@@ -42,7 +42,9 @@ python3 scripts/build_content.py   # gera chrome-extension/data/*.json a partir 
 python3 scripts/build_dist.py      # gera dist/ (zips do plugin e da extensão)
 npm test                             # testes da extensão e do canal
 python3 scripts/build_channel.py --out ../dinamize-copilot-dist --key <chave.pem>   # canal público assinado
-python3 tests/e2e/prepare_channels.py --key <chave.pem> && python3 tests/e2e/run_extension_e2e.py   # E2E (Playwright + Chrome)
+python3 -m pip install -r tests/e2e/requirements.txt
+python3 -m playwright install --no-shell chromium
+python3 tests/e2e/run_extension_e2e.py   # E2E simulado com assinatura efêmera
 ```
 
 Fluxo de contribuição: [CONTRIBUTING.md](CONTRIBUTING.md). Atualização de conhecimento: [docs/knowledge-update.md](docs/knowledge-update.md).

@@ -1,5 +1,6 @@
 # Build
 dist/
+test-results/
 *.zip
 !distribution/releases/.gitkeep
 node_modules/
