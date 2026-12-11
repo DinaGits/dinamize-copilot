@@ -13,4 +13,14 @@
 | P9 | Envio de tag pelo ambiente de trabalho bloqueado (403), impedindo gerar a release | GitHub Actions | `workflow_dispatch` no workflow Release (disparo pelo botão "Run workflow"). |
 | P10 | O disparo duplo do workflow criou um rascunho de release v0.1.0 duplicado | Releases do repositório privado | Mantido até autorização para excluir (rascunho, não visível a clientes). |
 
-Itens apontados pela homologação independente do plugin: ver `docs/test-report.md`.
+| P11 | "Enviar agora" ensinado como caminho e contorno, contradizendo a regra de nunca usar | `knowledge/envios-canais-relatorios.md`, `knowledge/erros-e-limitacoes.md` | Marcado [SUBSTITUÍDO]; padrão é agendar com aprovação. |
+| P12 | A importação começa ao clicar "Próximo passo" no passo 3, e a skill não avisava | `dinamize-contatos-segmentacao` | Leitura obrigatória do knowledge + aprovação antes do clique. |
+| P13 | "Salvar automação" ativa o fluxo, sem aviso na skill | `dinamize-automacoes-captacao` | Pausar antes de salvar + playbooks. |
+| P14 | Skill de pop-up com menu errado, Situação padrão Ativo e fallback para outro navegador | `dinamize-popup-incrivel` | Canais > Pop-ups, Inativo, gatilho perguntado, só Claude in Chrome. |
+| P15 | Builder de landing pages dado como "não testado" e "validado" ao mesmo tempo | `knowledge/landing-pages.md`, índice, referências 09 e 13 | Status unificado (VP, sessão 8), anteriores marcados. |
+| P16 | Sem regra explícita contra enviar exportações a terceiros | `references/02-seguranca.md` | Regra adicionada (LGPD). |
+| P17 | Roteamento do diagnóstico ambíguo | `dinamize-nexos-jr`, `dinamize-relatorios-crm` | Opção 5 → `dinamize-diagnostico`. |
+| P18 | Versões incoerentes (v1.0.0 na skill) e regras do piloto aplicadas a todos | `dinamize-copilot` | Título sem versão própria; regras do piloto delimitadas. |
+| P19 | Pacote do cliente com Drive obrigatório, repositório privado e time interno | pacote do cliente | Substituições em `sanitize-cliente.json`. |
+
+Detalhes da homologação: `docs/test-report.md`.

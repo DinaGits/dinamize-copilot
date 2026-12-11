@@ -98,5 +98,5 @@ Substituir procedimentos V por H somente com evidência de execução; manter hi
 - Base de conhecimento modular e matriz de competências: `${CLAUDE_PLUGIN_ROOT}/KNOWLEDGE_INDEX.md` e `CAPABILITIES.md`.
 
 ## Lacunas registradas em 10/12/2026 (Sessão 7 — landing pages)
-- Novo editor Dinamize Builder (beta) não testado.
+- Novo editor Dinamize Builder (beta) não testado. [RESOLVIDO em 10/12/2026, sessão 8 — ver `knowledge/landing-pages.md`]
 - Publicação de LP (domínio próprio, URL amigável, efeito da Data de término) não validada; depende de autorização.

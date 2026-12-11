@@ -19,7 +19,7 @@ O usuário (Vinicius, Customer Success/Onboarding da Dinamize) usa esta skill pa
 
 ## Navegador
 
-Usar o **Claude in Chrome** (sessão da Dinamize já logada), conforme a skill `dinamize-copilot`. Se ele não estiver disponível, usar o navegador integrado e pedir login se necessário. Antes do primeiro passo, carregar a skill do navegador escolhido. Em caso de erro repetido (2-3 tentativas) ou tela inesperada, parar e perguntar.
+Usar o **Claude in Chrome** (sessão da Dinamize já logada), conforme a skill `dinamize-copilot`. Se ele não estiver disponível, avise o usuário e peça para habilitar o Claude in Chrome (não use outro navegador). [ATUALIZADO em 11/12/2026, alinhado à regra das demais skills] Antes do primeiro passo, carregar a skill do navegador escolhido. Em caso de erro repetido (2-3 tentativas) ou tela inesperada, parar e perguntar.
 
 ## Memória operacional
 
@@ -67,7 +67,7 @@ Apresentar o conceito ao usuário em um resumo curto **antes de construir** só 
 
 ### 4. Construção no editor
 
-1. Abrir a Dinamize no navegador e navegar até **Captação > Pop-ups** (ou equivalente) e iniciar **novo pop-up**. Explorar a interface com leitura de página antes de clicar: o editor pode mudar, então não assumir posições fixas.
+1. Abrir a Dinamize no navegador e navegar até **Canais > Pop-ups** [VP, `knowledge/popups-cupom-fluxo-conversao.md`] (antes registrado como "Captação > Pop-ups") e iniciar **novo pop-up**. Explorar a interface com leitura de página antes de clicar: o editor pode mudar, então não assumir posições fixas.
 2. Escolher o tipo/modelo mais próximo do formato definido (roleta, etc.) e dar o nome claro.
 3. Montar apenas o visual, aplicando o **padrão incrível**:
    - **Fidelidade à marca**: paleta, fontes, logo e estilo de botão do cliente; contraste de texto AA (legível sobre o fundo, inclusive no mobile).
@@ -78,7 +78,7 @@ Apresentar o conceito ao usuário em um resumo curto **antes de construir** só 
    - **Texto**: tom de voz do cliente, português correto, sem emojis a menos que a marca use, sem promessa não confirmada.
    - **Acabamento**: espaçamentos consistentes, alinhamento, cantos e sombras no mesmo estilo, estado de sucesso (prêmio) tão bem cuidado quanto a tela inicial.
 4. Se o editor tiver visualização/preview, usar para checar desktop e mobile e todos os estados visuais (inicial, resultado, erro) e corrigir o que estiver feio.
-5. **Não abrir ou alterar abas de regras/configurações**. Se o editor exigir passar por elas para salvar, seguir sem editar e perguntar se bloquear.
+5. **Não abrir ou alterar abas de regras/configurações**. Se o editor exigir passar por elas para salvar, seguir sem editar e perguntar se bloquear. **Exceções [VP]: a Situação vem como "Ativo" por padrão — mude para "Inativo" antes de salvar; e o gatilho é obrigatório — pergunte ao usuário qual usar.**
 
 ### 5. Salvar como inativo e conferir
 
@@ -108,4 +108,4 @@ Responder de forma curta, em português:
 - Grade de produtos: use o bloco Código customizado com HTML em tabela (imagens por URL do CDN do cliente).
 - Duplicar → Seleção de Site leva o pop-up para outro domínio, mas reaproveita o mesmo formulário.
 - Para entregar o cupom por e-mail: fluxo modelo **Conversão** com o formulário do pop-up, salvo **Pausado**.
-- Detalhes: `knowledge/popups-cupom-fluxo-conversao.md`.
+- Leitura obrigatória antes de operar o editor: `${CLAUDE_PLUGIN_ROOT}/knowledge/popups-cupom-fluxo-conversao.md` (caminho de menu, Situação, gatilho, grade de produtos, cupom fictício). O bloco Roleta ainda não tem procedimento validado (PE).

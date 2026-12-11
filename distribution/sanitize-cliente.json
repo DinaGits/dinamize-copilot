@@ -68,6 +68,50 @@
     [
       "copiloto do time de Customer Success e Onboarding da Dinamize",
       "copiloto de quem opera a Dinamize"
+    ],
+    [
+      "este último estabelece o protocolo obrigatório de memória operacional via Google Drive",
+      "este último descreve a memória operacional OPCIONAL via Google Drive (só com o conector ativo e autorização do usuário; sem isso, siga sem memória)"
+    ],
+    [
+      "A pasta já existe no Drive do usuário",
+      "Se o usuário autorizar o uso da memória, a pasta fica no Drive dele"
+    ],
+    [
+      "crie a estrutura faltante antes de prosseguir e avise o usuário que a memória operacional foi inicializada",
+      "pergunte se ele quer criá-la; só crie com autorização e avise que a memória operacional foi inicializada; sem autorização, prossiga sem memória"
+    ],
+    [
+      "Isso já está embutido nas instruções de cada skill; não pule esse passo.",
+      "No pacote do cliente essa memória é opcional: use-a só com o conector do Google Drive e autorização do usuário."
+    ],
+    [
+      "- Memória operacional: toda execução (qualquer que seja a skill de destino) segue o protocolo",
+      "- Memória operacional (opcional, só com Google Drive conectado e autorização do usuário): a execução pode seguir o protocolo"
+    ],
+    [
+      "Toda execução consulta e atualiza a pasta `AGENTE_DINAMIZE` no Google Drive do usuário",
+      "Opcional: com o Google Drive conectado e autorização do usuário, a execução pode consultar e atualizar a pasta `AGENTE_DINAMIZE`"
+    ],
+    [
+      "para o time de CS/Onboarding da Dinamize",
+      "para clientes da Dinamize"
+    ],
+    [
+      "- Claude Code: `/plugin install dinamize-copilot --marketplace DinaGits/dinamize-copilot` \\(requer acesso ao repositório privado\\).",
+      "- Claude: Personalizar → Plugins → Adicionar marketplace → `DinaGits/dinamize-copilot-dist`. Claude Code: `/plugin marketplace add DinaGits/dinamize-copilot-dist`."
+    ],
+    [
+      "- Repositório e documentação: `DinaGits/dinamize-copilot` \\(`docs/deployment.md`\\).",
+      "- Página de instalação: https://dinagits.github.io/dinamize-copilot-dist/"
+    ],
+    [
+      "verificar com CS/Produto",
+      "verificar com o Suporte Dinamize"
+    ],
+    [
+      "com CS/Produto",
+      "com o Suporte Dinamize"
     ]
   ],
   "proibidos": [

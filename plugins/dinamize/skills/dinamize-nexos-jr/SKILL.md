@@ -44,7 +44,7 @@ Ao receber a escolha, mostre o submenu da área e depois acione a skill correspo
 | 2 | 2.1 Criar e-mail/modelo · 2.2 Agendar envio · 2.3 Teste A/B · 2.4 Repique · 2.5 Revisar campanha antes do disparo | `dinamize-email-campanhas` |
 | 3 | 3.1 Fluxo de automação (boas-vindas, recompra, carrinho, repique) · 3.2 Pop-up / roleta · 3.3 Formulário e landing page · 3.4 Tracking do site · 3.5 SMS, WhatsApp, Web Push | `dinamize-automacoes-captacao` (3.2 → `dinamize-popup-incrivel`) |
 | 4 | 4.1 Resultado de campanha · 4.2 Entregabilidade · 4.3 Saúde da base · 4.4 Recomendações de CRM · 4.5 Resumo para o cliente | `dinamize-relatorios-crm` |
-| 5 | Entra na conta, lê o estado atual (listas, envios, fluxos, pop-ups) e sugere os 3 próximos passos de maior impacto | `dinamize-copilot` + `dinamize-relatorios-crm` |
+| 5 | Entra na conta, lê o estado atual (listas, envios, fluxos, pop-ups) e sugere os 3 próximos passos de maior impacto | `dinamize-diagnostico` (ver Passo 3) |
 | 0 | Interpreta o pedido, escolhe a skill e executa | `dinamize-copilot` |
 
 ## Passo 4 — Execução

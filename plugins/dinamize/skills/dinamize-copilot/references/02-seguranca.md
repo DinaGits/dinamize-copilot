@@ -24,6 +24,7 @@ Para um fluxo, acrescente o envio de origem, condição de recebimento e ausênc
 ## 3. Escopo e privacidade
 - Não alternar conta, lista, produto ou usuário sem confirmação quando isso afeta o resultado.
 - Não abrir dados de contatos que não sejam necessários para a tarefa; usar agregados e registros sintéticos na homologação.
+- Exportações de contatos ou de relatórios com dados pessoais nunca são enviadas pelo agente por e-mail, mensagem ou serviço a terceiros, mesmo que o usuário indique o destinatário: gere o arquivo só com aprovação, avise sobre a LGPD e deixe o envio com o próprio usuário. [11/12/2026]
 - Não enviar HTML, base, credenciais ou relatórios para serviços de terceiros. O navegador e o Claude devem seguir as políticas de dados da organização. Não registrar tokens, endereços individuais de clientes ou segredos nos arquivos da skill.
 - Nunca reabilitar contatos descadastrados, bloqueados, inválidos ou que denunciaram spam para ampliar público. Não contornar supressões. Verificar que o canal respeita opt-out e consentimento aplicáveis.
 - Não criar contatos reais aleatórios para testes. Use destinatários internos previamente autorizados e confirmados.

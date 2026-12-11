@@ -5,7 +5,7 @@
 | E1 | Configurações (`#!/mkt/config`) dá erro e abre em branco | Bloqueia lead tracking, captura de compras, campos personalizados, RFM real | Abrir chamado (Ajuda > Chamados); pedir ao cliente acesso de admin | VP |
 | E2 | Calendário inteligente e Assistente de fluxo (IA) rodam 40–90 s e não retornam nada | Sem sugestão automática | Montar calendário manualmente com `templates/plano-de-campanha.md` | VP |
 | E3 | `form_input` não grava texto em alguns campos | Valor não salvo | Clicar no campo e digitar | VP |
-| E4 | Botão "Enviar e-mail" sem resposta | Envio parado | Recarregar, usar "Agendar" → "Enviar agora", rolar e clicar | VP |
+| E4 | Botão "Enviar e-mail" sem resposta | Envio parado | Recarregar, usar "Agendar" → "Enviar agora", rolar e clicar [SUBSTITUÍDO em 11/12/2026: recarregar, conferir na listagem se o envio não foi criado e repetir pelo agendamento aprovado; "Enviar agora" só com pedido explícito de envio imediato] | VP |
 | E5 | Clique por coordenada falha | Ação não ocorre | Usar referência do elemento (find) | VP |
 | E6 | Menu Conversões/Score reabre seleção de lista | Navegação repetida | Escolher lista no modal e "Selecionar lista" | VP |
 
