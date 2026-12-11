@@ -23,10 +23,13 @@
       </li>
       <li>
         <h2>Instale o plugin Dinamize Copilot no Claude</h2>
+        <p id="install-zip">No Claude, abra <b>Personalizar → Plugins → Adicionar → Enviar plugin</b> e selecione o ZIP do plugin que veio com o pacote de homologação.</p>
+        <div id="install-marketplace" hidden>
         <p>No Claude, abra <b>Personalizar → Plugins → Adicionar marketplace</b>, cole o endereço abaixo e instale <b>Dinamize Copilot</b>. Assim você recebe as atualizações clicando em <b>Atualizar</b>.</p>
         <p class="copyline"><code id="market"></code> <button id="copy-market" class="ghost">Copiar</button></p>
         <p class="muted">Não aparece "Adicionar marketplace"? Baixe o arquivo do plugin na página de instalação e use <b>Adicionar → Enviar plugin</b>.</p>
-        <button id="install-page" class="ghost">Página de instalação</button>
+        <button id="install-page" class="ghost" hidden>Página de instalação</button>
+        </div>
       </li>
       <li>
         <h2>Instale o Claude in Chrome</h2>
@@ -34,12 +37,12 @@
         <button data-open="https://claude.com/claude-for-chrome" class="ghost">Conhecer o Claude in Chrome</button>
       </li>
       <li>
-        <h2>Abra a Dinamize e clique no ícone do Dinamize Copilot</h2>
-        <p>O painel lateral mostra o que dá para fazer na tela atual. Escolha uma tarefa e clique em <b>Usar no Claude in Chrome</b>.</p>
+        <h2>Converse no painel Cowork do Claude</h2>
+        <p>Na aba da Dinamize, clique no ícone oficial do Claude, escreva <b>Copilot</b> ou descreva o que deseja fazer. A extensão Dinamize fica disponível para consultar guias da tela.</p>
         <button data-open="https://panel.dinamize.com/">Abrir o painel Dinamize</button>
       </li>
     </ol>
-    <p class="muted small">Privacidade: a extensão só lê o endereço das páginas da Dinamize. Ela não lê dados dos seus contatos, não envia informações a servidores e não age na plataforma sozinha.</p>
+    <p class="muted small">Privacidade. O painel usa a URL da aba ativa para identificar a tela. A conversa acontece diretamente no Claude. A extensão Claude in Chrome tem permissões próprias.</p>
   </main>
   <script type="module" src="welcome.js"></script>
 </body>

@@ -8,13 +8,13 @@ const routes = JSON.parse(readFileSync(new URL('../../content/routes.json', impo
 const { commands } = JSON.parse(readFileSync(new URL('../../content/commands.json', import.meta.url)));
 const get = (id) => commands.find((c) => c.id === id);
 
-test('prompt contextual cita plugin, skill e tela, sem id da lista', () => {
-  const m = matchScreen('https://panel.dinamize.com/#!/mkt/contact/segmentation-new/61', routes.screens);
+test('prompt contextual cita plugin, skill e tela, sem identificadores ou parâmetros da rota', () => {
+  const m = matchScreen('https://panel.dinamize.com/#!/mkt/contact/segmentation-new/61/conta-ficticia?email=pessoa%40example.test', routes.screens);
   const p = buildPrompt(get('tela-explicar'), m);
   assert.match(p, /plugin Dinamize Copilot/);
   assert.match(p, /skill dinamize-copilot/);
   assert.match(p, /Nova segmentação/);
-  assert.ok(!p.includes('/61'), 'não deve vazar id da lista');
+  assert.doesNotMatch(p, /\/61|conta-ficticia|example\.test/);
   assert.ok(!/\{(tela|modulo|produto|rota)\}/.test(p), 'sem placeholders');
 });
 

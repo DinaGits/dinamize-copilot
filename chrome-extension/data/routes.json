@@ -16,7 +16,7 @@
         "base-avaliar",
         "estrategia-crm",
         "resultados-analisar",
-        "menu-nexos"
+        "menu-Copilot"
       ],
       "guides": [],
       "tips": [
@@ -372,7 +372,7 @@
       "name": "Novo fluxo",
       "match": {
         "host": "panel.dinamize.com",
-        "hashPattern": "^#!/mkt/send/workflow/new/"
+        "hashPattern": "^#!/mkt/send/workflow/new(?:/|[?#]|$)"
       },
       "description": "Escolha de modelo de fluxo ou \"Crie do zero\".",
       "evidence": "VP",
@@ -423,7 +423,7 @@
       "name": "Fluxos de automação",
       "match": {
         "host": "panel.dinamize.com",
-        "hashPattern": "^#!/mkt/send/workflow/"
+        "hashPattern": "^#!/mkt/send/workflow(?:/|[?#]|$)"
       },
       "description": "Lista e edição de fluxos.",
       "evidence": "VP",
@@ -751,7 +751,7 @@
       "evidence": "PE",
       "suggestions": [
         "tela-explicar",
-        "menu-nexos",
+        "menu-Copilot",
         "base-avaliar"
       ],
       "guides": [],

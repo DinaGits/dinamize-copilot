@@ -6,10 +6,10 @@
 | Hora aprox. | Atividade | Resultado | Itens criados |
 |---|---|---|---|
 | Manhã | Estudo do dashboard e menus | Mapa de URLs | — |
-| Manhã | Segmentação de contatos quentes aptos | Salva, contagem 3 | Filtro `[Teste Nexos] Contatos quentes aptos` |
-| 10:19 | Envio pontual segmentado (autorizado pelo usuário) | 3/3 entregues | Envio `[Teste Nexos] Envio segmentado contatos quentes` |
-| Manhã | Fluxos Boas-vindas e Carrinho abandonado | Salvos **pausados** | 2 fluxos `[Teste Nexos]` |
-| Manhã | Campanha | Criada | `[Teste Nexos] Aprendizado` |
+| Manhã | Segmentação de contatos quentes aptos | Salva, contagem 3 | Filtro `[Teste Copilot] Contatos quentes aptos` |
+| 10:19 | Envio pontual segmentado (autorizado pelo usuário) | 3/3 entregues | Envio `[Teste Copilot] Envio segmentado contatos quentes` |
+| Manhã | Fluxos Boas-vindas e Carrinho abandonado | Salvos **pausados** | 2 fluxos `[Teste Copilot]` |
+| Manhã | Campanha | Criada | `[Teste Copilot] Aprendizado` |
 | Tarde | Matriz RFM (referência Arelle) | Configuração salva, calculando | Config. RFM lista 61 |
 | Tarde | Calendário janeiro/2027 e aprendizados no Drive | Documentos criados | 2 docs em AGENTE_DINAMIZE |
 | Tarde | IA: Calendário e Assistente | Sem retorno (E2) | — |

@@ -14,7 +14,7 @@ Este repositório é a **fonte central e versionada** do conhecimento do Dinamiz
 - Nunca registrar credenciais, tokens, cookies, e-mails ou dados pessoais de contatos. Use contagens agregadas. Nomes de clientes só em arquivos internos (ver `distribution/exclude-cliente.txt`).
 - Testes na Dinamize: conta de teste, site `scriptlari.dinamizeweb.com.br`, cupons fictícios, prefixo `TREINAMENTO_`.
 - Pacote do cliente: nomes de clientes, contas, listas e pessoas internas podem ficar no repositório, mas **todo termo novo desse tipo** deve entrar em `distribution/sanitize-cliente.json` (substituição + `proibidos`). `validate.py` bloqueia o PR se algum termo interno chegar ao pacote do cliente.
-- Ao subir a versão do plugin, atualize também a linha "Versão instalada do plugin" em `skills/dinamize-nexos-jr/SKILL.md` e, se o conteúdo da extensão mudar, `content/VERSION`.
+- Ao subir a versão do plugin, atualize também a linha "Versão instalada do plugin" em `skills/dinamize-menu/SKILL.md` e, se o conteúdo da extensão mudar, `content/VERSION`.
 - Nunca coloque a chave privada do canal (`dinamize-canal-assinatura.pem`) no repositório.
 
 ## Onde registrar

@@ -2,6 +2,15 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). O histórico detalhado do conhecimento do plugin está em `plugins/dinamize/CHANGELOG.md` e `plugins/dinamize/TRAINING_LOG.md`.
 
+## [Não lançado]
+
+- Conversa e execução no painel Cowork do Claude in Chrome. A extensão Dinamize atua como guia contextual e deixa de copiar pedidos ou inseri-los em URLs. Marca e comando Copilot padronizados.
+- Contexto isolado por janela, com atualização ao navegar e trocar de aba. Candidatos: extensão e conteúdo 0.2.1, plugin cliente 0.2.2.
+
+- Handoff pelo painel com instruções persistentes, recuperação de falha de cópia e acesso à configuração. Pedidos gerados usam contexto da tela sem valores da rota.
+- E2E automatizado no CI com chave efêmera para o canal simulado. O processo retorna erro quando uma verificação falha.
+- Release em rascunho por disparo manual na main, com validação da versão e checksum do ZIP do canal quando gerado.
+
 ## [0.2.0] — 2026-12-11
 ### Adicionado
 - Canal público de distribuição (`scripts/build_channel.py`): marketplace do Claude, página de instalação, downloads e manifesto `stable.json` assinado (ECDSA P-256), para clientes sem acesso ao GitHub privado. Publicação depende de autorização.
@@ -18,7 +27,7 @@ Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). O históri
 ## [0.1.0] — 2026-12-10
 ### Adicionado
 - Repositório privado `DinaGits/dinamize-copilot` como fonte central e versionada.
-- Plugin **Dinamize Copilot 0.1.0** em `plugins/dinamize/` (conteúdo integral do build interno Nexos.jr 0.3.11: 9 skills, referências 00–13, knowledge, playbooks, cenários, templates, testes, backlog). Validado com `claude plugin validate`.
+- Plugin **Dinamize Copilot 0.1.0** em `plugins/dinamize/` (conteúdo integral do build interno Copilot 0.3.11: 9 skills, referências 00–13, knowledge, playbooks, cenários, templates, testes, backlog). Validado com `claude plugin validate`.
 - Marketplace `dinamize` em `.claude-plugin/marketplace.json`.
 - Políticas em `security/` (4 níveis de ação, confirmação, privacidade/LGPD, permissões).
 - Extensão Chrome **Dinamize Copilot** (MV3, painel lateral): identificação de tela, sugestões, biblioteca de comandos, guias/checklists, destaque de elementos, preparo de prompt para o Claude.

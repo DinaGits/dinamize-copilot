@@ -1,8 +1,8 @@
 {
-  "version": "0.2.0",
+  "version": "0.2.1",
   "files": {
-    "routes.json": "2b4d388503ece871d5c6fc7eecd96cc014158e4bc0bd8b3ab068559f0b464521",
-    "commands.json": "381cc18ec4d43c3e1b48cc3e2eaaed3d1995f86e65649edad53461136eb75fae",
+    "routes.json": "e9b8820604ce47d30794cb6161529e8dc7cce7dd106cf3511283327b21d1d73e",
+    "commands.json": "20fe251ee39290f542bd834f2533b59189e820010eeacf61abfb56763e3b1664",
     "guides.json": "a01e59a5d3d00ff588694015ecd8826371bb0f338c240a76cb37455b9426a676"
   }
 }

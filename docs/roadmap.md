@@ -1,5 +1,7 @@
 # Roadmap
 
+A preparação comercial, a evidência atual e as próximas aprovações estão no [estado técnico](project-status.md).
+
 ## v0.1.0 — 10/12/2026 (esta versão)
 Repositório, plugin distribuível, marketplace, políticas, extensão MV3 com guia contextual e biblioteca de comandos, CI/release.
 

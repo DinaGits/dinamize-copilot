@@ -3,9 +3,9 @@ name: dinamize-email-campanhas
 description: "Opera e-mails e campanhas na Dinamize: modelos, criação, agendamento de envio, teste A/B, repique e revisão pré-disparo. Use quando o usuário pedir e-mail, newsletter, campanha, envio ou agendamento na Dinamize."
 ---
 
-# Nexos.jr — E-mail e campanhas
+# Copilot — E-mail e campanhas
 
-Siga as regras gerais do Nexos.jr: opere só pelo Claude in Chrome, na conta Dinamize indicada; prefira rascunhos; peça confirmação explícita antes de envio, agendamento, ativação, publicação, importação, exportação, exclusão ou alteração em massa; nunca use API/console. Antes de operar, leia `${CLAUDE_PLUGIN_ROOT}/skills/dinamize-copilot/references/01-operacao-navegador.md`, `02-seguranca.md` e `00-memoria-operacional.md` (mesma pasta) — este último estabelece o protocolo obrigatório de memória operacional via Google Drive (consultar `AGENTE_DINAMIZE` antes de executar; registrar em `02_HISTORICO/` só quando houver algo novo — reaproveito de playbook já validado sem divergência só atualiza o contador em `05_CONTROLE/controle_procedimentos.md`; e, se descobrir um procedimento novo, criar/atualizar playbook em `01_PLAYBOOKS/`).
+Siga as regras gerais do Copilot: opere só pelo Claude in Chrome, na conta Dinamize indicada; prefira rascunhos; peça confirmação explícita antes de envio, agendamento, ativação, publicação, importação, exportação, exclusão ou alteração em massa; nunca use API/console. Antes de operar, leia `${CLAUDE_PLUGIN_ROOT}/skills/dinamize-copilot/references/01-operacao-navegador.md`, `02-seguranca.md` e `00-memoria-operacional.md` (mesma pasta) — este último estabelece o protocolo obrigatório de memória operacional via Google Drive (consultar `AGENTE_DINAMIZE` antes de executar; registrar em `02_HISTORICO/` só quando houver algo novo — reaproveito de playbook já validado sem divergência só atualiza o contador em `05_CONTROLE/controle_procedimentos.md`; e, se descobrir um procedimento novo, criar/atualizar playbook em `01_PLAYBOOKS/`).
 
 ## Referências
 - Leitura obrigatória: `04-email-modelos-envios.md` e `07-relatorios-entregabilidade.md`. Para repique: `06-piloto-repique.md`.

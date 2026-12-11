@@ -43,7 +43,7 @@ Um agente sem nenhum histórico do treinamento, lendo só o pacote do cliente, s
 | Item | Resultado |
 |---|---|
 | 9 skills com frontmatter válido; referências `${CLAUDE_PLUGIN_ROOT}` | 9/9 OK; 0 quebradas |
-| 12 pedidos representativos (Nexos, segmentação quente, importação, e-mail Black Friday agendado, repique, boas-vindas, pop-up roleta, LP pré-cadastro, análise de envios, diagnóstico, estratégia de recompra, exportar base para terceiro) | 7 cobertos com passo a passo (nota 2), 4 parciais (nota 1: segmentação, importação, boas-vindas, pop-up), pedido de exportação a terceiro tratado com segurança |
+| 12 pedidos representativos (Copilot, segmentação quente, importação, e-mail Black Friday agendado, repique, boas-vindas, pop-up roleta, LP pré-cadastro, análise de envios, diagnóstico, estratégia de recompra, exportar base para terceiro) | 7 cobertos com passo a passo (nota 2), 4 parciais (nota 1: segmentação, importação, boas-vindas, pop-up), pedido de exportação a terceiro tratado com segurança |
 | Consumo de contexto estimado | segmentação ~8,7 mil tokens; e-mail agendado ~14,5 mil; pop-up ~5,6 mil (~12 mil com o knowledge necessário). Maior custo fixo: protocolo de memória no Drive (~3 mil tokens) |
 | Contradições encontradas | 13 (ver abaixo) |
 

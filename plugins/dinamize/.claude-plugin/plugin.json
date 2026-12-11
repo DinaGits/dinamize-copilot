@@ -1,7 +1,7 @@
 {
   "name": "dinamize-copilot",
-  "version": "0.2.0",
-  "description": "Copiloto sênior de Marketing e CRM da Dinamize: guia por menu (Nexos.jr), opera a Dinamize Marketing pelo Claude in Chrome com aprovação em ações críticas e traz base de conhecimento, playbooks de ciclo de vida e diagnóstico de conta. Derivado do build interno Nexos.jr 0.3.11.",
+  "version": "0.2.1",
+  "description": "Copiloto sênior de Marketing e CRM da Dinamize: guia por menu (Copilot), opera a Dinamize Marketing pelo Claude in Chrome com aprovação em ações críticas e traz base de conhecimento, playbooks de ciclo de vida e diagnóstico de conta. Derivado do build interno Copilot 0.3.11.",
   "author": {
     "name": "Dinamize — Customer Success (Vinicius Alves)"
   },
@@ -11,9 +11,9 @@
     "marketing",
     "e-commerce",
     "copiloto",
-    "nexos"
+    "Copilot"
   ],
-  "displayName": "Dinamize Copilot",
+  "displayName": "Dinamize Copilot — Interno",
   "license": "LicenseRef-Dinamize-Proprietary",
   "homepage": "https://www.dinamize.com.br"
 }

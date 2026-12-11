@@ -3,7 +3,7 @@
 // 2) Destaca visualmente um botão/link pelo texto, quando o usuário pede. Não clica, não preenche, não lê dados de contatos.
 (() => {
   const send = () => {
-    try { chrome.runtime.sendMessage({ type: 'nav', url: location.href, title: document.title }); } catch (_) {}
+    chrome.runtime.sendMessage({ type: 'nav' }).catch(() => {});
   };
   window.addEventListener('hashchange', send);
   window.addEventListener('popstate', send);
@@ -36,7 +36,8 @@
   }
 
   chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
-    if (msg?.type === 'highlight') sendResponse({ count: highlight(String(msg.text || '')) });
+    if (msg?.type === 'getPageContext') sendResponse({ url: location.href });
+    else if (msg?.type === 'highlight') sendResponse({ count: highlight(String(msg.text || '')) });
     else if (msg?.type === 'clearHighlight') { clear(); sendResponse({ ok: true }); }
     return false;
   });

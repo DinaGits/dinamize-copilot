@@ -2,7 +2,7 @@
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "dinamize",
   "description": "Plugins oficiais da Dinamize para o Claude: copiloto de Marketing e CRM para a plataforma Dinamize.",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "owner": {
     "name": "Dinamize",
     "url": "https://www.dinamize.com.br"
@@ -11,8 +11,8 @@
     {
       "name": "dinamize-copilot",
       "source": "./plugins/dinamize",
-      "displayName": "Dinamize Copilot",
-      "description": "Copiloto sênior de Marketing e CRM da Dinamize: opera a Dinamize Marketing pelo Claude in Chrome, com base de conhecimento, playbooks de ciclo de vida e diagnóstico de conta.",
+      "displayName": "Dinamize Copilot — Interno",
+      "description": "Edição interna para Customer Success da Dinamize: opera a Dinamize Marketing pelo Claude in Chrome, com base de conhecimento, playbooks de ciclo de vida e diagnóstico de conta.",
       "category": "productivity",
       "tags": [
         "dinamize",

@@ -12,8 +12,7 @@ flowchart LR
   C -->|build_content.py| E["chrome-extension/data\n+ manifesto SHA-256"]
   ZC --> CL["Claude do cliente\n(chat, Cowork, Chrome)"]
   E --> X["Extensão Dinamize Copilot\n(painel lateral)"]
-  X -->|lê URL/título| D["panel.dinamize.com\nstudio.dinamize.com.br"]
-  X -->|prompt copiado pelo usuário| CL
+  X -->|reconhece a URL da aba ativa| D["panel.dinamize.com\nstudio.dinamize.com.br"]
   CL -->|Claude in Chrome| D
 ```
 
@@ -23,6 +22,8 @@ flowchart LR
 3. **Custo zero de IA para a Dinamize**: o processamento acontece na conta Claude do cliente. A extensão não chama API nenhuma.
 4. **Interno x cliente**: o mesmo plugin gera dois pacotes; arquivos com nomes de clientes ou histórico interno ficam fora do pacote do cliente (`distribution/exclude-cliente.txt`).
 5. **Infra mínima**: sem servidor. GitHub (repo, Actions, Releases) é toda a infraestrutura da v0.1.0.
+
+O canal de distribuição publica os artefatos para clientes após autorização. A extensão usa o canal para dados e avisos de versão. O navegador gerencia a instalação do código. A conversa acontece no painel oficial do Claude. A extensão Dinamize é opcional e usa o contexto local para sugerir guias. Veja a [integração recomendada](claude-integration.md).
 
 ## Como a estrutura de referência foi adaptada
 | Proposta inicial | Implementado | Motivo |
@@ -39,9 +40,9 @@ flowchart LR
 | Arquivo | Papel |
 |---|---|
 | `manifest.json` | MV3, `sidePanel`, `storage`, `clipboardWrite`, hosts só da Dinamize |
-| `background/service-worker.js` | Acompanha a aba ativa e publica o contexto (URL/título só de abas Dinamize) |
+| `background/service-worker.js` | Registra o painel lateral e as boas-vindas |
 | `content/context.js` | Avisa mudança de rota da SPA (`#!/…`) e destaca botões por texto, sem clicar |
 | `services/context-matcher.js` | URL → tela; sugestões e guias da tela; remove ids da rota |
 | `services/prompt-builder.js` | Monta o prompt com plugin, skill, tela e regra de aprovação por nível |
-| `services/content-store.js` | Conteúdo embutido + atualização opcional de JSON com verificação SHA-256 |
-| `sidepanel/` | Interface: Esta tela, Comandos, Guias, Configurar |
+| `services/content-store.js` | Conteúdo embutido + atualização opcional de JSON com assinatura ECDSA P-256, SHA-256 e rollback |
+| `sidepanel/` | Contexto da aba ativa na própria janela, sugestões, guias e configuração |

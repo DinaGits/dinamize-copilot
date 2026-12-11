@@ -1,11 +1,11 @@
 # Inventário da auditoria — 10/12/2026
 
-Origem auditada: `Dinamize_Copilot_V2-0.3.11-v10.zip` (plugin interno **Nexos.jr 0.3.11**, `displayName` "Dinamize Copilot V2"), enviado pelo mantenedor, mais a memória do projeto disponível nesta sessão.
+Origem auditada: `Dinamize_Copilot_V2-0.3.11-v10.zip` (plugin interno **Copilot 0.3.11**, `displayName` "Dinamize Copilot V2"), enviado pelo mantenedor, mais a memória do projeto disponível nesta sessão.
 
 ## Resumo
 | Item | Encontrado |
 |---|---|
-| Skills | 9: `dinamize-nexos-jr` (menu/roteamento), `dinamize-copilot` (operador geral + referências 00–13), `dinamize-contatos-segmentacao`, `dinamize-email-campanhas`, `dinamize-automacoes-captacao`, `dinamize-relatorios-crm`, `dinamize-diagnostico`, `dinamize-estrategia-crm`, `dinamize-popup-incrivel` |
+| Skills | 9: `dinamize-menu` (menu/roteamento), `dinamize-copilot` (operador geral + referências 00–13), `dinamize-contatos-segmentacao`, `dinamize-email-campanhas`, `dinamize-automacoes-captacao`, `dinamize-relatorios-crm`, `dinamize-diagnostico`, `dinamize-estrategia-crm`, `dinamize-popup-incrivel` |
 | Referências operacionais | 14 (00 memória operacional … 13 fontes e lacunas) |
 | Base de conhecimento | 11 arquivos em `knowledge/` (navegação, segmentação, fluxos, envios/canais, erros, documentação oficial, Studio, relatórios, e-mail perfeito, pop-ups, landing pages) |
 | Playbooks / cenários / templates / testes | 6 / 1 / 3 / 1 |
@@ -27,12 +27,12 @@ Origem auditada: `Dinamize_Copilot_V2-0.3.11-v10.zip` (plugin interno **Nexos.jr
 Navegação 4 · Segmentação 4 · Envio de e-mail 4 · Fluxos 4 · Repique 4 · Modelos HTML 4 · Estratégia 4 · RFM 3 · Campanhas 3 · Recompra 3 · Relatórios 3 · Diagnóstico 3 · Score 2 · Canais SMS/WhatsApp/Push 2 · IA nativa 2 · Webhooks 2 · Lead tracking 1.
 
 ## O que mudou na migração para o repositório
-- `plugin.json`: `name` `dinamize-nexos-jr` → `dinamize-copilot`; `version` 0.3.11 → **0.1.0** (primeira versão distribuível; linhagem registrada no `CHANGELOG.md` do plugin); `displayName` "Dinamize Copilot"; `license` e `homepage` adicionados.
+- `plugin.json`: `name` `dinamize-menu` → `dinamize-copilot`; `version` 0.3.11 → **0.1.0** (primeira versão distribuível; linhagem registrada no `CHANGELOG.md` do plugin); `displayName` "Dinamize Copilot"; `license` e `homepage` adicionados.
 - Adicionados: `.claude-plugin/icon.png` e uma entrada 0.1.0 no `CHANGELOG.md` do plugin.
 - Nenhum outro arquivo do plugin foi alterado ou removido.
 
 ## Instalações encontradas na conta do mantenedor
-Nesta sessão aparecem três cópias instaladas do mesmo plugin: `dinamize-copilot-v2`, `dinamize-copilot-v3` e `dinamize-nexos-jr`, além de skills avulsas `dinamize-copilot` e `dinamize-popup-incrivel`. Recomenda-se manter só o `dinamize-copilot` deste repositório para evitar skills duplicadas disputando o mesmo pedido.
+Nesta sessão aparecem três cópias instaladas do mesmo plugin: `dinamize-copilot-v2`, `dinamize-copilot-v3` e `dinamize-menu`, além de skills avulsas `dinamize-copilot` e `dinamize-popup-incrivel`. Recomenda-se manter só o `dinamize-copilot` deste repositório para evitar skills duplicadas disputando o mesmo pedido.
 
 ## Arquivos do plugin
 | Arquivo | Tipo | Título / finalidade | Bytes | Evidências citadas |
@@ -44,7 +44,7 @@ Nesta sessão aparecem três cópias instaladas do mesmo plugin: `dinamize-copil
 | `CHANGELOG.md` | Governança | CHANGELOG | 5025 |  |
 | `GLOSSARY.md` | Governança | GLOSSARY | 1432 | DO,IN,ND,PE,PV,VP |
 | `KNOWLEDGE_INDEX.md` | Governança | KNOWLEDGE_INDEX — Base de conhecimento do agente sênior Dinamize | 3692 | DO,IN,ND,PE,PV,VP |
-| `README.md` | Governança | Dinamize Nexos.jr | 2895 |  |
+| `README.md` | Governança | Dinamize Copilot | 2895 |  |
 | `TRAINING_LOG.md` | Governança | TRAINING_LOG | 11687 |  |
 | `backlog/backlog.md` | Backlog | Backlog de treinamento | 1534 | VP |
 | `knowledge/dinamize-studio.md` | Conhecimento | Dinamize Studio — guia operacional (gerar HTML de e-mail e importar co | 12165 | VP |
@@ -85,7 +85,7 @@ Nesta sessão aparecem três cópias instaladas do mesmo plugin: `dinamize-copil
 | `skills/dinamize-diagnostico/SKILL.md` | Skill | dinamize-diagnostico | 1658 |  |
 | `skills/dinamize-email-campanhas/SKILL.md` | Skill | dinamize-email-campanhas | 3481 |  |
 | `skills/dinamize-estrategia-crm/SKILL.md` | Skill | dinamize-estrategia-crm | 2057 | DO,VP |
-| `skills/dinamize-nexos-jr/SKILL.md` | Skill | dinamize-nexos-jr | 5470 |  |
+| `skills/dinamize-menu/SKILL.md` | Skill | dinamize-menu | 5470 |  |
 | `skills/dinamize-popup-incrivel/SKILL.md` | Skill | dinamize-popup-incrivel | 10126 |  |
 | `skills/dinamize-relatorios-crm/SKILL.md` | Skill | dinamize-relatorios-crm | 2648 |  |
 | `templates/email-boas-vindas.html` | Template |  | 3519 |  |

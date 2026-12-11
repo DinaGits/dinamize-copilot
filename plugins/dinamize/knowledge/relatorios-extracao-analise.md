@@ -86,7 +86,7 @@ Regras: amostra < 1.000 entregues → falar em tendência, não em conclusão; c
 **Formato de entrega ao cliente:** 1) números-chave em tabela; 2) 3 achados; 3) 3 próximas ações na Dinamize (repique para "não abriram" via CONTATOS, segmento de quem clicou e não comprou, ajuste de horário).
 
 ## 9. Execução de referência (10/12/2026)
-Envio "[Teste Nexos] Envio segmentado contatos quentes": público 3, entregues 100%, abertura 0%, cliques 0, SPF/CNAME/DKIM validados, pontuação da peça penalizada por "HTML entre 1200–1600 caracteres / muito pequeno, com uma imagem com link". Comparativo mensal (usuário Vinicius Alves, ago/2026): sem dados. Nada exportado, nada enviado.
+Envio "[Teste Copilot] Envio segmentado contatos quentes": público 3, entregues 100%, abertura 0%, cliques 0, SPF/CNAME/DKIM validados, pontuação da peça penalizada por "HTML entre 1200–1600 caracteres / muito pequeno, com uma imagem com link". Comparativo mensal (usuário Vinicius Alves, ago/2026): sem dados. Nada exportado, nada enviado.
 
 ## 10. Descanso de contatos com softbounce (validado em 10/12/2026, sessão 10) [VP]
 - Softbounce = erros temporários: **Conta indisponível** e **Caixa cheia**. Conta inválida e Domínio inválido são hardbounce (fora da regra de descanso).

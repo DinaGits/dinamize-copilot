@@ -1,12 +1,12 @@
-# Dinamize Nexos.jr
+# Dinamize Copilot
 
 Copiloto analista sênior de Marketing e CRM para o time de CS/Onboarding da Dinamize. Opera a plataforma pelo Claude in Chrome, de forma autônoma, com aprovação só em ações críticas.
 
 ## Como usar
-Diga "Nexos" ou "abrir menu Dinamize". O Nexos.jr pergunta a conta e o objetivo e mostra o menu numerado: 1 Contatos, 2 E-mail, 3 Automações e captação, 4 Relatórios, 5 Diagnóstico, 0 Livre.
+Diga "Copilot" ou "abrir menu Dinamize". O Copilot pergunta a conta e o objetivo e mostra o menu numerado: 1 Contatos, 2 E-mail, 3 Automações e captação, 4 Relatórios, 5 Diagnóstico, 0 Livre.
 
 ## Skills incluídas
-- dinamize-nexos-jr: menu e roteamento
+- dinamize-menu: menu e roteamento
 - dinamize-copilot: operador geral e jornada de repique (suas referências 00-13)
 - dinamize-popup-incrivel: pop-ups e roletas (sempre inativos)
 - dinamize-contatos-segmentacao, dinamize-email-campanhas, dinamize-automacoes-captacao, dinamize-relatorios-crm (novas)

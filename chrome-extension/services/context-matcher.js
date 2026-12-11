@@ -5,7 +5,12 @@ export function matchScreen(url, screens) {
   let u;
   try { u = new URL(url); } catch { return { screen: null, hash: '', host: '' }; }
   const host = u.hostname;
-  const hash = u.hash || '';
+  if (u.protocol !== 'https:') return { screen: null, hash: '', host: '' };
+  const hash = u.hash.startsWith('#/')
+    ? '#!' + u.hash.slice(1)
+    : u.hash.startsWith('#!/')
+      ? u.hash
+      : u.pathname.startsWith('/mkt/') ? '#!' + u.pathname + u.search : '';
   for (const s of screens) {
     if (s.match.host !== host) continue;
     try {
