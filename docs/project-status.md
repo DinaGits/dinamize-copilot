@@ -31,3 +31,9 @@ O artefato anterior gerado no commit `cc346e5` continha 55 arquivos e 9 skills. 
 - [Decisão de integração e roteiro da prova](claude-integration.md). A conversa ocorre no painel Cowork do Claude in Chrome. O painel Dinamize é complementar, com contexto da aba da própria janela e sem copiar ou encaminhar pedidos via URL.
 - O código anterior usava um contexto global que podia ser atualizado por outra janela ou por uma aba inativa. O mapa também exigia barra final na rota de criação de fluxo. O candidato consulta a aba ativa da janela do painel, filtra eventos e reconhece as variações de rota testadas. Nenhum texto literal de ausência apareceu no E2E. O relato de instalação real ainda requer comparação na conta piloto.
 - Evidência local em 11/12/2026: validador sem erros, 23 testes Node, 35 verificações E2E. A navegação E2E usa eventos reais do Chromium com páginas simuladas. A execução autenticada pelo Claude permanece pendente.
+
+## Retorno da homologação
+
+- A captura da conta piloto confirma que **Copilot** carregou a skill do menu pelo plugin cliente e exibiu as opções. Execução na plataforma permanece pendente de confirmação.
+- O painel passava valores opcionais diretamente a `replaceChildren()`, que os convertia em texto. Foram corrigidas as seções Configurar e os detalhes da sugestão, com verificação no ZIP privado.
+- Quando a API de abas não fornece a URL, o painel consulta o script autorizado da aba ativa. Se não houver resposta, mostra **Contexto indisponível** com opção de repetir a leitura. As capturas não incluem a origem da aba, então a causa específica do falso negativo na instalação permanece em aberto.

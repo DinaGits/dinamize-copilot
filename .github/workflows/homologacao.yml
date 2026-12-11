@@ -1,4 +1,5 @@
 name: Pacotes de homologação
+run-name: Homologação privada (${{ github.sha }})
 on:
   push:
     branches: [codex/produto-comercial]

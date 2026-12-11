@@ -18,9 +18,13 @@ function el(tag, attrs = {}, ...children) {
     else if (k.startsWith('on')) n.addEventListener(k.slice(2), v);
     else n.setAttribute(k, v === true ? '' : v);
   }
-  for (const c of children.flat()) if (c != null && c !== false) n.append(c instanceof Node ? c : document.createTextNode(String(c)));
+  n.append(...visibleChildren(children.flat()));
   return n;
 }
+function visibleChildren(children) {
+  return children.filter((child) => child != null && child !== false);
+}
+
 const $ = (id) => document.getElementById(id);
 function toast(msg) {
   const t = $('toast'); t.textContent = msg; t.hidden = false;
@@ -36,7 +40,7 @@ function selectTab(name) {
 }
 
 // ---------- folha (detalhes) ----------
-function openSheet(...nodes) { const c = $('sheet-content'); c.replaceChildren(...nodes); $('sheet').hidden = false; }
+function openSheet(...nodes) { const c = $('sheet-content'); c.replaceChildren(...visibleChildren(nodes)); $('sheet').hidden = false; }
 function closeSheet() { $('sheet').hidden = true; }
 $('sheet-close').addEventListener('click', closeSheet);
 $('sheet').addEventListener('click', (e) => { if (e.target.id === 'sheet') closeSheet(); });
@@ -109,8 +113,11 @@ function renderInicio() {
     root.replaceChildren(
       ...updateBanners(),
       el('div', { class: 'card' },
-        el('h2', {}, 'Abra a Dinamize para começar'),
-        el('p', { class: 'muted' }, 'O Dinamize Copilot reconhece a tela do painel e sugere o que fazer. Fora da Dinamize, você ainda pode usar a biblioteca de comandos e os guias.'),
+        el('h2', {}, ctx?.unavailable ? 'Verifique o acesso à aba' : 'Abra a Dinamize para começar'),
+        el('p', { class: 'muted' }, ctx?.unavailable
+          ? 'Se a Dinamize já estiver aberta, confira o acesso ao site no menu da extensão no Chrome, recarregue a página e tente novamente.'
+          : 'O Dinamize Copilot reconhece a tela do painel e sugere o que fazer. Fora da Dinamize, você ainda pode usar a biblioteca de comandos e os guias.'),
+        ctx?.unavailable ? el('button', { class: 'btn ghost small', onclick: refreshContext }, 'Verificar aba novamente') : null,
         el('div', { class: 'row' }, el('button', { class: 'btn', onclick: () => chrome.tabs.create({ url: PANEL_URL }) }, 'Abrir o painel Dinamize'))),
       el('h3', {}, 'Comandos gerais'),
       ...commandsForScreen(null, data.commands.commands).map(commandCard),
@@ -189,7 +196,7 @@ async function renderConfig() {
   const auto = el('input', { type: 'checkbox', id: 'auto-check' }); auto.checked = prefs.autoCheck !== false;
   auto.addEventListener('change', async () => { state.prefs = await setPrefs({ autoCheck: auto.checked }); });
   const market = config.marketplace;
-  $('tab-config').replaceChildren(
+  const sections = [
     el('h2', {}, 'Preparar o ambiente'),
     el('p', { class: 'muted' }, 'A lista registra sua configuração manual. Confira a conta, o estado da conexão e as permissões no Claude in Chrome.'),
     ...items.map(([id, text]) => {
@@ -229,7 +236,8 @@ async function renderConfig() {
       } }, 'Voltar versão anterior') : null) : el('p', { class: 'muted' }, 'Homologação privada. Use os arquivos da mesma execução no GitHub Actions.'),
     el('h3', {}, 'Privacidade'),
     el('p', { class: 'muted', style: 'font-size:12px' }, 'O painel reconhece a tela pela URL da aba ativa e usa textos visíveis para destacar controles. Inicie a conversa no painel oficial do Claude.'),
-  );
+  ];
+  $('tab-config').replaceChildren(...visibleChildren(sections));
 }
 
 function renderAll() { renderComandos(); renderGuias(); renderConfig(); renderInicio(); }
@@ -242,13 +250,21 @@ let windowId;
 let contextRevision = 0;
 
 async function refreshContext() {
+  if (!state.data) return;
   const revision = ++contextRevision;
   let context;
   try {
-    const [tab] = await chrome.tabs.query({ active: true, windowId });
-    const match = matchScreen(tab?.url, state.data.routes.screens);
+    const scope = windowId == null ? { lastFocusedWindow: true } : { windowId };
+    const [tab] = await chrome.tabs.query({ active: true, ...scope });
+    let url = tab?.url;
+    if (!url && tab?.id != null) {
+      // Em abas sem URL no objeto Tab, só o script já autorizado na Dinamize responde.
+      const page = await chrome.tabs.sendMessage(tab.id, { type: 'getPageContext' }, { frameId: 0 }).catch(() => null);
+      url = page?.url;
+    }
+    const match = matchScreen(url, state.data.routes.screens);
     const onDinamize = match.host === 'panel.dinamize.com' || match.host === 'studio.dinamize.com.br';
-    context = { tabId: tab?.id, onDinamize, match };
+    context = { tabId: tab?.id, onDinamize, unavailable: !url, match };
   } catch {
     context = { unavailable: true, match: { screen: null } };
   }
@@ -259,15 +275,15 @@ async function refreshContext() {
 }
 
 chrome.tabs.onActivated.addListener((info) => {
-  if (info.windowId === windowId) void refreshContext();
+  if (windowId == null || info.windowId === windowId) void refreshContext();
 });
 chrome.tabs.onUpdated.addListener((_id, change, tab) => {
-  if (tab.active && tab.windowId === windowId && (change.url || change.status === 'complete')) {
+  if (tab.active && (windowId == null || tab.windowId === windowId) && (change.url || change.status === 'complete')) {
     void refreshContext();
   }
 });
 chrome.runtime.onMessage.addListener((msg, sender) => {
-  if (msg?.type === 'nav' && sender.frameId === 0 && sender.tab?.active && sender.tab.windowId === windowId) {
+  if (msg?.type === 'nav' && sender.frameId === 0 && sender.tab?.active && (windowId == null || sender.tab.windowId === windowId)) {
     void refreshContext();
   }
 });
@@ -276,7 +292,11 @@ chrome.runtime.onMessage.addListener((msg, sender) => {
   state.data = await loadContent();
   await refreshMeta();
   renderComandos(); renderGuias(); renderConfig();
-  windowId = (await chrome.windows.getCurrent()).id;
+  const currentWindow = await chrome.windows.getCurrent().catch(() => null);
+  const browserWindow = currentWindow?.type === 'normal'
+    ? currentWindow
+    : await chrome.windows.getLastFocused({ windowTypes: ['normal'] }).catch(() => null);
+  windowId = browserWindow?.id;
   await refreshContext();
   const r = await autoCheck(state.data.version);
   if (r) {

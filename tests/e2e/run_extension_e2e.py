@@ -2,6 +2,7 @@
 """E2E com Dinamize, Claude e canal simulados."""
 import asyncio
 import json
+import re
 import os
 import pathlib
 import tempfile
@@ -95,9 +96,15 @@ async def main(workdir):
         check("Sugestão sem prompt ou metadados operacionais", not await b.locator("#sheet-content textarea").count()
               and "Skills" not in detail and "joao@cliente.com" not in detail)
         check("Contexto visível sem null", "null" not in (await chip.inner_text()).lower())
+        await b.click("#sheet-close")
+        await b.click("button[data-tab=comandos]")
+        await b.fill("#busca", "Explicar esta tela")
+        await b.click("#lista-comandos .card.cmd")
+        check("Detalhe sem texto nulo quando não exige aprovação", "null" not in (await b.inner_text("#sheet-content")).lower())
         await b.screenshot(path=str(OUT / "comando.png"))
         await b.click("#sheet-content >> text=Configurar o Claude")
         check("Sugestão oferece atalho para configuração", await b.locator("#tab-config").is_visible())
+        check("Configurar sem texto nulo", not re.search(r"\b(?:null)+\b", await b.inner_text("#tab-config")))
         # Comandos e guias
         await b.click("button[data-tab=comandos]"); await b.fill("#busca", f"atualizado {new_content}"); await b.wait_for_timeout(200)
         check("conteúdo novo aparece na biblioteca", f"atualizado {new_content}" in await b.inner_text("#lista-comandos"))
@@ -117,10 +124,19 @@ async def main(workdir):
         t = await b.inner_text("#toast"); check("canal fora do ar não quebra", "indisponível" in t, t)
         # Fora da Dinamize
         c = await ctx.new_page(); await c.goto("about:blank"); await c.bring_to_front(); await c.wait_for_timeout(500)
-        await expect(chip).to_have_text("Fora da Dinamize")
+        await expect(chip).to_have_text(re.compile("Fora da Dinamize|Contexto indisponível"))
         await a.bring_to_front()
         await expect(chip).to_contain_text("Novo fluxo")
         check("troca de abas atualiza e restaura contexto", True)
+        await b.evaluate("""() => {
+            const query = chrome.tabs.query.bind(chrome.tabs);
+            chrome.tabs.query = async (...args) => (await query(...args)).map(({ url, ...tab }) => tab);
+        }""")
+        await a.evaluate("location.hash = '#!/mkt/send/workflow/new/61'")
+        await expect(chip).to_contain_text("Novo fluxo")
+        await a.evaluate("location.hash = '#!/mkt/dash'")
+        await expect(chip).to_contain_text("Dashboard")
+        check("script autorizado recupera contexto quando a URL falta no objeto Tab", True)
         hosts = sorted({u.split("/")[2] for u in requests if u.startswith("http")})
         check("rede: só hosts esperados", set(hosts) <= {"panel.dinamize.com", "dinagits.github.io"}, ",".join(hosts))
         check("sem erros de console", not [e for e in errors if "404" not in e[1] and "Failed to load" not in e[1]], str(errors)[:300])

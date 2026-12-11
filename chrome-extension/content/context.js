@@ -36,7 +36,8 @@
   }
 
   chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
-    if (msg?.type === 'highlight') sendResponse({ count: highlight(String(msg.text || '')) });
+    if (msg?.type === 'getPageContext') sendResponse({ url: location.href });
+    else if (msg?.type === 'highlight') sendResponse({ count: highlight(String(msg.text || '')) });
     else if (msg?.type === 'clearHighlight') { clear(); sendResponse({ ok: true }); }
     return false;
   });
