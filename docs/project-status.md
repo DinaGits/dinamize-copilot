@@ -8,3 +8,11 @@ Base do PR #1: `feat/etapa2-distribuicao` em `2e11c99`. Continuidade: `codex/pro
 - O CI roda o E2E com Chromium do Playwright e chave efêmera em cópia temporária da extensão. A release passou a ser disparada manualmente na main, valida a versão dos manifestos e cria um rascunho.
 - Validação local em 11/12/2026: validador com 0 erros e 0 avisos, 24/24 testes Node, 33/33 verificações E2E simuladas e 3/3 checksums dos ZIPs. O E2E verifica a URL passada ao navegador para o chat sem visitar o Claude autenticado.
 - O empacotamento foi verificado na versão 0.2.0 herdada do PR #1. A numeração da próxima versão fica para o corte da candidata. O workflow de release não foi disparado nesta etapa.
+
+## Próximas tarefas
+
+| Responsável | Tarefa |
+|---|---|
+| Mantenedor | Revisar o PR empilhado sobre a etapa 2, aprovar a versão candidata e definir a sequência de aprovação do canal, rascunho e loja. |
+| Dinamize | Revisar o texto de privacidade, hospedar a política em domínio oficial e preparar os materiais de listagem seguindo [Chrome Web Store](chrome-web-store.md). |
+| Claude in Chrome | Executar o [roteiro de homologação](commercial-acceptance.md) em conta de teste e conta Claude de piloto. Validar skills e operação, registrar lacunas e retomar o treinamento operacional conforme CLAUDE.md. |
