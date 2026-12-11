@@ -1,0 +1,2 @@
+> **Regra do pacote do cliente (tem prioridade sobre o restante deste arquivo).** A memória operacional no Google Drive é **opcional**. Só a use se o conector do Google Drive estiver ativo **e** o usuário concordar. Nunca crie a pasta `AGENTE_DINAMIZE` nem arquivos no Drive sem pedir autorização antes, explicando o que será salvo. Sem conector ou sem autorização, execute a tarefa normalmente e, ao final, entregue o resumo do que foi feito na própria conversa. Nunca salve dados pessoais de contatos, senhas ou tokens.
+

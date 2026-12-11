@@ -1,12 +1,14 @@
 // Dinamize Copilot — painel lateral.
 // Toda renderização usa textContent (nenhum HTML vindo de dados é injetado).
-import { loadContent, checkForUpdate } from '../services/content-store.js';
+import { loadContent, checkForUpdate, autoCheck, rollbackContent, getConfig, getChannelInfo, getPrefs, setPrefs } from '../services/content-store.js';
+import { isNewer } from '../services/update-channel.js';
 import { matchScreen, commandsForScreen, guidesForScreen } from '../services/context-matcher.js';
-import { buildPrompt, NIVEIS } from '../services/prompt-builder.js';
+import { buildPrompt, claudePrefillUrl, NIVEIS } from '../services/prompt-builder.js';
 
 const CLAUDE_URL = 'https://claude.ai/new';
 const PANEL_URL = 'https://panel.dinamize.com/';
-const state = { data: null, ctx: null, match: { screen: null, hash: '' }, cat: null, query: '' };
+const EXT_VERSION = chrome.runtime.getManifest().version;
+const state = { data: null, ctx: null, match: { screen: null, hash: '' }, cat: null, query: '', config: {}, info: null, prefs: {} };
 
 // ---------- utilidades de DOM ----------
 function el(tag, attrs = {}, ...children) {
@@ -61,7 +63,7 @@ function commandCard(c) {
 }
 
 function showCommand(c) {
-  const prompt = buildPrompt(c, { screen: state.match.screen, hash: state.match.hash });
+  const prompt = buildPrompt(c, { screen: state.match.screen, hash: state.match.hash, pluginMinVersion: state.info?.plugin?.minVersion });
   const ta = el('textarea', { 'aria-label': 'Prompt preparado (editável)' }); ta.value = prompt;
   const confirmNeeded = c.nivel >= 4;
   openSheet(
@@ -79,14 +81,39 @@ function showCommand(c) {
     ta,
     el('div', { class: 'row' },
       el('button', { class: 'btn', onclick: async () => {
-        if (await copy(ta.value)) { chrome.tabs.create({ url: CLAUDE_URL }); toast('Prompt copiado. Cole no Claude (Ctrl+V).'); }
-        else toast('Não foi possível copiar.');
-      } }, 'Copiar e abrir o Claude'),
-      el('button', { class: 'btn ghost', onclick: async () => toast((await copy(ta.value)) ? 'Prompt copiado.' : 'Não foi possível copiar.') }, 'Só copiar'),
+        toast((await copy(ta.value)) ? 'Copiado! Abra o Claude in Chrome (ícone do Claude na barra do navegador) e cole com Ctrl+V.' : 'Não foi possível copiar.');
+      } }, 'Usar no Claude in Chrome'),
+      el('button', { class: 'btn ghost', onclick: async () => {
+        await copy(ta.value);
+        const url = claudePrefillUrl(ta.value, CLAUDE_URL);
+        chrome.tabs.create({ url: url || CLAUDE_URL });
+        toast(url ? 'Claude aberto com o pedido preenchido. Revise e envie.' : 'Pedido longo: copiado. Cole no Claude (Ctrl+V).');
+      } }, 'Abrir no Claude (nova aba)'),
     ),
     el('p', { class: 'muted', style: 'font-size:12px;margin-top:10px' },
-      'Para o Claude operar a Dinamize por você, cole o prompt no painel do Claude in Chrome com esta aba aberta. O plugin Dinamize Copilot precisa estar instalado na sua conta Claude.'),
+      'Para o Claude executar na Dinamize por você, use o Claude in Chrome com esta aba aberta. Na nova aba do Claude, ele planeja e orienta, mas não clica na Dinamize. Nada é enviado sem você apertar Enviar.'),
   );
+}
+
+// ---------- avisos de atualização ----------
+function updateBanners() {
+  const out = [];
+  const plug = state.info?.plugin;
+  const known = state.prefs.pluginAck || EXT_VERSION;
+  if (plug?.version && isNewer(plug.version, known)) {
+    out.push(el('div', { class: 'alert info' },
+      el('strong', {}, `Nova versão do plugin no Claude: ${plug.version}. `),
+      'Atualize para receber os conhecimentos novos.',
+      el('div', { class: 'row', style: 'margin-top:8px' },
+        el('button', { class: 'btn small', onclick: () => selectTab('config') }, 'Como atualizar'),
+        el('button', { class: 'btn ghost small', onclick: async () => { state.prefs = await setPrefs({ pluginAck: plug.version }); renderInicio(); } }, 'Já atualizei'))));
+  }
+  const ext = state.info?.extension;
+  if (ext?.version && isNewer(ext.version, EXT_VERSION)) {
+    out.push(el('div', { class: 'alert info' }, `Nova versão da extensão: ${ext.version}. `,
+      'Se instalou pela Chrome Web Store, ela se atualiza sozinha. Se instalou pelo arquivo, baixe a nova versão na página de instalação.'));
+  }
+  return out;
 }
 
 // ---------- aba: Esta tela ----------
@@ -97,6 +124,7 @@ function renderInicio() {
   if (!ctx?.onDinamize) {
     chip.textContent = 'Fora da Dinamize'; chip.className = 'chip muted';
     root.replaceChildren(
+      ...updateBanners(),
       el('div', { class: 'card' },
         el('h2', {}, 'Abra a Dinamize para começar'),
         el('p', { class: 'muted' }, 'O Dinamize Copilot reconhece a tela do painel e sugere o que fazer. Fora da Dinamize, você ainda pode usar a biblioteca de comandos e os guias.'),
@@ -108,7 +136,7 @@ function renderInicio() {
   }
   const s = match.screen;
   chip.textContent = s ? `${s.module} · ${s.name}` : 'Tela não mapeada'; chip.className = 'chip';
-  const nodes = [];
+  const nodes = [...updateBanners()];
   if (s) {
     nodes.push(el('div', { class: 'card screen' },
       el('div', { class: 'crumb' }, s.product === 'studio' ? 'Dinamize Studio' : 'Dinamize Marketing', ' › ', s.module),
@@ -165,16 +193,20 @@ function renderGuias() {
 }
 
 // ---------- aba: Configurar ----------
+function link(url, text, cls = 'btn ghost') { return el('button', { class: cls, onclick: () => chrome.tabs.create({ url }) }, text); }
 async function renderConfig() {
   const key = 'setupChecks';
   const saved = (await chrome.storage.local.get(key))[key] || {};
+  const { config, info, prefs, data } = state;
   const items = [
     ['plano', 'Tenho um plano pago do Claude (Pro, Max, Team ou Enterprise).'],
     ['plugin', 'Instalei o plugin Dinamize Copilot na minha conta Claude.'],
-    ['chrome', 'Instalei e entrei no Claude in Chrome (necessário para o Claude operar a Dinamize).'],
+    ['chrome', 'Instalei e entrei no Claude in Chrome (para o Claude operar a Dinamize).'],
     ['login', 'Estou logado no painel da Dinamize neste navegador.'],
   ];
-  const ver = el('span', {}, `${state.data.version} (${state.data.source})`);
+  const auto = el('input', { type: 'checkbox', id: 'auto-check' }); auto.checked = prefs.autoCheck !== false;
+  auto.addEventListener('change', async () => { state.prefs = await setPrefs({ autoCheck: auto.checked }); });
+  const market = config.marketplace;
   $('tab-config').replaceChildren(
     el('h2', {}, 'Preparar o ambiente'),
     el('p', { class: 'muted' }, 'A extensão funciona sozinha como guia. Para o Claude executar tarefas, complete os itens abaixo.'),
@@ -183,26 +215,42 @@ async function renderConfig() {
       cb.addEventListener('change', () => { saved[id] = cb.checked; chrome.storage.local.set({ [key]: saved }); });
       return el('label', { class: 'check', for: 'setup-' + id }, cb, text);
     }),
-    el('h3', {}, 'Como instalar o plugin'),
+    el('h3', {}, 'Instalar ou atualizar o plugin no Claude'),
     el('ol', { class: 'steps' },
-      el('li', {}, 'Baixe o arquivo do plugin enviado pela Dinamize (dinamize-copilot-cliente.zip).'),
-      el('li', {}, 'No Claude: Personalizar → Plugins → Adicionar → Enviar plugin, e selecione o arquivo.'),
-      el('li', {}, 'Em empresas (Team/Enterprise), o administrador pode distribuir o plugin para todos.'),
+      market ? el('li', {}, 'Recomendado: no Claude, abra Personalizar → Plugins → Adicionar marketplace e cole ', el('code', {}, market), '. Depois instale "Dinamize Copilot". Para atualizar, clique em Atualizar no marketplace.') : null,
+      el('li', {}, 'Ou baixe o arquivo do plugin na página de instalação e envie em Personalizar → Plugins → Adicionar → Enviar plugin.'),
+      el('li', {}, 'Em empresas (Team/Enterprise), o administrador pode instalar para todos.'),
       el('li', {}, 'Teste: no Claude, escreva "Nexos".')),
     el('div', { class: 'row' },
-      el('button', { class: 'btn ghost', onclick: () => chrome.tabs.create({ url: CLAUDE_URL }) }, 'Abrir o Claude'),
-      el('button', { class: 'btn ghost', onclick: () => chrome.tabs.create({ url: 'https://claude.com/claude-for-chrome' }) }, 'Conhecer o Claude in Chrome')),
-    el('h3', {}, 'Conteúdo'),
-    el('p', {}, 'Versão do conteúdo: ', ver),
-    el('div', { class: 'row' }, el('button', { class: 'btn ghost small', onclick: async () => {
-      try {
-        const r = await checkForUpdate();
-        toast(r.status === 'desativado' ? 'Atualização remota não configurada nesta versão.' : r.status === 'baixado' ? `Conteúdo ${r.version} baixado. Reabra o painel.` : 'Conteúdo já está atualizado.');
-      } catch (e) { toast('Falha ao atualizar: ' + e.message); }
-    } }, 'Verificar atualização')),
+      market ? el('button', { class: 'btn ghost', onclick: async () => toast((await copy(market)) ? 'Endereço do marketplace copiado.' : 'Não foi possível copiar.') }, 'Copiar marketplace') : null,
+      config.installPageUrl ? link(config.installPageUrl, 'Página de instalação') : null,
+      link('https://claude.ai/', 'Abrir o Claude'),
+      link('https://claude.com/claude-for-chrome', 'Claude in Chrome')),
+    el('h3', {}, 'Atualizações'),
+    el('p', {}, `Extensão ${EXT_VERSION} · conteúdo ${data.version} (${data.source})`),
+    info ? el('p', { class: 'muted', style: 'font-size:12px' }, `Última verificação: ${new Date(info.checkedAt).toLocaleString('pt-BR')} · plugin mais recente: ${info.plugin?.version || '—'}`) : null,
+    el('label', { class: 'check', for: 'auto-check' }, auto, 'Verificar atualizações automaticamente (no máximo 2 vezes por dia)'),
+    el('div', { class: 'row' },
+      el('button', { class: 'btn ghost small', onclick: async () => {
+        try {
+          const r = await checkForUpdate(state.data.version);
+          await refreshMeta();
+          if (r.status === 'baixado') { state.data = await loadContent(); renderAll(); }
+          toast(r.status === 'desativado' ? 'Canal de atualização não configurado nesta versão.' : r.status === 'baixado' ? `Conteúdo ${r.version} verificado e ativado.` : 'Tudo atualizado.');
+        } catch (e) { toast('Atualização não aplicada: ' + e.message); }
+      } }, 'Verificar agora'),
+      data.canRollback ? el('button', { class: 'btn ghost small', onclick: async () => {
+        const v = await rollbackContent(); state.data = await loadContent(); renderAll();
+        toast(v ? `Voltou para o conteúdo ${v}.` : 'Voltou para o conteúdo original da extensão.');
+      } }, 'Voltar versão anterior') : null),
     el('h3', {}, 'Privacidade'),
-    el('p', { class: 'muted', style: 'font-size:12px' }, 'A extensão só lê o endereço e o título das abas da Dinamize e textos de botões quando você pede um destaque. Ela não lê dados de contatos, não executa ações na plataforma e não envia nada a servidores. O prompt só vai para o Claude quando você copia e cola.'),
+    el('p', { class: 'muted', style: 'font-size:12px' }, 'A extensão só lê o endereço e o título das abas da Dinamize e textos de botões quando você pede um destaque. Ela não lê dados de contatos, não executa ações na plataforma e não envia dados a servidores. A verificação de atualização só baixa arquivos públicos da Dinamize, sem enviar nenhuma informação sua. O pedido só vai para o Claude quando você cola ou envia.'),
   );
+}
+
+function renderAll() { renderComandos(); renderGuias(); renderConfig(); renderInicio(); }
+async function refreshMeta() {
+  [state.config, state.info, state.prefs] = await Promise.all([getConfig(), getChannelInfo(), getPrefs()]);
 }
 
 // ---------- contexto ----------
@@ -215,7 +263,14 @@ chrome.runtime.onMessage.addListener((msg) => { if (msg?.type === 'context' && s
 
 (async function init() {
   state.data = await loadContent();
+  await refreshMeta();
   renderComandos(); renderGuias(); renderConfig();
   const ctx = await chrome.runtime.sendMessage({ type: 'getContext' }).catch(() => null);
   applyContext(ctx);
+  const r = await autoCheck(state.data.version);
+  if (r) {
+    await refreshMeta();
+    if (r.status === 'baixado') { state.data = await loadContent(); toast(`Conteúdo atualizado para ${r.version}.`); }
+    renderAll();
+  }
 })();

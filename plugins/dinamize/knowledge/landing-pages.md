@@ -16,7 +16,7 @@ Validado na prática em 10/12/2026 (conta "Dinamize Automation - Teste"), criand
 ## 2. Escolha do editor
 "Editar conteúdo da landing page" abre o modal "Qual editor você deseja usar?":
 - **Editor padrão — DRAG AND DROP** (usado e validado);
-- **NOVO EDITOR (BETA) — DINAMIZE BUILDER** (animações, códigos personalizados, temporizador; ainda não validado).
+- **NOVO EDITOR (BETA) — DINAMIZE BUILDER** (animações, códigos personalizados, temporizador; ainda não validado). [DESATUALIZADO em 11/12/2026: validado na sessão 8, ver §"Dinamize Builder" abaixo]
 Os botões ficam na base de cada coluna do modal; confira a posição pela captura, pois ela muda com a altura da janela.
 
 ## 3. Modelos (editor padrão)
@@ -53,7 +53,7 @@ Categorias: Agradecimento, Atualização, Conteúdos (Oferta de conteúdo/curso)
 | Formulário da LP | TREINAMENTO_Arelle Natal pre-cadastro (Nome, E-mail, Data de aniversário, obrigatórios → lista Vinicius) | — |
 
 ## 8. Lacunas
-- O novo editor Dinamize Builder não foi testado.
+- O novo editor Dinamize Builder não foi testado. [DESATUALIZADO em 11/12/2026: validado na sessão 8, ver §"Dinamize Builder"]
 - O fluxo de publicação (domínio, URL amigável e o que muda após publicar) não foi validado: depende de autorização.
 - Ainda não sabemos se "Data de término" pode ser removida depois de salvar.
 

@@ -21,20 +21,14 @@ O projeto transforma o Claude (na conta do próprio cliente) em um especialista 
 
 ## Instalação rápida
 
-**Claude (web, desktop e Cowork) — usuário individual:** baixe `dinamize-copilot-cliente-v0.1.0.zip` da página de Releases e envie em **Personalizar → Plugins → Adicionar → Enviar plugin**.
+**Clientes (sem GitHub):** página de instalação do canal público, `https://dinagits.github.io/dinamize-copilot-dist/` (ativa após a publicação autorizada). Guia: `distribution/installation/README.md`.
 
-**Organizações Team/Enterprise:** o administrador sincroniza este repositório em **Configurações da organização → Plugins** (GitHub) ou envia o zip manualmente.
+- **Claude (Cowork/Desktop):** Personalizar → Plugins → Adicionar marketplace → `DinaGits/dinamize-copilot-dist` → instalar "Dinamize Copilot". Ou Enviar plugin com o zip do cliente.
+- **Organizações Team/Enterprise:** o administrador sincroniza o marketplace ou envia o zip em Configurações da organização → Plugins.
+- **Claude Code:** `/plugin marketplace add DinaGits/dinamize-copilot-dist` e `/plugin install dinamize-copilot@dinamize`.
+- **Extensão do Chrome:** zip na página de instalação (Carregar sem compactação) até a publicação na Chrome Web Store.
 
-**Claude Code:**
-```
-/plugin marketplace add DinaGits/dinamize-copilot
-/plugin install dinamize-copilot@dinamize
-```
-(repositório privado: o usuário precisa ter acesso de leitura via git).
-
-**Extensão do Chrome:** `chrome://extensions` → Modo do desenvolvedor → **Carregar sem compactação** → pasta `chrome-extension/` (enquanto não houver publicação na Chrome Web Store).
-
-Detalhes por ambiente e por plano: [docs/deployment.md](docs/deployment.md).
+Equipe interna (repositório privado): `/plugin marketplace add DinaGits/dinamize-copilot`. Detalhes: `docs/distribution.md`, `docs/compatibility.md`, `docs/deployment.md`.
 
 ## Como usar
 
@@ -46,7 +40,9 @@ No Claude, diga **"Nexos"** ou **"abrir menu Dinamize"**. Para operar a platafor
 python3 scripts/validate.py        # valida manifestos, conteúdo e links internos
 python3 scripts/build_content.py   # gera chrome-extension/data/*.json a partir de content/
 python3 scripts/build_dist.py      # gera dist/ (zips do plugin e da extensão)
-npm test                             # testes da extensão
+npm test                             # testes da extensão e do canal
+python3 scripts/build_channel.py --out ../dinamize-copilot-dist --key <chave.pem>   # canal público assinado
+python3 tests/e2e/prepare_channels.py --key <chave.pem> && python3 tests/e2e/run_extension_e2e.py   # E2E (Playwright + Chrome)
 ```
 
 Fluxo de contribuição: [CONTRIBUTING.md](CONTRIBUTING.md). Atualização de conhecimento: [docs/knowledge-update.md](docs/knowledge-update.md).

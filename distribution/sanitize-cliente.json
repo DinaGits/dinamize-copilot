@@ -1,0 +1,128 @@
+{
+  "_comentario": "Substituições aplicadas SOMENTE no pacote do cliente (o repositório e o pacote interno ficam intactos). Ordem importa. Depois das substituições, nenhum termo de 'proibidos' pode sobrar (scripts/validate.py verifica).",
+  "substituicoes": [
+    [
+      "(o site )?\\*\\*scriptlari\\.dinamizeweb\\.com\\.br\\*\\*",
+      "**um site de teste do próprio cliente (nunca a loja em produção sem autorização)**"
+    ],
+    [
+      "Site padrão de testes: scriptlari\\.dinamizeweb\\.com\\.br",
+      "Testes: use um site de teste do próprio cliente"
+    ],
+    [
+      "testes no site scriptlari\\.dinamizeweb\\.com\\.br",
+      "testes em site de teste do cliente"
+    ],
+    [
+      "scriptlari\\.dinamizeweb\\.com\\.br",
+      "site-de-teste.exemplo"
+    ],
+    [
+      "lojalegalteste\\.com\\.br",
+      "outro-site-de-teste.exemplo"
+    ],
+    [
+      "(?i)\\s-\\sscriptlari",
+      " - teste"
+    ],
+    [
+      "(?i)scriptlari",
+      "teste"
+    ],
+    [
+      "arelleoficial\\.com\\.br",
+      "loja-exemplo.com.br"
+    ],
+    [
+      "TREINA-ARELLE10",
+      "TREINA-EXEMPLO10"
+    ],
+    [
+      "(?i)arelle",
+      "Loja Exemplo"
+    ],
+    [
+      "O usuário \\(Vinicius, Customer Success/Onboarding da Dinamize\\)",
+      "O usuário"
+    ],
+    [
+      "usuário Vinicius Alves",
+      "usuário de teste"
+    ],
+    [
+      "[Ll]ista Vinicius",
+      "lista de teste"
+    ],
+    [
+      "\"Vinicius\"",
+      "\"Teste\""
+    ],
+    [
+      "Dinamize Automation - Teste",
+      "conta de teste da Dinamize"
+    ],
+    [
+      "Customer Success \\(Vinicius Alves\\)",
+      "Customer Success"
+    ],
+    [
+      "copiloto do time de Customer Success e Onboarding da Dinamize",
+      "copiloto de quem opera a Dinamize"
+    ],
+    [
+      "este último estabelece o protocolo obrigatório de memória operacional via Google Drive",
+      "este último descreve a memória operacional OPCIONAL via Google Drive (só com o conector ativo e autorização do usuário; sem isso, siga sem memória)"
+    ],
+    [
+      "A pasta já existe no Drive do usuário",
+      "Se o usuário autorizar o uso da memória, a pasta fica no Drive dele"
+    ],
+    [
+      "crie a estrutura faltante antes de prosseguir e avise o usuário que a memória operacional foi inicializada",
+      "pergunte se ele quer criá-la; só crie com autorização e avise que a memória operacional foi inicializada; sem autorização, prossiga sem memória"
+    ],
+    [
+      "Isso já está embutido nas instruções de cada skill; não pule esse passo.",
+      "No pacote do cliente essa memória é opcional: use-a só com o conector do Google Drive e autorização do usuário."
+    ],
+    [
+      "- Memória operacional: toda execução (qualquer que seja a skill de destino) segue o protocolo",
+      "- Memória operacional (opcional, só com Google Drive conectado e autorização do usuário): a execução pode seguir o protocolo"
+    ],
+    [
+      "Toda execução consulta e atualiza a pasta `AGENTE_DINAMIZE` no Google Drive do usuário",
+      "Opcional: com o Google Drive conectado e autorização do usuário, a execução pode consultar e atualizar a pasta `AGENTE_DINAMIZE`"
+    ],
+    [
+      "para o time de CS/Onboarding da Dinamize",
+      "para clientes da Dinamize"
+    ],
+    [
+      "- Claude Code: `/plugin install dinamize-copilot --marketplace DinaGits/dinamize-copilot` \\(requer acesso ao repositório privado\\).",
+      "- Claude: Personalizar → Plugins → Adicionar marketplace → `DinaGits/dinamize-copilot-dist`. Claude Code: `/plugin marketplace add DinaGits/dinamize-copilot-dist`."
+    ],
+    [
+      "- Repositório e documentação: `DinaGits/dinamize-copilot` \\(`docs/deployment.md`\\).",
+      "- Página de instalação: https://dinagits.github.io/dinamize-copilot-dist/"
+    ],
+    [
+      "verificar com CS/Produto",
+      "verificar com o Suporte Dinamize"
+    ],
+    [
+      "com CS/Produto",
+      "com o Suporte Dinamize"
+    ]
+  ],
+  "proibidos": [
+    "arelle",
+    "vinicius",
+    "scriptlari",
+    "lojalegalteste",
+    "Dinamize Automation - Teste",
+    "tuliszewski"
+  ],
+  "overlays": {
+    "skills/dinamize-copilot/references/00-memoria-operacional.md": "cliente-overlays/memoria-operacional-cliente.md"
+  }
+}

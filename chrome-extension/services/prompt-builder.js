@@ -14,7 +14,7 @@ export function fillTemplate(text, vars) {
 
 /**
  * @param {object} command item de commands.json
- * @param {{screen?: object|null, hash?: string}} ctx
+ * @param {{screen?: object|null, hash?: string, pluginMinVersion?: string}} ctx
  */
 export function buildPrompt(command, ctx = {}) {
   const s = ctx.screen || null;
@@ -27,6 +27,7 @@ export function buildPrompt(command, ctx = {}) {
   const lines = [];
   lines.push('Use o plugin Dinamize Copilot' + (command.skills?.length ? ` (skill ${command.skills[0]})` : '') + '.');
   if (s) lines.push(`Contexto: estou no ${vars.produto}, módulo ${vars.modulo}, tela "${vars.tela}"${vars.rota ? ` (rota ${vars.rota})` : ''}.`);
+  if (ctx.pluginMinVersion) lines.push(`Versão mínima do plugin: ${ctx.pluginMinVersion}.`);
   lines.push('');
   lines.push(fillTemplate(command.prompt, vars));
   lines.push('');
@@ -38,3 +39,10 @@ export function buildPrompt(command, ctx = {}) {
 }
 
 export { NIVEIS };
+
+/** Limite seguro para abrir o Claude com o prompt já preenchido (claude.ai/new?q=, ~14 mil caracteres). */
+export const MAX_PREFILL = 12000;
+export function claudePrefillUrl(prompt, base = 'https://claude.ai/new') {
+  if (!prompt || prompt.length > MAX_PREFILL) return null;
+  return `${base}?q=${encodeURIComponent(prompt)}`;
+}

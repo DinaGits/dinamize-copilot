@@ -1,7 +1,7 @@
 # Envios, campanhas, canais, relatórios, IA e webhooks
 
 ## Envio pontual de e-mail
-- Executado em 10/12/2026: envio segmentado para filtro de contatos quentes aptos, 3/3 entregues [VP]. Caminho que funcionou: ação "Agendar" → "Enviar agora" → rolar → "Enviar e-mail".
+- Executado em 10/12/2026: envio segmentado para filtro de contatos quentes aptos, 3/3 entregues [VP]. Caminho que funcionou: ação "Agendar" → "Enviar agora" → rolar → "Enviar e-mail". [SUBSTITUÍDO em 11/12/2026: "Enviar agora" só com pedido explícito do usuário para envio imediato. Padrão: "Agendar" com data/hora aprovadas; se "Enviar e-mail" travar, recarregar e conferir a listagem de envios antes de repetir.]
 - Teste A/B até 6 versões; público por marcador, importação, filtro ou todos; "Segmentar por temperatura" [DO 4000174313].
 - Filtro de exclusão no envio ("Excluir do público acima contatos que atendam uma segmentação") para e-mail, WhatsApp e SMS [DO blog novidades ago/24].
 

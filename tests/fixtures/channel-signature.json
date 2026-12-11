@@ -1,0 +1,23 @@
+{
+  "_comentario": "Fixture de teste: assinatura gerada em Python (build_channel.sign) com chave descartável; a chave privada não existe mais.",
+  "publicKeyJwk": {
+    "kty": "EC",
+    "crv": "P-256",
+    "x": "Hu2wV4bTc2mpkLCwMEyq7rdYXrsvza6jmB2V4go8njE",
+    "y": "gsmFVlNktNoPEj8-03Y3ExbxDii6OZUHIWSa9C6PMJ0"
+  },
+  "payload": {
+    "schema": 1,
+    "channel": "stable",
+    "content": {
+      "version": "9.9.9",
+      "files": {}
+    },
+    "notes": "Conteúdo de teste — acentuação ç ã é",
+    "plugin": {
+      "version": "9.9.9",
+      "minVersion": "9.9.9"
+    }
+  },
+  "signature": "JEdhq75eQIwt44LIfazvEQL+CwulnDnJEqLGnNG6tJ6Pgl3JIyaM6THP3HfTSGc/PYl9tItSoozg9HcFNBx2Xg=="
+}

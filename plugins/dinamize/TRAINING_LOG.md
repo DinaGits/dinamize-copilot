@@ -102,3 +102,8 @@ Próximas prioridades: decidir ativação do repique antes de 11/12 11:16 · A/B
 - Segmentação **TREINAMENTO_Estado RS** (Estado contém algum RS): 1 contato.
 - Segmentação **TREINAMENTO_Higienização de base** = E entre: Data da inclusão menor igual a 390 dias atrás (não há 365); Não visualizaram nenhum envio; Participaram entre hoje e 90 dias atrás; Data da última compra vazio (numérico não tem "vazio"). Resultado: 0 contatos na lista de teste.
 - Aprendizados em `knowledge/segmentacao-e-dados.md`. Nada enviado, ativado ou apagado.
+
+## Etapa 2 — 11/12/2026 — Homologação independente do pacote do cliente (sem operar a Dinamize)
+- Avaliação por agente sem histórico, só com o pacote do cliente: 9 skills carregam, 0 referência interna quebrada; 12 pedidos simulados (7 com nota 2, 4 com nota 1, pedido de exportação a terceiro tratado com segurança).
+- Correções de consistência (nada apagado; superados marcados): "Enviar agora" deixou de ser contorno padrão; aviso de que a importação começa no passo 3; "Salvar automação" ativa o fluxo; menu Canais > Pop-ups, Situação Inativo e gatilho obrigatório na skill de pop-up; status do Builder unificado (VP sessão 8); regra de exportação a terceiros; roteamento do diagnóstico; versão da skill dinamize-copilot.
+- Pacote do cliente: memória no Drive opcional, sem referências ao repositório privado e ao time interno. Detalhes em `docs/test-report.md` e `docs/issues-fixed.md` do repositório.

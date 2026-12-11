@@ -1,4 +1,13 @@
 {
-  "remoteManifestUrl": null,
-  "_nota": "Defina a URL HTTPS do content-manifest.json publicado em host aprovado e adicione o host em host_permissions."
+  "_comentario": "Canal público de distribuição (somente dados assinados). A chave aqui é PÚBLICA; a privada nunca entra no repositório.",
+  "channelUrl": "https://dinagits.github.io/dinamize-copilot-dist/stable.json",
+  "installPageUrl": "https://dinagits.github.io/dinamize-copilot-dist/",
+  "marketplace": "DinaGits/dinamize-copilot-dist",
+  "autoCheckHours": 12,
+  "publicKeyJwk": {
+    "kty": "EC",
+    "crv": "P-256",
+    "x": "DUUP_ShsovgxvCFZ7uqkXCU-cYXpp_QO0iWM2ct3xKk",
+    "y": "bM03Ebfmu-CalKViEk06tx--R3PPGeCK8I7PhUUekqA"
+  }
 }

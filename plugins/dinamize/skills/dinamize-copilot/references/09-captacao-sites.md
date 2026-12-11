@@ -34,7 +34,7 @@ No tutorial de recompra [D07], o reconhecimento de navegação na confirmação 
 Conta e domínio corretos, lista/campos mapeados, política de atualização compreendida, nenhum efeito externo sem aprovação, link e mobile revisados, cadastro de teste autorizado quando necessário, evidência de conversão e estado de publicação. Documente lacunas do editor em 13 para atualização futura.
 
 ## Aprendizados validados (v0.3.6, 10/12/2026)
-- Canais > Landing pages > Nova landing page: Título e **Data de término** (obrigatória, via calendário) → Editar conteúdo → "Editor padrão" (Drag and Drop) → modelo.
+- Canais > Landing pages > Nova landing page: Título e **Data de término** (obrigatória, via calendário) → Editar conteúdo → "Editor padrão" (Drag and Drop) → modelo. [ATUALIZADO em 11/12/2026: por diretriz, use o NOVO EDITOR — DINAMIZE BUILDER (VP, `knowledge/landing-pages.md`); o editor padrão é alternativa]
 - Bloco Formulário: Configurar formulário → Seleção de Lista → campos (marcar + Preenchimento "Obrigatório" por clique) → Decisão de atualização obrigatória (prefira "somente dados sem conteúdo") → Aplicar. Alertas por e-mail consomem créditos.
 - "Salvar landing page" não publica: confira "Não publicada" na lista. Publicar só com autorização.
 - Guia completo: `knowledge/landing-pages.md`.

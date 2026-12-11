@@ -94,6 +94,18 @@ for p in scan:
     for e in set(email_re.findall(text)) - allowed_emails:
         if not e.endswith(("@exemplo.com.br", "@example.com")): warnings.append(f"E-mail em conteúdo distribuível: {p.relative_to(ROOT)}: {e}")
 
+# 7. Pacote do cliente: nenhum termo interno (nome de cliente, conta de teste, pessoas) após a sanitização
+sys.path.insert(0, str(ROOT / "scripts"))
+import clientpkg  # noqa: E402
+for hit in clientpkg.forbidden_hits(clientpkg.build_files()):
+    errors.append(f"Termo interno no pacote do cliente: {hit}")
+
+# 8. Versão declarada na skill de entrada (usada no aviso de atualização) = plugin.json
+entry = (PLUGIN / "skills" / "dinamize-nexos-jr" / "SKILL.md").read_text(encoding="utf-8")
+m = re.search(r"Versão instalada do plugin Dinamize Copilot: \*\*([0-9.]+)\*\*", entry)
+if not m or (plugin and m.group(1) != plugin["version"]):
+    errors.append("Versão em skills/dinamize-nexos-jr/SKILL.md diferente do plugin.json")
+
 for w in warnings: print("AVISO:", w)
 for e in errors: print("ERRO:", e)
 print(f"\n{len(errors)} erro(s), {len(warnings)} aviso(s).")

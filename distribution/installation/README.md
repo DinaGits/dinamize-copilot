@@ -1,26 +1,26 @@
 # Como instalar o Dinamize Copilot (guia do cliente)
 
-Você vai precisar de: uma conta **paga** do Claude (Pro, Max, Team ou Enterprise), o navegador **Google Chrome** e acesso ao painel da Dinamize.
+Página de instalação: **https://dinagits.github.io/dinamize-copilot-dist/** (botões de download e os mesmos passos abaixo).
 
-## 1. Instale o plugin no seu Claude
-1. Baixe o arquivo `dinamize-copilot-cliente-v0.1.0.zip` enviado pela Dinamize. Não descompacte.
-2. Abra o Claude (claude.ai ou o app). Vá em **Personalizar → Plugins → Adicionar → Enviar plugin** e escolha o arquivo.
-3. Teste: em uma conversa nova, escreva **Nexos**. O menu do Dinamize Copilot deve aparecer.
+Você vai precisar de: conta **paga** do Claude (Pro, Max, Team ou Enterprise), **Google Chrome** e acesso ao painel da Dinamize. Não precisa de GitHub nem de conhecimento técnico.
 
-> Empresa com plano Team ou Enterprise? Peça ao administrador do Claude para distribuir o plugin para todos em **Configurações da organização → Plugins e skills**.
+1. **Instale a extensão Dinamize Copilot.** Na página de instalação, clique em "Baixar a extensão" e siga as 4 instruções da tela. Ao terminar, abre uma página de boas-vindas com os próximos passos.
+2. **Entre na sua conta Claude** (claude.ai ou o app Claude).
+3. **Adicione o plugin.** No Claude: **Personalizar → Plugins → Adicionar marketplace**, cole `DinaGits/dinamize-copilot-dist` e instale **Dinamize Copilot**. Sem essa opção? Baixe o plugin na página de instalação e use **Adicionar → Enviar plugin**.
+4. **Instale o Claude in Chrome** (extensão oficial da Anthropic) e entre com a sua conta Claude.
+5. **Abra o painel da Dinamize** e clique no ícone vermelho do Dinamize Copilot.
+6. **Escolha uma tarefa** (ou busque em Comandos) e clique em **Usar no Claude in Chrome**: o pedido é copiado com o contexto da tela. Abra o Claude in Chrome e cole (Ctrl+V).
+7. O Claude executa como especialista e **pede sua aprovação** antes de enviar, agendar, ativar, publicar, importar, exportar ou excluir.
 
-## 2. Conecte o Claude ao Chrome (para ele operar a Dinamize)
-1. Instale o **Claude in Chrome** pela Chrome Web Store e entre com a sua conta Claude.
-2. Fixe o ícone na barra do Chrome.
-3. Entre no painel da Dinamize e abra o painel do Claude. Peça, por exemplo: "Nexos, avalie minha base de contatos".
+Teste rápido: no Claude, escreva **Nexos**. O menu do Dinamize Copilot deve aparecer.
 
-## 3. Instale a extensão Dinamize Copilot (guia na tela)
-1. Baixe `dinamize-copilot-chrome-v0.1.0.zip` e descompacte em uma pasta fixa.
-2. Abra `chrome://extensions`, ative **Modo do desenvolvedor** e clique em **Carregar sem compactação**, escolhendo a pasta.
-3. Clique no ícone vermelho do Dinamize Copilot: o painel lateral mostra dicas da tela atual, comandos prontos e checklists.
+## Atualizações
+- **Conteúdo da extensão** (telas, comandos, guias): automático, com assinatura digital verificada.
+- **Plugin no Claude:** quando a extensão mostrar "Nova versão do plugin", clique em **Atualizar** no marketplace Dinamize (Personalizar → Plugins) ou envie o arquivo novo. Depois clique em "Já atualizei".
+- **Extensão:** se instalada pela Chrome Web Store, atualiza sozinha. Se instalada pelo arquivo, baixe a versão nova na página de instalação e clique em **Recarregar** em `chrome://extensions`.
 
-## Segurança
-O Claude só envia, agenda, ativa, publica, importa, exporta ou exclui algo **depois da sua aprovação explícita**. A extensão não lê dados dos seus contatos e não envia nada para servidores.
+## Empresas (Claude Team/Enterprise)
+O administrador do Claude pode instalar o plugin para todos em **Configurações da organização → Plugins e skills** (marketplace `DinaGits/dinamize-copilot-dist` ou arquivo zip).
 
-## Atualizar
-Quando a Dinamize enviar uma versão nova, repita o envio do arquivo do plugin (ele substitui o anterior) e recarregue a extensão.
+## Privacidade
+A extensão só lê o endereço das páginas da Dinamize. Ela não lê dados dos seus contatos, não envia informações a servidores e não age na plataforma sozinha. O uso de IA acontece na sua conta Claude.

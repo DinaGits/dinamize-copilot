@@ -2,11 +2,13 @@
 """Gera os pacotes de distribuição em dist/.
 
 - dinamize-copilot-interno-vX.zip  : plugin completo (time Dinamize)
-- dinamize-copilot-cliente-vX.zip  : plugin sem os arquivos de distribution/exclude-cliente.txt
+- dinamize-copilot-cliente-vX.zip  : plugin sanitizado para clientes (scripts/clientpkg.py)
 - dinamize-copilot-chrome-vX.zip   : extensão pronta para "Carregar sem compactação" ou Chrome Web Store
 - SHA256SUMS.txt
 """
 import hashlib, json, pathlib, subprocess, sys, zipfile
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import clientpkg  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 PLUGIN, EXT, DIST = ROOT / "plugins" / "dinamize", ROOT / "chrome-extension", ROOT / "dist"
@@ -38,7 +40,13 @@ def main() -> int:
     skip = {l.strip() for l in (ROOT / "distribution" / "exclude-cliente.txt").read_text().splitlines() if l.strip() and not l.startswith("#")}
     outs = [DIST / f"dinamize-copilot-interno-v{v}.zip", DIST / f"dinamize-copilot-cliente-v{v}.zip", DIST / f"dinamize-copilot-chrome-v{v}.zip"]
     zipdir(PLUGIN, outs[0])
-    zipdir(PLUGIN, outs[1], skip, stub=True)
+    files = clientpkg.build_files()
+    hits = clientpkg.forbidden_hits(files)
+    if hits:
+        print("Termos proibidos no pacote do cliente:", *hits, sep="\n  "); return 1
+    with zipfile.ZipFile(outs[1], "w", zipfile.ZIP_DEFLATED) as z:
+        for rel, data in files.items():
+            z.writestr(rel, data)
     zipdir(EXT, outs[2], {"README.md"})
     sums = "".join(f"{hashlib.sha256(o.read_bytes()).hexdigest()}  {o.name}\n" for o in outs)
     (DIST / "SHA256SUMS.txt").write_text(sums)

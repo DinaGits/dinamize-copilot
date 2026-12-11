@@ -2,6 +2,19 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). O histórico detalhado do conhecimento do plugin está em `plugins/dinamize/CHANGELOG.md` e `plugins/dinamize/TRAINING_LOG.md`.
 
+## [0.2.0] — 2026-12-11
+### Adicionado
+- Canal público de distribuição (`scripts/build_channel.py`): marketplace do Claude, página de instalação, downloads e manifesto `stable.json` assinado (ECDSA P-256), para clientes sem acesso ao GitHub privado. Publicação depende de autorização.
+- Extensão 0.2.0: atualização de conteúdo pelo canal com verificação de assinatura, SHA-256, host e estrutura; rollback; verificação automática (desligável); aviso de nova versão do plugin e da extensão; botão "Abrir no Claude (nova aba)" com o pedido preenchido (`claude.ai/new?q=`); página de boas-vindas na instalação; "Versão mínima do plugin" nos pedidos.
+- Pacote do cliente sanitizado (`scripts/clientpkg.py`, `distribution/sanitize-cliente.json`, overlay de memória opcional) e verificação de termos internos no `validate.py`.
+- Testes: canal (assinatura Python↔extensão, adulteração, chave errada, host externo, rollback, prefill) e E2E em Chrome (`tests/e2e/`).
+- Documentação: `docs/distribution.md`, `docs/compatibility.md`, `docs/security-report.md`, `docs/test-report.md`, `docs/costs.md`, `docs/issues-fixed.md`; guia do cliente reescrito.
+- Workflow Release: disparo manual (`workflow_dispatch`) e canal assinado opcional (segredo `DZ_CHANNEL_SIGNING_KEY`).
+### Alterado
+- Versão do conteúdo da extensão independente (`content/VERSION`); `content/content-config.json` com canal e chave pública.
+### Removido
+- Nada.
+
 ## [0.1.0] — 2026-12-10
 ### Adicionado
 - Repositório privado `DinaGits/dinamize-copilot` como fonte central e versionada.
