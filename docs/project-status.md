@@ -16,3 +16,11 @@ Base do PR #1: `feat/etapa2-distribuicao` em `2e11c99`. Continuidade: `codex/pro
 | Mantenedor | Revisar o PR empilhado sobre a etapa 2, aprovar a versão candidata e definir a sequência de aprovação do canal, rascunho e loja. |
 | Dinamize | Revisar o texto de privacidade, hospedar a política em domínio oficial e preparar os materiais de listagem seguindo [Chrome Web Store](chrome-web-store.md). |
 | Claude in Chrome | Executar o [roteiro de homologação](commercial-acceptance.md) em conta de teste e conta Claude de piloto. Validar skills e operação, registrar lacunas e retomar o treinamento operacional conforme CLAUDE.md. |
+
+## Identidade dos pacotes de homologação
+
+O artefato anterior gerado no commit `cc346e5` continha 55 arquivos e 9 skills. O manifesto na raiz declarava 0.2.0, mas a descrição citava 0.3.11 e a autoria ainda mencionava Customer Success. Os checksums conferiram, e o conteúdo do ZIP coincidiu com a saída do empacotador daquele commit.
+
+- **Interno:** Dinamize Copilot — Interno (`dinamize-copilot`), 0.2.0, voltado à equipe Dinamize.
+- **Clientes:** Dinamize Copilot — Clientes (`dinamize-copilot-cliente`), 0.2.1, com manifesto próprio, regra de memória opcional e versão da skill de entrada alinhada. O ZIP preserva os 55 caminhos e as 9 skills. Os dois documentos exclusivamente internos continuam como avisos na edição cliente.
+- Para homologar a troca de identidade, importe o novo ZIP no Claude e confira a edição Clientes. Se o plugin antigo continuar listado, desative-o durante a validação para evitar o carregamento simultâneo das mesmas skills. A tela autenticada de importação permanece pendente de confirmação.

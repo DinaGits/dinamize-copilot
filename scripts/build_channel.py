@@ -65,7 +65,8 @@ def main() -> int:
     subprocess.run([sys.executable, str(ROOT / "scripts" / "build_dist.py")], check=True, stdout=subprocess.DEVNULL)
     out = pathlib.Path(a.out).resolve()
     out.mkdir(parents=True, exist_ok=True)
-    plugin_v = json.loads((ROOT / "plugins/dinamize/.claude-plugin/plugin.json").read_text())["version"]
+    client_manifest = clientpkg.manifest()
+    plugin_v = client_manifest["version"]
     ext_v = json.loads((ROOT / "chrome-extension/manifest.json").read_text())["version"]
     content_v = (ROOT / "content" / "VERSION").read_text().strip()
     cfg = json.loads((ROOT / "content" / "content-config.json").read_text())
@@ -84,7 +85,10 @@ def main() -> int:
         dest.write_bytes(data)
     market = json.loads((ROOT / ".claude-plugin" / "marketplace.json").read_text())
     for p in market["plugins"]:
-        p["source"] = "./plugins/dinamize-copilot"
+        if p["source"] == "./plugins/dinamize":
+            p.update({field: client_manifest[field] for field in ("name", "displayName", "description")})
+            p["source"] = "./plugins/dinamize-copilot"
+    market["version"] = plugin_v
     market["description"] = "Plugin oficial Dinamize Copilot para clientes Dinamize (canal público de distribuição)."
     (out / ".claude-plugin").mkdir(exist_ok=True)
     (out / ".claude-plugin" / "marketplace.json").write_text(json.dumps(market, ensure_ascii=False, indent=2) + "\n")

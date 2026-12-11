@@ -25,7 +25,7 @@ O projeto transforma o Claude (na conta do próprio cliente) em um especialista 
 
 - **Claude (Cowork/Desktop):** Personalizar → Plugins → Adicionar marketplace → `DinaGits/dinamize-copilot-dist` → instalar "Dinamize Copilot". Ou Enviar plugin com o zip do cliente.
 - **Organizações Team/Enterprise:** o administrador sincroniza o marketplace ou envia o zip em Configurações da organização → Plugins.
-- **Claude Code:** `/plugin marketplace add DinaGits/dinamize-copilot-dist` e `/plugin install dinamize-copilot@dinamize`.
+- **Claude Code:** `/plugin marketplace add DinaGits/dinamize-copilot-dist` e `/plugin install dinamize-copilot-cliente@dinamize`.
 - **Extensão do Chrome:** zip na página de instalação (Carregar sem compactação) até a publicação na Chrome Web Store.
 
 Equipe interna (repositório privado): `/plugin marketplace add DinaGits/dinamize-copilot`. Detalhes: `docs/distribution.md`, `docs/compatibility.md`, `docs/deployment.md`.

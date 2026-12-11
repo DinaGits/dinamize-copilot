@@ -112,6 +112,22 @@
     [
       "com CS/Produto",
       "com o Suporte Dinamize"
+    ],
+    [
+      "(?m)^# CHANGELOG$",
+      "# Histórico de desenvolvimento e versões anteriores do Dinamize Copilot"
+    ],
+    [
+      "## 0\\.3\\.11 —",
+      "## Build legado interno —"
+    ],
+    [
+      "build interno Nexos\\.jr 0\\.3\\.11",
+      "build legado interno"
+    ],
+    [
+      "Conector do Google Drive conectado para a memória operacional \\(sem ele, as skills seguem funcionando, mas sem consultar/registrar em `AGENTE_DINAMIZE`\\)\\.",
+      "A memória operacional é opcional. Use o Google Drive somente com o conector ativo e autorização explícita do usuário."
     ]
   ],
   "proibidos": [
@@ -120,7 +136,11 @@
     "scriptlari",
     "lojalegalteste",
     "Dinamize Automation - Teste",
-    "tuliszewski"
+    "tuliszewski",
+    "0.3.11",
+    "Customer Success",
+    "time de CS",
+    "CS/Onboarding"
   ],
   "overlays": {
     "skills/dinamize-copilot/references/00-memoria-operacional.md": "cliente-overlays/memoria-operacional-cliente.md"

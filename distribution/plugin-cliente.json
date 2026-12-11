@@ -1,0 +1,12 @@
+{
+  "name": "dinamize-copilot-cliente",
+  "displayName": "Dinamize Copilot — Clientes",
+  "version": "0.2.1",
+  "description": "Edição para clientes da Dinamize. Guia de Marketing e CRM com comandos, diagnóstico e playbooks para operar a plataforma com Claude in Chrome e aprovação nas ações críticas.",
+  "author": {
+    "name": "Dinamize"
+  },
+  "keywords": ["dinamize", "crm", "marketing", "copiloto"],
+  "license": "LicenseRef-Dinamize-Proprietary",
+  "homepage": "https://www.dinamize.com.br"
+}

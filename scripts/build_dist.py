@@ -35,10 +35,15 @@ def zipdir(src: pathlib.Path, out: pathlib.Path, skip=frozenset(), stub=False):
 
 def main() -> int:
     subprocess.run([sys.executable, str(ROOT / "scripts" / "build_content.py")], check=True)
-    v = json.loads((PLUGIN / ".claude-plugin" / "plugin.json").read_text())["version"]
+    internal_v = json.loads((PLUGIN / ".claude-plugin" / "plugin.json").read_text())["version"]
     DIST.mkdir(exist_ok=True)
-    skip = {l.strip() for l in (ROOT / "distribution" / "exclude-cliente.txt").read_text().splitlines() if l.strip() and not l.startswith("#")}
-    outs = [DIST / f"dinamize-copilot-interno-v{v}.zip", DIST / f"dinamize-copilot-cliente-v{v}.zip", DIST / f"dinamize-copilot-chrome-v{v}.zip"]
+    client_v = clientpkg.manifest()["version"]
+    ext_v = json.loads((EXT / "manifest.json").read_text())["version"]
+    outs = [
+        DIST / f"dinamize-copilot-interno-v{internal_v}.zip",
+        DIST / f"dinamize-copilot-cliente-v{client_v}.zip",
+        DIST / f"dinamize-copilot-chrome-v{ext_v}.zip",
+    ]
     zipdir(PLUGIN, outs[0])
     files = clientpkg.build_files()
     hits = clientpkg.forbidden_hits(files)

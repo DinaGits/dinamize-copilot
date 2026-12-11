@@ -11,8 +11,8 @@
     {
       "name": "dinamize-copilot",
       "source": "./plugins/dinamize",
-      "displayName": "Dinamize Copilot",
-      "description": "Copiloto sênior de Marketing e CRM da Dinamize: opera a Dinamize Marketing pelo Claude in Chrome, com base de conhecimento, playbooks de ciclo de vida e diagnóstico de conta.",
+      "displayName": "Dinamize Copilot — Interno",
+      "description": "Edição interna para Customer Success da Dinamize: opera a Dinamize Marketing pelo Claude in Chrome, com base de conhecimento, playbooks de ciclo de vida e diagnóstico de conta.",
       "category": "productivity",
       "tags": [
         "dinamize",
