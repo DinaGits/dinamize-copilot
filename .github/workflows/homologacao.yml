@@ -1,0 +1,49 @@
+name: Pacotes de homologação
+on:
+  push:
+    branches: [codex/produto-comercial]
+    paths: [.github/workflows/homologacao.yml]
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    env:
+      SOURCE_SHA: cc346e5baa962ba147baf5541f9fa49e7588ac57
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: cc346e5baa962ba147baf5541f9fa49e7588ac57
+          persist-credentials: false
+      - name: Gerar pacotes a partir do commit de homologação
+        run: |
+          test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
+          python3 scripts/build_dist.py
+          mkdir homologacao
+          for component in chrome cliente; do
+            cp "dist/dinamize-copilot-$component-v0.2.0.zip" \
+              "homologacao/dinamize-copilot-$component-v0.2.0-${SOURCE_SHA:0:7}.zip"
+          done
+          cat > homologacao/INSTALACAO.md <<'GUIDE'
+          # Dinamize Copilot — homologação interna
+
+          Repositório DinaGits/dinamize-copilot · branch codex/produto-comercial · PR #2
+
+          Commit `cc346e5baa962ba147baf5541f9fa49e7588ac57`
+
+          Extensão Chrome, plugin sanitizado e conteúdo embutido na versão **0.2.0**.
+
+          1. Extraia o artefato do GitHub Actions e confira a integridade com `sha256sum -c SHA256SUMS.txt` (Linux) ou `shasum -a 256 -c SHA256SUMS.txt` (macOS). No PowerShell, use `Get-FileHash -Algorithm SHA256` e compare com a lista.
+          2. No Chrome 116 ou superior, extraia o ZIP da extensão. Abra `chrome://extensions`, habilite **Modo do desenvolvedor** e use **Carregar sem compactação** para selecionar a pasta com `manifest.json`.
+          3. Na conta Claude do piloto, abra **Personalizar → Plugins → Adicionar → Enviar plugin** e selecione o ZIP do cliente inteiro. Digite **Nexos** em uma conversa para conferir a instalação. Se a organização gerencia plugins, peça ao administrador para enviar o mesmo ZIP.
+          4. Conecte o Claude in Chrome, entre na conta Dinamize de teste e abra o painel lateral. Em **Configurar**, desative a verificação automática de atualizações e use o conteúdo embutido neste candidato.
+          GUIDE
+          cd homologacao
+          sha256sum *.zip INSTALACAO.md > SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dinamize-copilot-homologacao-cc346e5
+          path: homologacao/
+          if-no-files-found: error
+          retention-days: 30
