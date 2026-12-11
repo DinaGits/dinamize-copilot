@@ -2,6 +2,11 @@ name: Release
 on:
   push:
     tags: ['v*.*.*']
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Versão (ex.: v0.1.0). O tag é criado quando o rascunho for publicado.'
+        required: true
 permissions:
   contents: write
 jobs:
@@ -18,6 +23,7 @@ jobs:
       - name: Criar Release (rascunho)
         env:
           GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version || github.ref_name }}
         run: |
-          gh release create "$GITHUB_REF_NAME" dist/*.zip dist/SHA256SUMS.txt \
-            --draft --title "Dinamize Copilot $GITHUB_REF_NAME" --notes-file CHANGELOG.md
+          gh release create "$VERSION" dist/*.zip dist/SHA256SUMS.txt \
+            --draft --target "$GITHUB_SHA" --title "Dinamize Copilot $VERSION" --notes-file CHANGELOG.md
