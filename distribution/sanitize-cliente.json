@@ -1,0 +1,84 @@
+{
+  "_comentario": "Substituições aplicadas SOMENTE no pacote do cliente (o repositório e o pacote interno ficam intactos). Ordem importa. Depois das substituições, nenhum termo de 'proibidos' pode sobrar (scripts/validate.py verifica).",
+  "substituicoes": [
+    [
+      "(o site )?\\*\\*scriptlari\\.dinamizeweb\\.com\\.br\\*\\*",
+      "**um site de teste do próprio cliente (nunca a loja em produção sem autorização)**"
+    ],
+    [
+      "Site padrão de testes: scriptlari\\.dinamizeweb\\.com\\.br",
+      "Testes: use um site de teste do próprio cliente"
+    ],
+    [
+      "testes no site scriptlari\\.dinamizeweb\\.com\\.br",
+      "testes em site de teste do cliente"
+    ],
+    [
+      "scriptlari\\.dinamizeweb\\.com\\.br",
+      "site-de-teste.exemplo"
+    ],
+    [
+      "lojalegalteste\\.com\\.br",
+      "outro-site-de-teste.exemplo"
+    ],
+    [
+      "(?i)\\s-\\sscriptlari",
+      " - teste"
+    ],
+    [
+      "(?i)scriptlari",
+      "teste"
+    ],
+    [
+      "arelleoficial\\.com\\.br",
+      "loja-exemplo.com.br"
+    ],
+    [
+      "TREINA-ARELLE10",
+      "TREINA-EXEMPLO10"
+    ],
+    [
+      "(?i)arelle",
+      "Loja Exemplo"
+    ],
+    [
+      "O usuário \\(Vinicius, Customer Success/Onboarding da Dinamize\\)",
+      "O usuário"
+    ],
+    [
+      "usuário Vinicius Alves",
+      "usuário de teste"
+    ],
+    [
+      "[Ll]ista Vinicius",
+      "lista de teste"
+    ],
+    [
+      "\"Vinicius\"",
+      "\"Teste\""
+    ],
+    [
+      "Dinamize Automation - Teste",
+      "conta de teste da Dinamize"
+    ],
+    [
+      "Customer Success \\(Vinicius Alves\\)",
+      "Customer Success"
+    ],
+    [
+      "copiloto do time de Customer Success e Onboarding da Dinamize",
+      "copiloto de quem opera a Dinamize"
+    ]
+  ],
+  "proibidos": [
+    "arelle",
+    "vinicius",
+    "scriptlari",
+    "lojalegalteste",
+    "Dinamize Automation - Teste",
+    "tuliszewski"
+  ],
+  "overlays": {
+    "skills/dinamize-copilot/references/00-memoria-operacional.md": "cliente-overlays/memoria-operacional-cliente.md"
+  }
+}

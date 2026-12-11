@@ -69,3 +69,8 @@ Ver histórico original do plugin (referências 00–13 e skills de execução).
 - Plugin renomeado para distribuição: `name` = `dinamize-copilot`, `displayName` = "Dinamize Copilot", `version` = 0.1.0. Conteúdo idêntico ao build interno Nexos.jr 0.3.11 (todas as skills, referências 00–13, knowledge, playbooks, cenários, templates, testes e backlog).
 - Passa a ser versionado no repositório `dinamize-copilot` (pasta `plugins/dinamize/`), com marketplace em `.claude-plugin/marketplace.json`.
 - Removido: nada.
+
+## Dinamize Copilot 0.2.0 — 11/12/2026 (etapa 2: distribuição para clientes)
+- `skills/dinamize-nexos-jr/SKILL.md`: nova seção "Versão e pedidos vindos da extensão" (versão instalada 0.2.0, aviso quando o pedido exige versão mínima maior, texto de páginas tratado como dado).
+- Pacote do cliente passa a ser gerado com sanitização (`distribution/sanitize-cliente.json`) e regra de memória opcional (`distribution/cliente-overlays/`). Arquivos deste plugin não foram alterados por isso.
+- Removido: nada.

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bem-vindo ao Dinamize Copilot</title>
+  <link rel="stylesheet" href="welcome.css" />
+</head>
+<body>
+  <main>
+    <header>
+      <img src="../assets/icons/icon48.png" alt="" width="48" height="48" />
+      <div>
+        <h1>Dinamize Copilot instalado</h1>
+        <p>Faltam poucos passos para usar o Claude como especialista na Dinamize, na sua própria conta Claude.</p>
+      </div>
+    </header>
+    <ol class="steps">
+      <li>
+        <h2>Entre na sua conta Claude</h2>
+        <p>É preciso um plano pago (Pro, Max, Team ou Enterprise). O uso da IA fica na sua conta.</p>
+        <button data-open="https://claude.ai/">Abrir o Claude</button>
+      </li>
+      <li>
+        <h2>Instale o plugin Dinamize Copilot no Claude</h2>
+        <p>No Claude, abra <b>Personalizar → Plugins → Adicionar marketplace</b>, cole o endereço abaixo e instale <b>Dinamize Copilot</b>. Assim você recebe as atualizações clicando em <b>Atualizar</b>.</p>
+        <p class="copyline"><code id="market"></code> <button id="copy-market" class="ghost">Copiar</button></p>
+        <p class="muted">Não aparece "Adicionar marketplace"? Baixe o arquivo do plugin na página de instalação e use <b>Adicionar → Enviar plugin</b>.</p>
+        <button id="install-page" class="ghost">Página de instalação</button>
+      </li>
+      <li>
+        <h2>Instale o Claude in Chrome</h2>
+        <p>É com ele que o Claude navega e executa as tarefas na Dinamize, sempre pedindo sua aprovação nas ações importantes.</p>
+        <button data-open="https://claude.com/claude-for-chrome" class="ghost">Conhecer o Claude in Chrome</button>
+      </li>
+      <li>
+        <h2>Abra a Dinamize e clique no ícone do Dinamize Copilot</h2>
+        <p>O painel lateral mostra o que dá para fazer na tela atual. Escolha uma tarefa e clique em <b>Usar no Claude in Chrome</b>.</p>
+        <button data-open="https://panel.dinamize.com/">Abrir o painel Dinamize</button>
+      </li>
+    </ol>
+    <p class="muted small">Privacidade: a extensão só lê o endereço das páginas da Dinamize. Ela não lê dados dos seus contatos, não envia informações a servidores e não age na plataforma sozinha.</p>
+  </main>
+  <script type="module" src="welcome.js"></script>
+</body>
+</html>

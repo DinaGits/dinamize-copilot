@@ -20,6 +20,17 @@ jobs:
         with: { node-version: '22' }
       - run: python3 scripts/validate.py && npm test
       - run: python3 scripts/build_dist.py
+      - name: Canal público assinado (só se o segredo DZ_CHANNEL_SIGNING_KEY existir)
+        env:
+          DZ_CHANNEL_SIGNING_KEY: ${{ secrets.DZ_CHANNEL_SIGNING_KEY }}
+        run: |
+          if [ -n "$DZ_CHANNEL_SIGNING_KEY" ]; then
+            pip install --quiet cryptography
+            python3 scripts/build_channel.py --out canal
+            (cd canal && zip -qr ../dist/dinamize-copilot-canal.zip . -x '.git/*')
+          else
+            echo "Segredo DZ_CHANNEL_SIGNING_KEY ausente: canal não gerado (publique com build_channel.py localmente)."
+          fi
       - name: Criar Release (rascunho)
         env:
           GH_TOKEN: ${{ github.token }}

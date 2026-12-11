@@ -1,11 +1,12 @@
 // Dinamize Copilot — service worker (MV3).
 // Só lê a URL/título de abas da Dinamize (host_permissions) e repassa ao painel lateral.
-// Não executa ações na plataforma e não envia dados para servidores.
+// Não executa ações na plataforma e não envia dados para servidores (o painel só BAIXA o canal público assinado).
 
 const DINAMIZE_HOSTS = ['panel.dinamize.com', 'studio.dinamize.com.br'];
 
-chrome.runtime.onInstalled.addListener(() => {
+chrome.runtime.onInstalled.addListener((details) => {
   chrome.sidePanel.setPanelBehavior({ openPanelOnActionClick: true }).catch(() => {});
+  if (details.reason === 'install') chrome.tabs.create({ url: chrome.runtime.getURL('onboarding/welcome.html') }).catch(() => {});
 });
 
 function isDinamize(url) {

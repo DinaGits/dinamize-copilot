@@ -55,3 +55,4 @@ ol.steps { padding-left: 20px; } ol.steps li { margin-bottom: 6px; }
 .toast { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 8px 14px; border-radius: 8px; font-size: 13px; z-index: 20; }
 .empty { text-align: center; padding: 24px 8px; color: var(--muted); }
 a { color: var(--red-dark); }
+code { background: #f3f4f6; border-radius: 4px; padding: 1px 4px; font-size: 12px; word-break: break-all; }

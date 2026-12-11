@@ -14,3 +14,17 @@
 | T10 | Envio de arquivos ao GitHub exige o GitHub conectado ao Claude (o painel do Chrome não envia arquivos gerados) | Commits feitos via git após a conexão | — |
 | T11 | Disponibilidade de plugins no plano Free não confirmada | Documentado como indisponível | Confirmar em support.claude.com |
 | T12 | A extensão não foi testada dentro do painel real da Dinamize com tráfego de cliente | Testes automáticos de rotas, prompts e manifesto; teste de carregamento em Chromium | Teste manual no painel (checklist em `maintenance.md`) |
+
+## Situação na etapa 2 (11/12/2026)
+
+| # | Situação | Detalhe |
+|---|---|---|
+| T1 | [ATUALIZADO em 11/12/2026] Parcialmente resolvido | `https://claude.ai/new?q=` preenche o pedido sem enviar (verificado na prática em 11/12/2026). Botão "Abrir no Claude (nova aba)". Continua sem API oficial para abrir o painel do Claude in Chrome ou selecionar skill. Ver `docs/compatibility.md`. |
+| T3 | [SUBSTITUÍDO por `docs/distribution.md`] | Canal público assinado (`dinamize-copilot-dist` + GitHub Pages). Não precisa de `host_permissions`: GitHub Pages responde com CORS aberto. Assinatura ECDSA além do SHA-256. Ativo quando o repositório público for criado (depende de autorização). |
+| T4 | Pendente de autorização | Chrome Web Store: US$ 5 únicos; publicar como "não listado". Política de privacidade: usar a seção de privacidade da página de instalação. |
+| T7 | Resolvido no pacote do cliente | `distribution/sanitize-cliente.json` + overlay de memória opcional. Repositório e pacote interno intactos. |
+| T11 | [ATUALIZADO] | Plugins e Claude in Chrome exigem plano pago (documentação oficial). |
+| T13 | Novo | Plugins instalados por zip não se atualizam sozinhos; os do marketplace exigem clicar em Atualizar. Mitigação: aviso na extensão + "Versão mínima do plugin" em cada pedido, checada pela skill de entrada. |
+| T14 | Novo | Segundo a documentação do Cowork, plugins não são usados no Chat do claude.ai. No painel do Claude in Chrome as skills do plugin aparecem (verificado em 11/12/2026). Confirmar no piloto com conta de cliente. |
+| T15 | Novo | Telas reais da Dinamize não foram percorridas pela extensão nesta etapa porque o navegador não estava logado na conta de teste (a senha só pode ser digitada pelo usuário). Rotas testadas com páginas simuladas. |
+| T16 | Novo | A chave privada do canal é um segredo crítico. Rotação exige nova versão da extensão. |

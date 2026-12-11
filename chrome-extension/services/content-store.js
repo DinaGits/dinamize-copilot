@@ -1,53 +1,77 @@
-// Carrega o conteúdo (rotas, comandos, guias) embutido na extensão e, se configurado,
-// uma versão mais nova publicada como DADOS (JSON) em um host aprovado, com verificação SHA-256.
-// Nunca carrega nem executa código remoto (política MV3).
+// Conteúdo da extensão (rotas, comandos, guias): o embutido no pacote + a versão mais nova
+// recebida pelo canal assinado (ver update-channel.js). Nunca carrega nem executa código remoto.
+import { CONTENT_FILES, isNewer, fetchChannel, promote, rollback } from './update-channel.js';
 
-const FILES = ['routes.json', 'commands.json', 'guides.json'];
 const CACHE_KEY = 'contentCache';
+const INFO_KEY = 'channelInfo';
+const PREFS_KEY = 'updatePrefs';
 
 async function bundled(name) {
   const r = await fetch(chrome.runtime.getURL('data/' + name));
   return r.json();
 }
 
-export async function sha256Hex(text) {
-  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
-  return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
-}
-
-export function isNewer(a, b) {
-  const pa = String(a).split('.').map(Number), pb = String(b).split('.').map(Number);
-  for (let i = 0; i < 3; i++) { if ((pa[i] || 0) !== (pb[i] || 0)) return (pa[i] || 0) > (pb[i] || 0); }
-  return false;
-}
+export async function getConfig() { return bundled('content-config.json'); }
 
 export async function loadContent() {
   const manifest = await bundled('content-manifest.json');
-  const data = { version: manifest.version, source: 'embutido' };
-  for (const f of FILES) data[f.replace('.json', '')] = await bundled(f);
+  const data = { version: manifest.version, embeddedVersion: manifest.version, source: 'embutido', canRollback: false };
+  for (const f of CONTENT_FILES) data[f.replace('.json', '')] = await bundled(f);
   try {
     const { [CACHE_KEY]: cache } = await chrome.storage.local.get(CACHE_KEY);
-    if (cache && isNewer(cache.version, manifest.version)) {
-      Object.assign(data, cache.data, { version: cache.version, source: 'atualizado' });
+    // A versão recebida só é usada se não for mais antiga que a embutida (após atualizar a extensão, vale a embutida).
+    if (cache?.active && !isNewer(manifest.version, cache.active.version)) {
+      Object.assign(data, cache.active.data, { version: cache.active.version, source: 'atualizado', canRollback: true });
     }
   } catch (_) { /* sem cache */ }
   return data;
 }
 
-/** Busca atualização se a extensão tiver um host de conteúdo configurado (remoteManifestUrl). */
-export async function checkForUpdate() {
-  const cfg = await bundled('content-config.json');
-  if (!cfg.remoteManifestUrl) return { status: 'desativado' };
-  const local = await bundled('content-manifest.json');
-  const remote = await (await fetch(cfg.remoteManifestUrl, { cache: 'no-store' })).json();
-  if (!isNewer(remote.version, local.version)) return { status: 'atualizado', version: local.version };
-  const base = new URL('.', cfg.remoteManifestUrl);
-  const out = {};
-  for (const f of FILES) {
-    const text = await (await fetch(new URL(f, base), { cache: 'no-store' })).text();
-    if ((await sha256Hex(text)) !== remote.files[f]) throw new Error('Integridade inválida em ' + f);
-    out[f.replace('.json', '')] = JSON.parse(text);
+export async function getChannelInfo() {
+  return (await chrome.storage.local.get(INFO_KEY))[INFO_KEY] || null;
+}
+
+export async function getPrefs() {
+  return { autoCheck: true, pluginAck: null, ...((await chrome.storage.local.get(PREFS_KEY))[PREFS_KEY] || {}) };
+}
+export async function setPrefs(patch) {
+  const p = { ...(await getPrefs()), ...patch };
+  await chrome.storage.local.set({ [PREFS_KEY]: p });
+  return p;
+}
+
+const fetchText = async (url) => {
+  const r = await fetch(url, { cache: 'no-store', credentials: 'omit' });
+  if (!r.ok) throw new Error(`Canal indisponível (HTTP ${r.status}).`);
+  return r.text();
+};
+
+/** Verifica o canal; se houver conteúdo novo e válido, ativa-o mantendo o anterior para rollback. */
+export async function checkForUpdate(currentVersion) {
+  const config = await getConfig();
+  const r = await fetchChannel({ config, currentContentVersion: currentVersion, fetchText });
+  if (r.info) await chrome.storage.local.set({ [INFO_KEY]: r.info });
+  if (r.status === 'baixado') {
+    const { [CACHE_KEY]: cache } = await chrome.storage.local.get(CACHE_KEY);
+    await chrome.storage.local.set({ [CACHE_KEY]: promote(cache, r.version, r.data) });
   }
-  await chrome.storage.local.set({ [CACHE_KEY]: { version: remote.version, data: out, at: Date.now() } });
-  return { status: 'baixado', version: remote.version };
+  return r;
+}
+
+/** Verificação automática, no máximo a cada `autoCheckHours`. Falhas são silenciosas. */
+export async function autoCheck(currentVersion) {
+  const [config, prefs, info] = await Promise.all([getConfig(), getPrefs(), getChannelInfo()]);
+  if (!config.channelUrl || !prefs.autoCheck) return null;
+  const hours = config.autoCheckHours || 12;
+  if (info?.checkedAt && Date.now() - info.checkedAt < hours * 3600e3) return null;
+  try { return await checkForUpdate(currentVersion); } catch { return null; }
+}
+
+/** Volta para a versão anterior do conteúdo (ou para a embutida). */
+export async function rollbackContent() {
+  const { [CACHE_KEY]: cache } = await chrome.storage.local.get(CACHE_KEY);
+  const next = rollback(cache);
+  if (next) await chrome.storage.local.set({ [CACHE_KEY]: next });
+  else await chrome.storage.local.remove(CACHE_KEY);
+  return next?.active?.version || null;
 }

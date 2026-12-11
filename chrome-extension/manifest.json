@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Dinamize Copilot",
   "short_name": "Dinamize Copilot",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Guia contextual da plataforma Dinamize: sugestões por tela, biblioteca de comandos, checklists e integração com o seu Claude.",
   "default_locale": "pt_BR",
   "minimum_chrome_version": "116",
@@ -26,16 +26,27 @@
     "service_worker": "background/service-worker.js",
     "type": "module"
   },
-  "permissions": ["sidePanel", "storage", "clipboardWrite"],
+  "permissions": [
+    "sidePanel",
+    "storage",
+    "clipboardWrite"
+  ],
   "host_permissions": [
     "https://panel.dinamize.com/*",
     "https://studio.dinamize.com.br/*"
   ],
   "content_scripts": [
     {
-      "matches": ["https://panel.dinamize.com/*", "https://studio.dinamize.com.br/*"],
-      "js": ["content/context.js"],
-      "css": ["content/highlight.css"],
+      "matches": [
+        "https://panel.dinamize.com/*",
+        "https://studio.dinamize.com.br/*"
+      ],
+      "js": [
+        "content/context.js"
+      ],
+      "css": [
+        "content/highlight.css"
+      ],
       "run_at": "document_idle"
     }
   ],
