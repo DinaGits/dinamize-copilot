@@ -63,9 +63,11 @@ function commandCard(c) {
 }
 
 function showCommand(c) {
-  const prompt = buildPrompt(c, { screen: state.match.screen, hash: state.match.hash, pluginMinVersion: state.info?.plugin?.minVersion });
+  const prompt = buildPrompt(c, { screen: state.match.screen, pluginMinVersion: state.info?.plugin?.minVersion });
   const ta = el('textarea', { 'aria-label': 'Prompt preparado (editável)' }); ta.value = prompt;
   const confirmNeeded = c.nivel >= 4;
+  const handoff = el('p', { class: 'muted', role: 'status' },
+    'Mantenha a aba da Dinamize aberta. Abra Claude in Chrome pelo ícone do Claude, cole o pedido e revise antes de enviar.');
   openSheet(
     el('h2', {}, c.nome, ' ', lvl(c.nivel), badge(c.evidencia)),
     el('p', { class: 'muted' }, c.descricao),
@@ -81,17 +83,31 @@ function showCommand(c) {
     ta,
     el('div', { class: 'row' },
       el('button', { class: 'btn', onclick: async () => {
-        toast((await copy(ta.value)) ? 'Copiado! Abra o Claude in Chrome (ícone do Claude na barra do navegador) e cole com Ctrl+V.' : 'Não foi possível copiar.');
+        if (await copy(ta.value)) {
+          handoff.textContent = 'Pedido copiado. Abra Claude in Chrome nesta aba, cole e revise antes de enviar.';
+        } else {
+          ta.select();
+          handoff.textContent = 'Cópia automática indisponível. Copie o texto selecionado e cole no Claude in Chrome.';
+        }
       } }, 'Usar no Claude in Chrome'),
       el('button', { class: 'btn ghost', onclick: async () => {
-        await copy(ta.value);
         const url = claudePrefillUrl(ta.value, CLAUDE_URL);
-        chrome.tabs.create({ url: url || CLAUDE_URL });
-        toast(url ? 'Claude aberto com o pedido preenchido. Revise e envie.' : 'Pedido longo: copiado. Cole no Claude (Ctrl+V).');
+        if (!url && ta.value && !(await copy(ta.value))) {
+          ta.select();
+          handoff.textContent = 'Copie o texto selecionado ou reduza o tamanho do pedido antes de abrir o Claude.';
+          return;
+        }
+        try {
+          await chrome.tabs.create({ url: url || CLAUDE_URL });
+          if (!url && ta.value) handoff.textContent = 'Pedido copiado. Cole no Claude e revise antes de enviar.';
+        } catch {
+          handoff.textContent = 'A aba do Claude não abriu. Tente novamente ou copie o pedido para Claude in Chrome.';
+        }
       } }, 'Abrir no Claude (nova aba)'),
     ),
-    el('p', { class: 'muted', style: 'font-size:12px;margin-top:10px' },
-      'Para o Claude executar na Dinamize por você, use o Claude in Chrome com esta aba aberta. Na nova aba do Claude, ele planeja e orienta, mas não clica na Dinamize. Nada é enviado sem você apertar Enviar.'),
+    handoff,
+    el('p', { class: 'muted' }, 'Para planejar no chat, use a nova aba. Ao abri-la, o texto editado segue para claude.ai no endereço da página. Retire dados sensíveis antes de abrir.'),
+    el('button', { class: 'btn ghost small', onclick: () => { closeSheet(); selectTab('config'); } }, 'Configurar o Claude'),
   );
 }
 
@@ -244,7 +260,7 @@ async function renderConfig() {
         toast(v ? `Voltou para o conteúdo ${v}.` : 'Voltou para o conteúdo original da extensão.');
       } }, 'Voltar versão anterior') : null),
     el('h3', {}, 'Privacidade'),
-    el('p', { class: 'muted', style: 'font-size:12px' }, 'A extensão só lê o endereço e o título das abas da Dinamize e textos de botões quando você pede um destaque. Ela não lê dados de contatos, não executa ações na plataforma e não envia dados a servidores. A verificação de atualização só baixa arquivos públicos da Dinamize, sem enviar nenhuma informação sua. O pedido só vai para o Claude quando você cola ou envia.'),
+    el('p', { class: 'muted', style: 'font-size:12px' }, 'A extensão só lê o endereço e o título das abas da Dinamize e textos de botões quando você pede um destaque. O destaque usa textos visíveis. As atualizações baixam arquivos públicos. Se você abrir o Claude em nova aba a partir de um comando, o texto do pedido segue no endereço da página. Se copiar, você escolhe onde colar.'),
   );
 }
 

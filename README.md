@@ -11,7 +11,7 @@ O projeto transforma o Claude (na conta do próprio cliente) em um especialista 
 | Pasta | O que é | Distribuído ao cliente? |
 |---|---|---|
 | `.claude-plugin/marketplace.json` | Marketplace `dinamize` (formato oficial do Claude) | Sim, via marketplace |
-| `plugins/dinamize/` | **Plugin Dinamize Copilot v0.1.0**: 9 skills, referências 00–13, `knowledge/`, `playbooks/`, `scenarios/`, `templates/`, `tests/`, `backlog/`. Fonte única do conhecimento | Sim (pacote do cliente exclui arquivos internos, ver `distribution/`) |
+| `plugins/dinamize/` | **Plugin Dinamize Copilot v0.2.0**: 9 skills, referências 00–13, `knowledge/`, `playbooks/`, `scenarios/`, `templates/`, `tests/`, `backlog/`. Fonte única do conhecimento | Sim (pacote do cliente exclui arquivos internos, ver `distribution/`) |
 | `content/` | Biblioteca de comandos, mapa de telas e guias usados pela extensão (dados JSON, sem código) | Sim, embutido na extensão |
 | `chrome-extension/` | Extensão própria **Dinamize Copilot** (Manifest V3, painel lateral) | Sim, após publicação autorizada |
 | `security/` | Níveis de ação, confirmação, privacidade e permissões | Referência interna |
@@ -49,4 +49,4 @@ Fluxo de contribuição: [CONTRIBUTING.md](CONTRIBUTING.md). Atualização de co
 
 ## Estado
 
-v0.1.0 — primeira versão distribuível, derivada do build interno Nexos.jr 0.3.11 (treinado em conta de teste em 10/12/2026). A operação ainda **não foi homologada em conta real de cliente**; limitações em [docs/technical-limitations.md](docs/technical-limitations.md).
+A base v0.2.0 está no PR #1. Consulte o [estado técnico](docs/project-status.md) para resultados e pendências do piloto comercial.
