@@ -1,5 +1,5 @@
 {
- "versao_conhecimento": "0.4.0",
+ "versao_conhecimento": "0.4.1",
  "arquivos": [
   {
    "caminho": "knowledge/estrategias/cenarios-por-segmento.md",
@@ -1278,15 +1278,25 @@
    "termos": [
     "lista",
     "2026",
+    "copilot",
+    "dinamize",
     "campos",
     "codigo",
+    "conhecimento",
     "enviar",
     "envio",
+    "novo",
+    "versao",
     "abre",
+    "acao",
+    "adicionado",
     "agora",
+    "atualizacao",
+    "automatica",
     "calendario",
     "captura",
     "chrome",
+    "claude",
     "clicar",
     "compra",
     "compras",
@@ -1297,32 +1307,23 @@
     "evid",
     "fonte",
     "horario",
+    "instalada",
+    "instalado",
     "lead",
     "limitacoes",
     "mail",
-    "recarregar",
-    "texto",
-    "tracking",
-    "valem",
-    "2048",
-    "4090",
-    "abrir",
-    "acao",
-    "aceita",
-    "acesso",
-    "adicionado",
-    "admin",
-    "agendamento",
-    "agendar",
-    "ajuda",
-    "alguns"
+    "nova",
+    "plugin",
+    "procedimento",
+    "publicada"
    ],
    "evidencias": [
+    "DO",
     "VP"
    ],
    "marcadores_obsoletos": 1,
-   "sha256": "ebad652465c77e91",
-   "linhas": 28
+   "sha256": "e6963d0540ba4a77",
+   "linhas": 33
   }
  ]
 }

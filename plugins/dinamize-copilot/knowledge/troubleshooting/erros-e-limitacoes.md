@@ -25,3 +25,8 @@
 - Duplicar pop-up reaproveita o mesmo formulário (as mudanças valem para os dois pop-ups).
 - O pop-up não avança sem "O pop-up deve aparecer quando" preenchido (é regra: perguntar ao usuário).
 - Não há cadastro de cupons na Dinamize; o cupom é texto (em testes, use cupom fictício).
+
+## Adicionado em 21/12/2026 — o Copilot não mostra um procedimento novo [DO]
+- Sintoma: a Dinamize/o time avisou que há conhecimento novo, mas o Copilot instalado ainda responde com o procedimento antigo.
+- Causa: o conhecimento vem **dentro do plugin instalado**. A documentação oficial do Claude informa que o usuário só recebe uma cópia nova quando a **versão** do plugin muda, e que a atualização automática depende do ambiente.
+- Ação: rode `/dinamize-copilot:status` (compara a versão instalada com a publicada) e siga `/dinamize-copilot:atualizar`. Depois da atualização, abra uma conversa nova. Se a versão publicada for igual à instalada, o conhecimento novo ainda não foi publicado.

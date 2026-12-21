@@ -1,5 +1,8 @@
 # Histórico de versões do plugin
 
+## 0.4.1 — 2026-12-21
+- Troubleshooting: por que o Copilot não mostra procedimento novo (atualização só com versão nova)
+
 ## 0.4.0 — 21/12/2026
 - Novos comandos `/dinamize-copilot:status` (versão instalada e verificação da versão publicada) e `/dinamize-copilot:atualizar` (procedimento de atualização por ambiente).
 - Índice de conhecimento (`knowledge/index.json`) para consulta seletiva da base.
