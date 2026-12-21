@@ -29,6 +29,13 @@ Sites de teste usados: outro-site-de-teste.exemplo e **um site de teste do próp
 - **Etapa 2 CONFIGURAÇÕES:** botão fechar (Sim), lembrar fechamento (Nunca) e URLs de exibição (opcional). Não mexa; clique em Salvar → "Pop-up salvo com sucesso".
 - **Conferir:** lista de pop-ups → expanda o domínio → linha com Situação **Inativo**.
 
+## 1A. Salvar um rascunho inativo a partir de modelo com formulário — adicionado em 21/12/2026 [VP]
+1. Canais > Pop-ups > "Novo pop up" > escolher o site. Na Estrutura, a **Situação vem "Ativo"**: troque para **Inativo** antes de tudo. O gatilho "O pop-up deve aparecer quando" é obrigatório (com "ficar alguns segundos na página" pede o tempo) e é regra de exibição: pergunte ao usuário.
+2. "Editar conteúdo da popup" > escolher um modelo. Texto digitado no editor entra no início do bloco: apague o texto antigo.
+3. "Concluir" com um modelo que tem formulário mostra "Erro ao concluir a edição da popup. Verifique as configurações do formulário". Clique em "Configurações de formulário": escolha a **lista de destino** (Seleção de Lista) e crie o formulário (título com prefixo de treinamento, campos, "Decisão para atualização de contato") > "Aplicar". Lista e decisão são regras: pergunte ao usuário.
+4. "Concluir" > "Próximo passo" (botão fechar, lembrar fechamento, regras de URL opcionais) > "Salvar" > "Pop-up salvo com sucesso!". Reabra a lista do site e confira a Situação "Inativo".
+- Não validado: o elemento **Roleta** do editor (esta rodada usou um modelo comum).
+
 ## 2. Levar um pop-up para outro site
 - Lista → Ação "Selecione" → **Duplicar** → abre a **Seleção de Site** → a cópia já é criada no site escolhido (`popup-edit?site=<id>&code=<n>`), com o mesmo conteúdo, situação e gatilho. Renomeie a cópia.
 - **Atenção:** a cópia **reaproveita o mesmo formulário** do original; não cria outro. Mudar título ou mensagem do formulário na cópia muda também no original, e um fluxo ligado a esse formulário dispara pelos dois pop-ups. Se precisar de formulários separados, remova o bloco Formulário da cópia e insira um novo.

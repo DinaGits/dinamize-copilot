@@ -24,3 +24,7 @@ Base: `https://panel.dinamize.com/` (SPA com hash `#!`). Observado em 10/12/2026
 - "Integrações" no menu abre página pública externa (dinamize.com.br/plataformas-integradas) em nova aba.
 - Menu Ajuda: Central de ajuda (help.dinamize.com), Tutoriais, Chamados.
 - Help oficial renderiza só no navegador; leitura por WebFetch devolve apenas a casca da página. A busca `help.dinamize.com/search?term=` redireciona para a home.
+
+## Módulo E-mail (rota `emkt`) — adicionado em 21/12/2026 [VP]
+- Ao escolher a conta, o painel pode abrir o módulo **E-mail** em `#!/emkt` (menu: Dashboard, Contatos, Envios, Relatórios, Configurações, Ajuda). Contatos fica em `#!/emkt/contact` com atalhos Busca de contatos, Importar contatos, Novo envio e Segmentações. As rotas `#!/mkt/...` desta página são do módulo **Marketing**; confirme o módulo ativo no seletor do topo do menu lateral antes de navegar.
+- No módulo Marketing, o menu Canais tem E-mail, SMS, WhatsApp, Web Push, Landing pages, Pop-ups, Formulários, Webhooks, Campanhas e Integrações; Contatos tem Listas, Importar, Segmentações, Matriz RFM, Conversões e Configurar score.

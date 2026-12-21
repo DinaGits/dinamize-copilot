@@ -1,5 +1,8 @@
 # Histórico de versões do plugin
 
+## 0.5.0 — 2026-12-21
+- Conhecimento e skills aprovados desde a versão anterior (commit 6e80b0780ebfdf28bab174700bcff10c4998271b)
+
 ## 0.4.1 — 2026-12-21
 - Troubleshooting: por que o Copilot não mostra procedimento novo (atualização só com versão nova)
 

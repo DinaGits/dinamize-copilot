@@ -1,6 +1,6 @@
 {
   "name": "dinamize-copilot",
-  "version": "0.4.1",
+  "version": "0.5.0",
   "description": "Dinamize Copilot: especialista sênior em Marketing, CRM e operação da Dinamize no Claude. Interpreta objetivos de negócio, escolhe o recurso certo da plataforma, opera a Dinamize Marketing pelo Claude in Chrome com aprovação antes de ações críticas e traz playbooks de ciclo de vida, diagnóstico de conta e análise de resultados.",
   "author": {
     "name": "Dinamize"

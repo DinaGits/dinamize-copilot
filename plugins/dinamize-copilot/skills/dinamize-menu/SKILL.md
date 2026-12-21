@@ -8,7 +8,7 @@ description: "Menu opcional de descoberta do Dinamize Copilot. Use somente quand
 O menu é só um recurso de **descoberta**. Nunca o exija: se o pedido já diz o que fazer, não mostre menu; siga `dinamize-copilot` e a skill especializada. Responda em português do Brasil, em tom direto e profissional.
 
 ## Versão
-- Versão instalada do plugin Dinamize Copilot: **0.4.1**.
+- Versão instalada do plugin Dinamize Copilot: **0.5.0**.
 
 ## Quando o usuário pede o menu
 Mostre o menu abaixo e aguarde a escolha (número ou descrição livre; pedido livre dispensa o menu).
