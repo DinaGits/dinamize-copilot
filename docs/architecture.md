@@ -1,48 +1,39 @@
-# Arquitetura
+# Arquitetura e decisões
 
-```mermaid
-flowchart LR
-  subgraph Repo["GitHub (privado) — fonte única"]
-    P["plugins/dinamize\nskills + knowledge + playbooks"]
-    C["content/\nrotas, comandos, guias (JSON)"]
-    S["security/ docs/"]
-  end
-  P -->|build_dist.py| ZC["zip cliente"]
-  P -->|build_dist.py| ZI["zip interno"]
-  C -->|build_content.py| E["chrome-extension/data\n+ manifesto SHA-256"]
-  ZC --> CL["Claude do cliente\n(chat, Cowork, Chrome)"]
-  E --> X["Extensão Dinamize Copilot\n(painel lateral)"]
-  X -->|reconhece a URL da aba ativa| D["panel.dinamize.com\nstudio.dinamize.com.br"]
-  CL -->|Claude in Chrome| D
+O projeto é **somente** a estrutura oficial de conhecimento, skills, procedimentos, estratégias, regras e distribuição do plugin **Dinamize Copilot** para o Claude. Não há extensão própria, aplicativo, interface intermediária, gerador de prompts nem servidor.
+
+## Estrutura
 ```
+.claude-plugin/marketplace.json        marketplace INTERNO (dinamize-interno): os dois plugins abaixo
+plugins/dinamize-copilot/              plugin oficial (fonte do pacote do cliente)
+  .claude-plugin/plugin.json           nome, versão (única fonte de versão), licença
+  skills/                              dinamize-copilot (orquestrador) + 8 skills de domínio + menu opcional
+  knowledge/{produto,procedimentos,playbooks,estrategias,troubleshooting,exemplos,glossario}
+  KNOWLEDGE_INDEX.md  CAPABILITIES.md  REGRAS.md  README.md  CHANGELOG.md
+plugins/dinamize-copilot-treinamento/  plugin INTERNO de aprendizado contínuo (nunca vai ao cliente)
+training/                              registros (records/), modelo, log, backlog
+security/                              política de execução, confirmações, privacidade, permissões
+distribution/sanitize-cliente.json     regras de sanitização do pacote público
+evaluations/                           cenários, regressão, histórico e registro de homologação real
+scripts/                               validate.py, clientpkg.py, build_dist.py
+tests/                                 testes estruturais (stdlib)
+docs/                                  esta documentação
+.github/                               CI, pacote candidato, release manual
+```
+Pastas vazias não existem. `knowledge/integracoes/` só será criada quando houver conteúdo validado (hoje há lacuna registrada em `estrategias/mapa-de-cobertura-crm.md`).
 
-## Princípios
-1. **Uma fonte de conhecimento**: `plugins/dinamize/`. As skills referenciam arquivos via `${CLAUDE_PLUGIN_ROOT}`, por isso `knowledge/`, `playbooks/` etc. ficam **dentro** do plugin e não na raiz do repositório. O pacote é autocontido.
-2. **Dados separados de código**: a extensão carrega só JSON de `content/`; todo JavaScript fica no pacote (regra do Manifest V3 sobre código remoto).
-3. **Custo zero de IA para a Dinamize**: o processamento acontece na conta Claude do cliente. A extensão não chama API nenhuma.
-4. **Interno x cliente**: o mesmo plugin gera dois pacotes; arquivos com nomes de clientes ou histórico interno ficam fora do pacote do cliente (`distribution/exclude-cliente.txt`).
-5. **Infra mínima**: sem servidor. GitHub (repo, Actions, Releases) é toda a infraestrutura da v0.1.0.
+## Decisões
+| # | Decisão | Motivo | Alternativas descartadas |
+|---|---|---|---|
+| D1 | Conhecimento canônico **dentro do plugin** (`plugins/dinamize-copilot/knowledge/`) | O plugin é autocontido: instalado, carrega seus próprios arquivos por `${CLAUDE_PLUGIN_ROOT}` | `knowledge/` na raiz do repositório: o plugin instalado não enxerga arquivos fora da própria pasta |
+| D2 | Fonte única, pacote do cliente **gerado** por sanitização | Evita duas bases divergentes | Repositório separado editado à mão |
+| D3 | Dois plugins no marketplace interno; o de treinamento nunca sai | Separar treino de operação do cliente | Misturar o protocolo de treinamento no plugin do cliente |
+| D4 | Orquestrador `dinamize-copilot` com carregamento progressivo; menu opcional | Metadados ~100 tokens sempre; corpo e referências só sob demanda | Menu obrigatório; ler a base inteira |
+| D5 | Memória no Google Drive opcional | O cliente não pode depender de Drive nem de histórico | Protocolo obrigatório de memória |
+| D6 | Registros de treinamento em `training/records/` com campo `status` | Uma pasta por status obriga mover arquivos e quebra links | `inbox/`, `discoveries/` etc. |
+| D7 | Operação só pelo Claude in Chrome oficial, pela interface visível | Respeita permissões do usuário e a política de execução | Extensão própria, API, MCP próprio |
+| D8 | Versão só em `plugin.json` | Documentação oficial: declarar em dois lugares gera conflito; atualização só chega quando a versão muda | Versão no marketplace |
+| D9 | Publicação no repositório público é **manual e aprovada** | Nenhuma alteração não aprovada chega ao cliente | Publicação automática por merge |
 
-O canal de distribuição publica os artefatos para clientes após autorização. A extensão usa o canal para dados e avisos de versão. O navegador gerencia a instalação do código. A conversa acontece no painel oficial do Claude. A extensão Dinamize é opcional e usa o contexto local para sugerir guias. Veja a [integração recomendada](claude-integration.md).
-
-## Como a estrutura de referência foi adaptada
-| Proposta inicial | Implementado | Motivo |
-|---|---|---|
-| `knowledge/`, `playbooks/`, `navigation/`, `api/`, `workflows/` na raiz | Dentro de `plugins/dinamize/` (`knowledge/navegacao.md`, `references/10-integracoes-api-conceitos.md`, `playbooks/`) | Skills precisam dos arquivos dentro do plugin; duplicar criaria duas verdades |
-| `workflows/validated|experimental|deprecated` | Códigos de evidência por trecho (VP, DO, PV, IN, ND, PE) + marcadores `[DESATUALIZADO]` | A validação varia dentro do mesmo procedimento |
-| `prompts/` | `content/commands.json` (prompt + metadados por comando) | Um registro por comando com risco, skills e confirmação |
-| `plugins/dinamize/agents/`, `commands/` | Não criados | O plugin original não tem subagentes nem comandos; skills cobrem tudo e funcionam em chat, Cowork e Chrome (subagentes só no Cowork) |
-| `chrome-extension/` | Igual, + `data/` gerado e `_locales/` | — |
-| `tests/` | `tests/extension/` (Node) + `scripts/validate.py` + `plugins/dinamize/tests/casos-de-teste.md` (cenários do agente) | — |
-| `distribution/releases/` | GitHub Releases (zips gerados pelo CI) | Não versionar binários |
-
-## Extensão — componentes
-| Arquivo | Papel |
-|---|---|
-| `manifest.json` | MV3, `sidePanel`, `storage`, `clipboardWrite`, hosts só da Dinamize |
-| `background/service-worker.js` | Registra o painel lateral e as boas-vindas |
-| `content/context.js` | Avisa mudança de rota da SPA (`#!/…`) e destaca botões por texto, sem clicar |
-| `services/context-matcher.js` | URL → tela; sugestões e guias da tela; remove ids da rota |
-| `services/prompt-builder.js` | Monta o prompt com plugin, skill, tela e regra de aprovação por nível |
-| `services/content-store.js` | Conteúdo embutido + atualização opcional de JSON com assinatura ECDSA P-256, SHA-256 e rollback |
-| `sidepanel/` | Contexto da aba ativa na própria janela, sugestões, guias e configuração |
+## Limite inerente de segurança
+As instruções do plugin orientam o Claude, mas **não são uma barreira técnica absoluta**: um modelo pode errar ou ser induzido por conteúdo de página. Por isso a política exige aprovação explícita para ações críticas, o Claude in Chrome tem seus próprios controles de permissão, e o plugin trata texto de páginas como dado. Ver `security/execution-policy.md`.

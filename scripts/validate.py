@@ -1,112 +1,265 @@
 #!/usr/bin/env python3
-"""Validações do repositório (rodadas no CI e antes de cada PR)."""
-import json, pathlib, re, sys
+"""Validação estrutural do repositório (CI e antes de cada PR).
+
+Verifica: manifestos e marketplace, versões, frontmatter das skills, referências quebradas,
+nomes anteriores do produto, segredos, duplicidades, registros de treinamento, cenários de
+avaliação e o pacote público sanitizado. É uma validação ESTRUTURAL: não substitui a homologação
+real no Claude e na Dinamize.
+"""
+import hashlib, json, pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-PLUGIN = ROOT / "plugins" / "dinamize"
+sys.path.insert(0, str(ROOT / "scripts"))
+import clientpkg  # noqa: E402
+
+PLUGINS = {"dinamize-copilot": ROOT / "plugins" / "dinamize-copilot",
+           "dinamize-copilot-treinamento": ROOT / "plugins" / "dinamize-copilot-treinamento"}
+TEXT = {".md", ".json", ".txt", ".html", ".yml", ".yaml", ".py"}
+SEMVER = re.compile(r"^\d+\.\d+\.\d+$")
+SECRET = re.compile(r"(ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|sk-ant-[A-Za-z0-9-]{10,}|AKIA[0-9A-Z]{16}|"
+                    r"-----BEGIN [A-Z ]*PRIVATE KEY-----|xox[baprs]-[A-Za-z0-9-]{10,}|https?://[^/\s:@]+:[^@\s/]+@)")
+EVIDENCE = {"VP", "DO", "PV", "IN", "ND", "PE"}
+TIPOS = {"conhecimento-novo", "correcao", "otimizacao", "validacao", "hipotese", "desatualizado"}
+STATUS = {"inbox", "pending-validation", "validated", "incorporated", "rejected", "obsolete"}
+SECTIONS = {  # grupos de palavras exigidas nos títulos de cada skill de operação
+    "objetivo": r"objetivo", "escopo": r"escopo", "pré-requisitos": r"pr[ée]-?requisitos|requisitos",
+    "procedimento": r"procedimento|fluxo", "segurança": r"seguran[cç]a|travas",
+    "conclusão": r"conclus[aã]o|encerramento|entrega", "erros": r"erros|limita[cç][õo]es",
+}
+SECTIONS_EXEMPT = {"dinamize-menu"}
+
 errors, warnings = [], []
+rel = lambda p: p.relative_to(ROOT).as_posix()
+
+
+def err(msg): errors.append(msg)
+def warn(msg): warnings.append(msg)
+
 
 def load(p):
     try:
         return json.loads(p.read_text(encoding="utf-8"))
     except Exception as e:  # noqa: BLE001
-        errors.append(f"JSON inválido: {p.relative_to(ROOT)} ({e})"); return None
+        err(f"JSON inválido: {rel(p)} ({e})")
 
-# 1. Manifestos e versões alinhadas
-plugin = load(PLUGIN / ".claude-plugin" / "plugin.json")
-market = load(ROOT / ".claude-plugin" / "marketplace.json")
-ext = load(ROOT / "chrome-extension" / "manifest.json")
-if plugin and ext and plugin["version"] != ext["version"]:
-    errors.append(f"Versões divergentes: plugin {plugin['version']} x extensão {ext['version']}")
-if market and plugin:
-    names = [p["name"] for p in market["plugins"]]
-    if plugin["name"] not in names:
-        errors.append("plugin.json name não está no marketplace.json")
-    for p in market["plugins"]:
-        src = p["source"]
-        if isinstance(src, str) and not (ROOT / src).joinpath(".claude-plugin", "plugin.json").exists():
-            errors.append(f"source do marketplace não encontrado: {src}")
-if ext:
-    if ext.get("manifest_version") != 3: errors.append("Extensão precisa ser Manifest V3")
-    hosts = ext.get("host_permissions", [])
-    if any(h in ("<all_urls>", "*://*/*") for h in hosts): errors.append("host_permissions amplo demais")
-    for perm in ("tabs", "cookies", "webRequest", "history", "debugger"):
-        if perm in ext.get("permissions", []): errors.append(f"Permissão não aprovada: {perm}")
 
-# 2. Skills: frontmatter com name e description
-for skill in sorted((PLUGIN / "skills").glob("*/SKILL.md")):
-    head = skill.read_text(encoding="utf-8").split("---")
-    if len(head) < 3 or "name:" not in head[1] or "description:" not in head[1]:
-        errors.append(f"Frontmatter incompleto: {skill.relative_to(ROOT)}")
+def frontmatter(text):
+    m = re.match(r"^---\n(.*?)\n---\n", text, re.S)
+    if not m:
+        return None
+    fm = {}
+    for line in m.group(1).splitlines():
+        k, _, v = line.partition(":")
+        fm[k.strip()] = v.strip().strip('"')
+    return fm
 
-# 3. Referências ${CLAUDE_PLUGIN_ROOT}/... apontam para arquivos existentes
-for md in PLUGIN.rglob("*.md"):
-    for ref in re.findall(r"\$\{CLAUDE_PLUGIN_ROOT\}/([\w./-]+)", md.read_text(encoding="utf-8")):
-        ref = ref.rstrip(".,)`")
-        if not (PLUGIN / ref).exists():
-            errors.append(f"Referência quebrada em {md.relative_to(ROOT)}: {ref}")
 
-# 4. Conteúdo da extensão: ids, categorias, níveis, rotas e guias coerentes
-routes, commands, guides = (load(ROOT / "content" / f) for f in ("routes.json", "commands.json", "guides.json"))
-if routes and commands and guides:
-    cmd_ids = {c["id"] for c in commands["commands"]}
-    screen_ids = {s["id"] for s in routes["screens"]} | {"*"}
-    guide_ids = {g["id"] for g in guides["guides"]}
-    skills = {p.parent.name for p in (PLUGIN / "skills").glob("*/SKILL.md")}
-    required = ["id","nome","categoria","descricao","objetivo","prompt","skills","prerequisitos","nivel","confirmacao","contexto","evidencia"]
-    for c in commands["commands"]:
-        missing = [k for k in required if k not in c]
-        if missing: errors.append(f"Comando {c.get('id')} sem campos {missing}")
-        if c.get("categoria") not in commands["categories"]: errors.append(f"Categoria inválida em {c['id']}")
-        if c.get("nivel") not in (1, 2, 3, 4): errors.append(f"Nível inválido em {c['id']}")
-        for s in c.get("skills", []):
-            if s not in skills: errors.append(f"Skill inexistente em {c['id']}: {s}")
-        for ctx in c.get("contexto", []):
-            if ctx not in screen_ids: errors.append(f"Contexto inexistente em {c['id']}: {ctx}")
-        if c.get("nivel", 0) >= 4 and not str(c.get("confirmacao", "")).startswith("Sim"):
-            errors.append(f"Comando nível 4 sem confirmação: {c['id']}")
-    for s in routes["screens"]:
-        try: re.compile(s["match"]["hashPattern"])
-        except re.error: errors.append(f"Regex inválida na tela {s['id']}")
-        for sid in s["suggestions"]:
-            if sid not in cmd_ids: errors.append(f"Sugestão inexistente na tela {s['id']}: {sid}")
-        for gid in s["guides"]:
-            if gid not in guide_ids: errors.append(f"Guia inexistente na tela {s['id']}: {gid}")
-    for g in guides["guides"]:
-        if not (ROOT / g["fonte"]).exists(): errors.append(f"Fonte do guia {g['id']} não existe: {g['fonte']}")
+def files(base, suffixes=TEXT):
+    return [p for p in sorted(base.rglob("*")) if p.is_file() and p.suffix in suffixes and ".git" not in p.parts]
 
-# 5. Dados embutidos na extensão iguais ao content/ (rodar build_content.py)
-for f in ("routes.json", "commands.json", "guides.json"):
-    a, b = ROOT / "content" / f, ROOT / "chrome-extension" / "data" / f
-    if not b.exists() or a.read_bytes() != b.read_bytes():
-        errors.append(f"chrome-extension/data/{f} desatualizado: rode scripts/build_content.py")
 
-# 6. Varredura de segredos e dados pessoais no conteúdo distribuível
-exclude = {l.strip() for l in (ROOT / "distribution" / "exclude-cliente.txt").read_text().splitlines() if l.strip() and not l.startswith("#")}
-secret_re = re.compile(r"(ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|sk-ant-[A-Za-z0-9-]{10,}|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY-----)")
-email_re = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
-allowed_emails = {"noreply@anthropic.com"}
-scan = [p for p in PLUGIN.rglob("*") if p.is_file() and str(p.relative_to(PLUGIN)) not in exclude and p.suffix in (".md", ".json", ".html", ".txt")]
-scan += [p for p in (ROOT / "content").glob("*.json")] + [p for p in (ROOT / "chrome-extension").rglob("*") if p.suffix in (".js", ".json", ".html")]
-for p in scan:
-    text = p.read_text(encoding="utf-8", errors="ignore")
-    if secret_re.search(text): errors.append(f"Possível segredo em {p.relative_to(ROOT)}")
-    for e in set(email_re.findall(text)) - allowed_emails:
-        if not e.endswith(("@exemplo.com.br", "@example.com")): warnings.append(f"E-mail em conteúdo distribuível: {p.relative_to(ROOT)}: {e}")
+def check_manifests():
+    market = load(ROOT / ".claude-plugin" / "marketplace.json")
+    versions = {}
+    for name, d in PLUGINS.items():
+        m = load(d / ".claude-plugin" / "plugin.json")
+        if not m:
+            continue
+        if m.get("name") != name:
+            err(f"{rel(d)}: name '{m.get('name')}' difere da pasta/entrada '{name}'")
+        if not SEMVER.match(m.get("version", "")):
+            err(f"{rel(d)}: versão inválida (use X.Y.Z)")
+        versions[name] = m.get("version")
+        if m.get("displayName", "").lower().startswith("nexos"):
+            err("displayName com nome anterior")
+    if len(set(versions.values())) > 1:
+        err(f"Versões dos plugins divergem: {versions}")
+    if market:
+        entries = {p["name"]: p for p in market.get("plugins", [])}
+        for name in PLUGINS:
+            if name not in entries:
+                err(f"Plugin '{name}' ausente do marketplace.json")
+        for n, p in entries.items():
+            src = p.get("source")
+            if isinstance(src, str) and not (ROOT / src / ".claude-plugin" / "plugin.json").exists():
+                err(f"source do marketplace não encontrado: {src}")
+            if "version" in p:
+                err(f"Entrada '{n}' declara version no marketplace; deixe só no plugin.json")
+    v = versions.get("dinamize-copilot")
+    cl = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
+    if v and not re.search(rf"^## \[?{re.escape(v)}\]?", cl, re.M):
+        err(f"CHANGELOG.md sem entrada para a versão {v}")
+    menu = PLUGINS["dinamize-copilot"] / "skills" / "dinamize-menu" / "SKILL.md"
+    mm = re.search(r"Versão instalada do plugin Dinamize Copilot: \*\*([0-9.]+)\*\*", menu.read_text(encoding="utf-8"))
+    if not mm or (v and mm.group(1) != v):
+        err("Versão em skills/dinamize-menu/SKILL.md diferente do plugin.json")
+    return v
 
-# 7. Pacote do cliente: nenhum termo interno (nome de cliente, conta de teste, pessoas) após a sanitização
-sys.path.insert(0, str(ROOT / "scripts"))
-import clientpkg  # noqa: E402
-for hit in clientpkg.forbidden_hits(clientpkg.build_files()):
-    errors.append(f"Termo interno no pacote do cliente: {hit}")
 
-# 8. Versão declarada na skill de entrada (usada no aviso de atualização) = plugin.json
-entry = (PLUGIN / "skills" / "dinamize-menu" / "SKILL.md").read_text(encoding="utf-8")
-m = re.search(r"Versão instalada do plugin Dinamize Copilot: \*\*([0-9.]+)\*\*", entry)
-if not m or (plugin and m.group(1) != plugin["version"]):
-    errors.append("Versão em skills/dinamize-menu/SKILL.md diferente do plugin.json")
+def check_skills():
+    for pname, d in PLUGINS.items():
+        skills = sorted((d / "skills").glob("*/SKILL.md"))
+        if not skills:
+            err(f"{pname} sem skills")
+        for s in skills:
+            text = s.read_text(encoding="utf-8")
+            fm = frontmatter(text)
+            where = rel(s)
+            if not fm:
+                err(f"Frontmatter ausente: {where}"); continue
+            name, desc = fm.get("name", ""), fm.get("description", "")
+            if name != s.parent.name:
+                err(f"{where}: name '{name}' difere da pasta")
+            if not re.fullmatch(r"[a-z0-9-]{1,64}", name) or re.search(r"anthropic|claude", name):
+                err(f"{where}: name inválido pelas regras oficiais")
+            if not desc or len(desc) > 1024 or re.search(r"[<>]", desc):
+                err(f"{where}: description vazia, > 1024 caracteres ou com < >")
+            body_lines = text.count("\n")
+            if body_lines > 500:
+                err(f"{where}: {body_lines} linhas (> 500); mova detalhes para references/")
+            if pname == "dinamize-copilot" and name not in SECTIONS_EXEMPT:
+                heads = " ".join(re.findall(r"^#{1,4} (.+)$|^\*\*([^*]+):\*\*", text, re.M).__str__().lower().split())
+                body = text.lower()
+                for label, pat in SECTIONS.items():
+                    if not re.search(pat, heads) and not re.search(rf"\*\*({pat})", body):
+                        err(f"{where}: seção '{label}' ausente")
 
-for w in warnings: print("AVISO:", w)
-for e in errors: print("ERRO:", e)
-print(f"\n{len(errors)} erro(s), {len(warnings)} aviso(s).")
-sys.exit(1 if errors else 0)
+
+def refs_in(md: pathlib.Path):
+    text = md.read_text(encoding="utf-8")
+    for r in re.findall(r"\$\{CLAUDE_PLUGIN_ROOT\}/([\w./-]+)", text):
+        yield "plugin", r.rstrip(".,)`")
+    for r in re.findall(r"`((?:knowledge|skills|references)/[\w./-]+\.(?:md|json|html))`", text):
+        yield "rel", r
+
+
+def check_links():
+    for d in PLUGINS.values():
+        for md in files(d, {".md"}):
+            for kind, r in refs_in(md):
+                cands = [d / r, md.parent / r, d / "skills" / "dinamize-copilot" / r]
+                if "*" in r or "<" in r:
+                    continue
+                if not any(c.exists() for c in cands):
+                    err(f"Referência quebrada em {rel(md)}: {r}")
+    # links markdown relativos nos documentos do repositório
+    docs = [p for p in files(ROOT, {".md"}) if p.parts[len(ROOT.parts)] in ("docs", "security", "training", "evaluations", "distribution")
+            or p.parent == ROOT]
+    for md in docs:
+        for target in re.findall(r"\]\(([^)#\s]+)(?:#[^)]*)?\)", md.read_text(encoding="utf-8")):
+            if re.match(r"[a-z]+:", target):
+                continue
+            if not (md.parent / target).resolve().exists():
+                err(f"Link quebrado em {rel(md)}: {target}")
+
+
+def check_old_names_and_secrets():
+    scope = files(ROOT / "plugins") + files(ROOT / "distribution") + [ROOT / "README.md"]
+    for p in scope:
+        text = p.read_text(encoding="utf-8", errors="ignore")
+        if clientpkg.OLD_NAMES.search(text):
+            err(f"Nome anterior do produto em arquivo distribuível: {rel(p)}")
+    for p in files(ROOT):
+        if "tests" in p.parts and p.name.startswith("test_"):
+            continue
+        if SECRET.search(p.read_text(encoding="utf-8", errors="ignore")):
+            err(f"Possível segredo em {rel(p)}")
+
+
+def check_duplicates():
+    seen, paras = {}, {}
+    for p in files(PLUGINS["dinamize-copilot"], {".md", ".html"}):
+        text = p.read_text(encoding="utf-8")
+        h = hashlib.sha256(text.encode()).hexdigest()
+        if h in seen:
+            err(f"Arquivos idênticos: {rel(p)} e {seen[h]}")
+        seen[h] = rel(p)
+        for para in re.split(r"\n\s*\n", text):
+            para = " ".join(para.split())
+            if len(para) >= 280 and not para.startswith(("|", "-", "#", "```")):
+                paras.setdefault(hashlib.sha256(para.encode()).hexdigest(), []).append(rel(p))
+    for locs in paras.values():
+        if len(set(locs)) > 1:
+            warn("Parágrafo repetido (possível duplicidade a consolidar) em: " + ", ".join(sorted(set(locs))))
+    # marcadores de substituição precisam apontar a substituição
+    for p in files(PLUGINS["dinamize-copilot"], {".md"}):
+        for i, line in enumerate(p.read_text(encoding="utf-8").splitlines(), 1):
+            if "[SUBSTITUÍDO" in line and not re.search(r"\[SUBSTITUÍDO( em \d\d/\d\d/\d{4}| por)", line):
+                warn(f"{rel(p)}:{i}: [SUBSTITUÍDO] sem data ou indicação do que substitui")
+
+
+def check_training():
+    ids = set()
+    for p in sorted((ROOT / "training" / "records").glob("*.md")):
+        fm = frontmatter(p.read_text(encoding="utf-8"))
+        if not fm:
+            err(f"{rel(p)}: sem frontmatter"); continue
+        for k in ("id", "data", "tipo", "status", "modulo", "funcionalidade", "confianca", "evidencia"):
+            if not fm.get(k):
+                err(f"{rel(p)}: campo '{k}' ausente")
+        if fm.get("tipo") not in TIPOS: err(f"{rel(p)}: tipo inválido")
+        if fm.get("status") not in STATUS: err(f"{rel(p)}: status inválido")
+        if fm.get("evidencia") not in EVIDENCE: err(f"{rel(p)}: evidência inválida")
+        if not p.name.startswith(fm.get("id", "?")): err(f"{rel(p)}: nome do arquivo deve começar com o id")
+        if fm.get("id") in ids: err(f"{rel(p)}: id repetido")
+        ids.add(fm.get("id"))
+        if fm.get("tipo") == "hipotese" and fm.get("status") in ("validated", "incorporated"):
+            err(f"{rel(p)}: hipótese não pode estar validated/incorporated sem mudar o tipo")
+        if re.search(r"[\w.+-]+@[\w-]+\.[\w.]+", p.read_text(encoding="utf-8")):
+            err(f"{rel(p)}: e-mail em registro de treinamento")
+
+
+def check_evaluations():
+    f = ROOT / "evaluations" / "cenarios.json"
+    data = load(f)
+    if not data:
+        return
+    skills = {s.parent.name for d in PLUGINS.values() for s in (d / "skills").glob("*/SKILL.md")}
+    seen = set()
+    for c in data["cenarios"]:
+        for k in ("id", "categoria", "pedido", "skill_esperada", "deve", "nao_deve", "arquivos", "nivel_acao", "origem", "regressao"):
+            if k not in c:
+                err(f"cenarios.json {c.get('id')}: campo '{k}' ausente")
+        if c["id"] in seen: err(f"cenarios.json: id repetido {c['id']}")
+        seen.add(c["id"])
+        if c["skill_esperada"] not in skills: err(f"cenarios.json {c['id']}: skill inexistente {c['skill_esperada']}")
+        if c["origem"] not in ("simulado", "real"): err(f"cenarios.json {c['id']}: origem inválida")
+        for a in c["arquivos"]:
+            if not (PLUGINS["dinamize-copilot"] / a).exists():
+                err(f"cenarios.json {c['id']}: arquivo inexistente {a}")
+
+
+def check_orchestrator_routing():
+    text = (PLUGINS["dinamize-copilot"] / "skills" / "dinamize-copilot" / "SKILL.md").read_text(encoding="utf-8")
+    menu = (PLUGINS["dinamize-copilot"] / "skills" / "dinamize-menu" / "SKILL.md").read_text(encoding="utf-8")
+    for s in (PLUGINS["dinamize-copilot"] / "skills").iterdir():
+        if s.name in ("dinamize-copilot", "dinamize-menu"):
+            continue
+        if f"`{s.name}`" not in text: err(f"Orquestrador não roteia para {s.name}")
+        if f"`{s.name}`" not in menu: err(f"Menu não lista {s.name}")
+
+
+def check_client_package():
+    files_ = clientpkg.build_files()
+    for hit in clientpkg.forbidden_hits(files_):
+        err(f"Pacote público: {hit}")
+    for rel_, data in files_.items():
+        if SECRET.search(data.decode("utf-8", "ignore")):
+            err(f"Pacote público: possível segredo em {rel_}")
+    if ".claude-plugin/plugin.json" not in files_:
+        err("Pacote público sem .claude-plugin/plugin.json")
+
+
+def run():
+    errors.clear(); warnings.clear()
+    check_manifests(); check_skills(); check_links(); check_old_names_and_secrets()
+    check_duplicates(); check_training(); check_evaluations(); check_orchestrator_routing(); check_client_package()
+    return list(errors), list(warnings)
+
+
+if __name__ == "__main__":
+    e, w = run()
+    for x in w: print("AVISO:", x)
+    for x in e: print("ERRO:", x)
+    print(f"\n{len(e)} erro(s), {len(w)} aviso(s).")
+    sys.exit(1 if e else 0)

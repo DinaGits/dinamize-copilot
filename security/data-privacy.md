@@ -9,11 +9,8 @@
 
 ## No repositório
 - Proibido versionar: credenciais, tokens, cookies, chaves, exportações de contatos, prints com dados pessoais.
-- Nomes de clientes e contas de teste só aparecem em arquivos internos listados em `distribution/exclude-cliente.txt`, que ficam fora do pacote do cliente.
-- Antes de cada release, `scripts/validate.py` procura padrões de e-mail, tokens e chaves no conteúdo distribuível.
+- Nomes de clientes e contas de teste só em arquivos internos; todo termo interno novo entra em `distribution/sanitize-cliente.json`, e o pipeline falha se algum chegar ao pacote do cliente.
+- Registros de treinamento: sem transcrições, dados pessoais, credenciais ou dados confidenciais de clientes.
 
-## Na extensão
-- Permissões de host restritas a `panel.dinamize.com` e `studio.dinamize.com.br`.
-- A extensão lê apenas URL e título da aba e textos de botões visíveis quando o usuário pede destaque; não lê dados de contatos, não envia nada para servidores e não guarda dados pessoais.
-- Prompts copiados contêm só a tela, o módulo e o pedido. O usuário vê o texto antes de copiar.
-- Armazenamento local: preferências e cache de conteúdo público (sem dados pessoais).
+## No plugin
+Sem coleta de dados, sem telemetria e sem escrita remota. O uso de IA ocorre na conta Claude do cliente, que responde por suas configurações de privacidade.

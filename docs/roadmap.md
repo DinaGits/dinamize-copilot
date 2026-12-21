@@ -1,26 +1,11 @@
 # Roadmap
 
-A preparação comercial, a evidência atual e as próximas aprovações estão no [estado técnico](project-status.md).
+## 0.3.0 — Reestruturação (21/12/2026, esta entrega)
+Somente plugin; extensão removida; base modular; aprendizado contínuo; pacote público reprodutível e sanitizado.
 
-## v0.1.0 — 10/12/2026 (esta versão)
-Repositório, plugin distribuível, marketplace, políticas, extensão MV3 com guia contextual e biblioteca de comandos, CI/release.
-
-## v0.2.0 — Pronto para cliente (11/12/2026)
-- [FEITO] Pacote do cliente sanitizado, memória no Drive opcional, persona interna removida no pacote.
-- [FEITO] Canal público assinado, atualização de conteúdo, aviso de plugin, rollback, página de instalação e boas-vindas.
-- [FEITO] "Abrir no Claude" com pedido preenchido.
-- [PENDENTE] itens abaixo marcados sem [FEITO].
-
-- Revisão editorial das skills para o cliente final (tirar persona interna, tornar a memória no Drive opcional e explicada).
-- Piloto com 1–3 clientes; homologação dos comandos nível 4.
-- Mapear editor de pop-ups (rota e botões) e seletores estáveis para destaque.
-- Publicar a extensão na Chrome Web Store (com autorização) e política de privacidade.
-
-## v0.3.0 — Conteúdo vivo
-- [FEITO na v0.2.0, aguarda autorização para publicar] Host público para conteúdo do cliente; atualização remota (JSON + SHA-256 + assinatura).
-- Alertas de configuração por tela (ex.: fluxo salvo sem pausar, LP sem data de término) baseados em leitura de estado visível.
-
-## v0.4.0+ — Expansão
-- Dinamize Atendo e CRM de Vendas (treinamento dedicado).
-- Conector MCP oficial da Dinamize, se a Dinamize disponibilizar API pública com OAuth (substituiria parte da operação por navegador).
-- Métricas de uso anônimas e opt-in.
+## Próximos passos (dependem de aprovação do dono)
+1. Decidir a visibilidade de `DinaGits/dinamize-copilot` e criar `dinamize-copilot-dist`.
+2. Localizar o pacote 0.3.11 e comparar (REG-2026-0001).
+3. Homologar o candidato em conta de teste real e depois com 1–3 clientes.
+4. Cobrir lacunas: empresas de serviços, Service, Atendo, CRM de Vendas, integrações (Shopify/Make/n8n), pop-up Roleta.
+5. Revisão jurídica da licença e da privacidade (LGPD).

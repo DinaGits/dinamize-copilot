@@ -1,8 +1,9 @@
-# Dinamize Copilot
+# AGENTS.md (Codex)
 
-- Retome pelo [estado técnico](docs/project-status.md). Consulte README, CLAUDE, arquitetura, relatório de testes e roadmap antes de ampliar a leitura.
-- Para mudanças só na extensão, leia os arquivos envolvidos em chrome-extension/, content/, scripts/ e tests/. Use CLAUDE.md e o índice de conhecimento quando alterar o plugin ou treinar a operação.
-- Preserve o conhecimento e as funcionalidades. Edite os JSON de origem em content/ e regenere os dados da extensão com python3 scripts/build_content.py.
-- Rode python3 scripts/validate.py e npm test. Use o E2E ao mudar jornada, contexto ou canal. Registre resultados reproduzíveis no estado técnico.
-- Trabalhe em branch própria. Use apenas dados fictícios nos testes. Mantenha credenciais, chaves privadas e dados de clientes fora do Git.
-- Treinamento, validação das skills e homologação autenticada ficam com Claude in Chrome. Publicação externa e merge exigem aprovação.
+Repositório do **plugin Dinamize Copilot para o Claude**: conhecimento, skills, procedimentos, regras e distribuição. Não há extensão, app ou servidor.
+
+- Arquitetura: `docs/architecture.md`. Conhecimento: `plugins/dinamize-copilot/` (comece por `KNOWLEDGE_INDEX.md`).
+- Não apague conhecimento; marque `[SUBSTITUÍDO por …]`/`[DESATUALIZADO em …]`. Fato novo leva evidência e data.
+- Nunca registre credenciais, tokens, e-mails ou dados de contatos. Nome oficial: "Dinamize Copilot" (nenhum nome anterior).
+- Antes de concluir: `python3 scripts/validate.py` e `python3 -m unittest discover -s tests`.
+- Não publique, não faça merge e não torne repositórios públicos sem aprovação do mantenedor.

@@ -1,19 +1,13 @@
 # Permissões
 
 ## Do agente (Claude)
-O agente opera com as permissões do **usuário logado** na Dinamize. Ele não amplia permissões, não cria usuários e não altera perfis de acesso. Se faltar permissão, explica o bloqueio e indica quem pode resolver (admin da conta ou CS Dinamize).
+Opera com as permissões do **usuário logado** na Dinamize, pelo Claude in Chrome oficial. Não amplia permissões, não cria usuários e não altera perfis. Sem permissão, explica o bloqueio e indica o administrador da conta ou o suporte Dinamize. Não usa credenciais internas.
 
-## Da extensão Dinamize Copilot (Manifest V3)
-| Permissão | Por quê |
-|---|---|
-| `sidePanel` | Painel lateral nativo |
-| `storage` | Preferências e cache do conteúdo |
-| `clipboardWrite` | Copiar o prompt preparado quando o usuário clica |
-| `host_permissions`: `https://panel.dinamize.com/*`, `https://studio.dinamize.com.br/*` | Identificar a tela atual e destacar elementos apenas nesses domínios |
-
-Não solicitadas: `tabs` (todas as abas), `<all_urls>`, `cookies`, `webRequest`, `history`, `scripting` com código remoto. Qualquer permissão nova exige revisão de segurança no PR.
+## Do plugin
+Somente skills e documentos (sem hooks, agentes, MCP ou executáveis). Não escreve em repositório, não envia dados a servidores, não exige Google Drive.
 
 ## Do repositório
-- Repositório privado. Mantenedor: Vinicius Alves (CS/Onboarding). Proteção de branch `main` recomendada: PR obrigatório e CI verde.
-- Clientes não recebem acesso ao repositório; recebem pacotes de release (zip do plugin e da extensão).
-- O app GitHub do Claude só deve ter acesso aos repositórios necessários.
+- Fonte de verdade com PR obrigatório e CI verde; só o mantenedor faz merge e publica. Recomendado: proteção da `main`, aprovador obrigatório no ambiente `publicacao`.
+- Visibilidade atual: público (ver `docs/project-status.md`). Nunca registrar credenciais, contatos, clientes reais.
+- Clientes recebem o pacote sanitizado, nunca acesso ao repositório-fonte.
+- O app GitHub do Claude só deve ter acesso aos repositórios necessários. A chave privada de assinatura do canal antigo não existe mais.

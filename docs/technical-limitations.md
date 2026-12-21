@@ -1,30 +1,20 @@
-# Limitações técnicas e alternativas adotadas (10/12/2026)
+# Limitações técnicas (atualizado em 21/12/2026)
 
-| # | Limitação | Alternativa implementada | O que destrava |
+| # | Limitação | Situação | Alternativa / o que destrava |
 |---|---|---|---|
-| T1 | Fluxo nativo no Claude | O piloto usa Cowork no Chrome ou Cowork com Claude in Chrome conectado. Veja [integração](claude-integration.md). |
-| T2 | A assinatura do Claude não é credencial de API | A extensão não chama IA; o cliente usa a própria conta | — |
-| T3 | Repositório privado não pode servir conteúdo à extensão sem token, e token não pode ir na extensão | Conteúdo embutido em cada versão da extensão; mecanismo de atualização remota (só JSON + SHA-256) pronto e desativado (`data/content-config.json`) | Aprovar um host público só com conteúdo do cliente (ex.: GitHub Pages de um repo público `dinamize-copilot-content`, ou CDN da Dinamize) e adicioná-lo em `host_permissions` |
-| T4 | Extensão não publicada na Chrome Web Store | Instalação "Carregar sem compactação" a partir do zip | Conta de desenvolvedor Chrome Web Store da Dinamize, política de privacidade pública e autorização para publicar |
-| T5 | Não há seletores CSS validados da Dinamize | Destaque por texto do botão (ex.: "Pausar automação"), marcado como experimental quando `PE` | Mapear seletores estáveis em sessão guiada |
-| T6 | Rota do editor de pop-ups, Dinamize Atendo e CRM de Vendas não estão mapeados | Comando "Dúvida sobre o Atendo" responde com documentação oficial e sinaliza `PE`; pop-up cai na tela genérica | Sessões de treinamento dedicadas |
-| T7 | Plugin escrito para o time interno de CS (persona do mantenedor na skill de pop-up, memória no Google Drive `AGENTE_DINAMIZE`) | Pacote do cliente funciona sem o Drive (as skills já preveem isso); arquivos internos fora do pacote | Revisão editorial das skills para o cliente final (planejada para v0.2.0) |
-| T8 | Operação não homologada em conta real de cliente | Tudo validado só em conta de teste; níveis de evidência explícitos | Piloto com 1–3 clientes |
-| T9 | Conta GitHub sem organização | Repositório em `DinaGits` (privado) | Transferir para a organização Dinamize quando existir |
-| T10 | Envio de arquivos ao GitHub exige o GitHub conectado ao Claude (o painel do Chrome não envia arquivos gerados) | Commits feitos via git após a conexão | — |
-| T11 | Disponibilidade de plugins no plano Free não confirmada | Documentado como indisponível | Confirmar em support.claude.com |
-| T12 | A extensão não foi testada dentro do painel real da Dinamize com tráfego de cliente | Testes automáticos de rotas, prompts e manifesto; teste de carregamento em Chromium | Teste manual no painel (checklist em `maintenance.md`) |
+| T1 | A assinatura do Claude não é credencial de API | Vigente | O cliente usa a própria conta; não há backend |
+| T5 | Seletores CSS estáveis da Dinamize não mapeados | Vigente | O Claude opera pelo texto visível; mapear em treinamento |
+| T6 | Atendo, CRM de Vendas e Service não mapeados; pop-up Roleta sem procedimento validado | Vigente | Sessões de treino dedicadas |
+| T7 | Plugin nasceu para o CS interno | Resolvido em 0.3.0 | Memória Drive opcional; persona removida; pacote sanitizado |
+| T8 | Nada homologado em conta real de cliente | Vigente | Piloto com 1–3 clientes |
+| T9 | Conta GitHub pessoal, sem organização | Vigente | Transferir para organização Dinamize |
+| T11 | Plano Free | Atualizado | Plugins exigem plano pago (documentação oficial) |
+| T13 | Plugin por ZIP não se atualiza sozinho; atualização só quando a versão sobe | Vigente | Marketplace + "Verificar atualizações"; ver `docs/atualizacao-cliente.md` |
+| T14 | "Plugins não funcionam no Chat" | **[DESATUALIZADO em 21/12/2026]** A documentação atual diz que skills carregam no Chat, Cowork e Claude Code | Confirmar em piloto (REG-2026-0002) |
+| T15 | Telas reais da Dinamize nem sempre percorridas (login de teste) | Vigente | Sessão de treino logada |
+| T17 | Repositório-fonte público, não privado como o desenho previa | **Novo** | Decisão do dono; privado não apaga o histórico |
+| T18 | Sincronização de organização exige repositório privado | **Novo** (DO) | Manual para repositório público |
+| T19 | Pacote original 0.3.11 ausente do repositório | **Novo** | REG-2026-0001; localizar e comparar |
+| T20 | Instruções do plugin não são barreira técnica absoluta | **Novo** | Aprovação explícita + controles do Claude in Chrome |
 
-## Situação na etapa 2 (11/12/2026)
-
-| # | Situação | Detalhe |
-|---|---|---|
-| T1 | Fluxo nativo no Claude | O piloto usa Cowork no Chrome ou Cowork com Claude in Chrome conectado. Veja [integração](claude-integration.md). |
-| T3 | [SUBSTITUÍDO por `docs/distribution.md`] | Canal público assinado (`dinamize-copilot-dist` + GitHub Pages). Não precisa de `host_permissions`: GitHub Pages responde com CORS aberto. Assinatura ECDSA além do SHA-256. Ativo quando o repositório público for criado (depende de autorização). |
-| T4 | Pendente de autorização | Chrome Web Store: US$ 5 únicos; publicar como "não listado". Política de privacidade: usar a seção de privacidade da página de instalação. |
-| T7 | Resolvido no pacote do cliente | `distribution/sanitize-cliente.json` + overlay de memória opcional. Repositório e pacote interno intactos. |
-| T11 | [ATUALIZADO] | Plugins e Claude in Chrome exigem plano pago (documentação oficial). |
-| T13 | Novo | Plugins instalados por zip não se atualizam sozinhos; os do marketplace exigem clicar em Atualizar. Mitigação: aviso na extensão + "Versão mínima do plugin" em cada pedido, checada pela skill de entrada. |
-| T14 | Novo | Segundo a documentação do Cowork, plugins não são usados no Chat do claude.ai. No painel do Claude in Chrome as skills do plugin aparecem (verificado em 11/12/2026). Confirmar no piloto com conta de cliente. |
-| T15 | Novo | Telas reais da Dinamize não foram percorridas pela extensão nesta etapa porque o navegador não estava logado na conta de teste (a senha só pode ser digitada pelo usuário). Rotas testadas com páginas simuladas. |
-| T16 | Novo | A chave privada do canal é um segredo crítico. Rotação exige nova versão da extensão. |
+**Obsoletos (extensão removida em 0.3.0):** T2–T4, T10, T12, T16 (canal assinado, Chrome Web Store, conteúdo da extensão, chave do canal). Preservados no histórico do Git.

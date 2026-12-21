@@ -1,8 +1,24 @@
 # CHANGELOG — repositório dinamize-copilot
 
-Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). O histórico detalhado do conhecimento do plugin está em `plugins/dinamize/CHANGELOG.md` e `plugins/dinamize/TRAINING_LOG.md`.
+Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). O histórico detalhado do conhecimento do plugin está em `training/CHANGELOG-legado-plugin.md` e `plugins/dinamize/TRAINING_LOG.md`.
 
-## [Não lançado]
+## [0.3.0] — 2026-12-21
+Reestruturação definitiva: o projeto passa a ser **somente** a estrutura oficial de conhecimento, skills, procedimentos, estratégias, regras e distribuição do plugin Dinamize Copilot para o Claude.
+### Adicionado
+- Plugin `dinamize-copilot` 0.3.0 (nome e identidade únicos) e plugin interno `dinamize-copilot-treinamento` com o protocolo de aprendizado contínuo (`training/`, `docs/continuous-learning.md`, prompt mestre).
+- Skill `dinamize-landing-pages`; `dinamize-automacoes-captacao` passou a `dinamize-automacoes`.
+- Conhecimento migrado da extensão: `mapa-de-telas.md` (26 telas), `guias-rapidos.md` (10 guias) e `biblioteca-de-pedidos.md` (25 pedidos), mais `mapa-de-cobertura-crm.md`.
+- Pipeline: `scripts/validate.py`, `scripts/build_dist.py` (pacote público sanitizado, reprodutível, com checksums e origem no commit), testes estruturais, cenários de avaliação e regressão (`evaluations/`), workflows de CI, pacote candidato (artefato do Actions) e release manual com publicação protegida.
+- Documentação: arquitetura, distribuição, compatibilidade, estado do projeto, instalação/atualização para clientes, relatório de migração.
+### Alterado
+- Orquestrador `dinamize-copilot` reescrito (sem menu obrigatório, carregamento progressivo). `dinamize-menu` virou descoberta opcional.
+- Memória no Google Drive passou a ser opcional.
+- Base reorganizada em `knowledge/{produto,procedimentos,playbooks,estrategias,troubleshooting,exemplos,glossario}`; `plugins/dinamize/` passou a `plugins/dinamize-copilot/`.
+- Nome anterior do produto removido de todos os pacotes comerciais.
+### Removido
+- Extensão própria do Chrome (código, testes, empacotamento, canal assinado, página de instalação e documentação da Chrome Web Store). O conhecimento operacional foi migrado antes; o histórico do Git e as releases anteriores foram preservados. Ver `docs/migration-report.md`.
+
+## [Preparação comercial da extensão — PR #2, não lançada]
 
 - Conversa e execução no painel Cowork do Claude in Chrome. A extensão Dinamize atua como guia contextual e deixa de copiar pedidos ou inseri-los em URLs. Marca e comando Copilot padronizados.
 - Contexto isolado por janela, com atualização ao navegar e trocar de aba. Candidatos: extensão e conteúdo 0.2.1, plugin cliente 0.2.2.

@@ -1,61 +1,62 @@
 name: Release
+# Etapa 1: rascunho de release (zips + checksums). Etapa 2: publicação no repositório público, SOMENTE
+# com aprovação no ambiente "publicacao". Nada é publicado automaticamente por merge.
 on:
   workflow_dispatch:
     inputs:
-      version:
-        description: 'Versão (ex.: v0.1.0). O tag é criado quando o rascunho for publicado.'
-        required: true
+      publicar:
+        description: "Publicar no repositório público de distribuição (exige aprovação do ambiente)"
+        type: boolean
+        default: false
 permissions:
-  contents: read
-concurrency:
-  group: release-${{ inputs.version }}
-  cancel-in-progress: false
+  contents: write
 jobs:
-  release:
-    if: github.ref == 'refs/heads/main'
-    permissions:
-      contents: write
+  empacotar:
     runs-on: ubuntu-latest
+    outputs:
+      versao: ${{ steps.v.outputs.versao }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        with: { python-version: '3.12' }
-      - uses: actions/setup-node@v4
-        with: { node-version: '22' }
-      - name: Conferir versão
-        env:
-          VERSION: ${{ inputs.version }}
-        run: |
-          python3 - <<'PY_VERSION'
-          import json, os, re
-          with open("chrome-extension/manifest.json") as f:
-              expected = "v" + json.load(f)["version"]
-          version = os.environ["VERSION"]
-          if not re.fullmatch(r"v[0-9]+\.[0-9]+\.[0-9]+", version) or version != expected:
-              raise SystemExit(f"Informe a versão do manifesto: {expected}")
-          PY_VERSION
-      - run: python3 scripts/validate.py && npm test
+        with:
+          python-version: "3.12"
+      - run: python3 scripts/validate.py
+      - run: python3 -m unittest discover -s tests
       - run: python3 scripts/build_dist.py
-      - name: Canal público assinado (só se o segredo DZ_CHANNEL_SIGNING_KEY existir)
-        env:
-          DZ_CHANNEL_SIGNING_KEY: ${{ secrets.DZ_CHANNEL_SIGNING_KEY }}
-        run: |
-          if [ -n "$DZ_CHANNEL_SIGNING_KEY" ]; then
-            pip install --quiet cryptography
-            python3 scripts/build_channel.py --out canal
-            (cd canal && zip -qr ../dist/dinamize-copilot-canal.zip . -x '.git/*')
-            (cd dist && sha256sum dinamize-copilot-canal.zip >> SHA256SUMS.txt)
-          else
-            echo "Segredo DZ_CHANNEL_SIGNING_KEY ausente: canal não gerado (publique com build_channel.py localmente)."
-          fi
-      - name: Criar Release (rascunho)
+      - id: v
+        run: echo "versao=$(python3 -c "import json;print(json.load(open('plugins/dinamize-copilot/.claude-plugin/plugin.json'))['version'])")" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - name: Release em rascunho
         env:
           GH_TOKEN: ${{ github.token }}
-          VERSION: ${{ inputs.version }}
         run: |
-          if gh release view --json tagName --jq .tagName -- "$VERSION" >/dev/null 2>&1; then
-            echo "Já existe uma release para essa versão. Revise o rascunho ou a release existente."
-            exit 1
-          fi
-          gh release create "$VERSION" dist/*.zip dist/SHA256SUMS.txt \
-            --draft --target "$GITHUB_SHA" --title "Dinamize Copilot $VERSION" --notes-file CHANGELOG.md
+          V=${{ steps.v.outputs.versao }}
+          gh release create "v$V" dist/*.zip dist/SHA256SUMS.txt dist/MANIFEST.json --draft --title "Dinamize Copilot $V" --notes "Rascunho gerado do commit ${{ github.sha }}. Ver CHANGELOG.md."
+  publicar:
+    if: ${{ inputs.publicar }}
+    needs: empacotar
+    runs-on: ubuntu-latest
+    environment: publicacao   # configurar aprovadores obrigatórios no GitHub
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+      - name: Publicar no repositório público
+        env:
+          DIST_TOKEN: ${{ secrets.DIST_REPO_TOKEN }}   # token com escrita SOMENTE em dinamize-copilot-dist; existe apenas neste ambiente
+        run: |
+          AUTH="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$DIST_TOKEN" | base64 -w0)"
+          git -c "http.extraheader=$AUTH" clone https://github.com/DinaGits/dinamize-copilot-dist.git distrepo
+          find distrepo -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -r dist/marketplace-publico/. distrepo/
+          cp dist/SHA256SUMS.txt dist/MANIFEST.json distrepo/
+          cd distrepo
+          git config user.name "dinamize-release"; git config user.email "release@users.noreply.github.com"
+          git add -A
+          git commit -m "Dinamize Copilot ${{ needs.empacotar.outputs.versao }} (origem ${{ github.sha }})"
+          git tag "v${{ needs.empacotar.outputs.versao }}"
+          git -c "http.extraheader=$AUTH" push origin HEAD --tags

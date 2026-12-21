@@ -1,17 +1,13 @@
-## O que mudou
-<!-- conhecimento, skill, extensão, docs -->
+## O que muda
+<!-- resumo e arquivos principais -->
 
-## Evidência
-- [ ] VP (testado na prática — onde/quando)
-- [ ] DO (documentação oficial — link)
-- [ ] PV / IN / PE (explique o que falta)
+## Tipo
+- [ ] conhecimento (novo / correção / otimização / validação / hipótese / desatualizado)  - [ ] skill  - [ ] pipeline  - [ ] documentação
 
-## Risco e impacto no cliente
-- Nível de ação afetado (1–4):
-- Muda comportamento de skill distribuída? [ ] sim [ ] não
+## Evidência (VP / DO / PV / IN / ND / PE) e registro em `training/records/`
 
-## Checklist
-- [ ] Nada foi apagado (conteúdo superado marcado `[DESATUALIZADO]`/`[SUBSTITUÍDO]`)
-- [ ] Sem credenciais, tokens ou dados pessoais
-- [ ] `python3 scripts/validate.py` e `npm test` passando
-- [ ] `CHANGELOG.md` atualizado
+## Segurança
+- [ ] Sem dados pessoais, credenciais ou clientes reais  - [ ] Nenhuma aprovação enfraquecida  - [ ] Termos internos novos em `distribution/sanitize-cliente.json`
+
+## Testes
+- [ ] `python3 scripts/validate.py`  - [ ] `python3 -m unittest discover -s tests`  - [ ] Versão e CHANGELOG atualizados (se release)

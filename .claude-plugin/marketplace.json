@@ -1,8 +1,7 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
-  "name": "dinamize",
-  "description": "Plugins oficiais da Dinamize para o Claude: copiloto de Marketing e CRM para a plataforma Dinamize.",
-  "version": "0.2.1",
+  "name": "dinamize-interno",
+  "description": "Marketplace INTERNO da Dinamize (repositório privado): plugin Dinamize Copilot completo e o plugin de treinamento. Não distribuir a clientes; o marketplace de clientes é gerado a partir deste repositório (ver docs/distribution.md).",
   "owner": {
     "name": "Dinamize",
     "url": "https://www.dinamize.com.br"
@@ -10,16 +9,17 @@
   "plugins": [
     {
       "name": "dinamize-copilot",
-      "source": "./plugins/dinamize",
-      "displayName": "Dinamize Copilot — Interno",
-      "description": "Edição interna para Customer Success da Dinamize: opera a Dinamize Marketing pelo Claude in Chrome, com base de conhecimento, playbooks de ciclo de vida e diagnóstico de conta.",
+      "source": "./plugins/dinamize-copilot",
+      "description": "Dinamize Copilot: especialista sênior em Marketing, CRM e operação da Dinamize no Claude (versão completa, sem sanitização).",
       "category": "productivity",
-      "tags": [
-        "dinamize",
-        "crm",
-        "marketing",
-        "e-commerce"
-      ]
+      "tags": ["dinamize", "crm", "marketing", "e-commerce"]
+    },
+    {
+      "name": "dinamize-copilot-treinamento",
+      "source": "./plugins/dinamize-copilot-treinamento",
+      "description": "Uso interno: protocolo de aprendizado contínuo do Dinamize Copilot (registro estruturado e PR).",
+      "category": "productivity",
+      "tags": ["dinamize", "treinamento", "interno"]
     }
   ]
 }

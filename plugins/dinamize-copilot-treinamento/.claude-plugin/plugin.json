@@ -1,0 +1,12 @@
+{
+  "name": "dinamize-copilot-treinamento",
+  "version": "0.3.0",
+  "description": "Uso interno da Dinamize. Protocolo de aprendizado contínuo do Dinamize Copilot: identifica, classifica e registra o que o uso real da plataforma ensinou e propõe a atualização da base por branch e pull request. Não distribuir a clientes.",
+  "author": {
+    "name": "Dinamize"
+  },
+  "keywords": ["dinamize", "treinamento", "interno"],
+  "displayName": "Dinamize Copilot — Treinamento (interno)",
+  "license": "LicenseRef-Dinamize-Proprietary",
+  "homepage": "https://www.dinamize.com.br"
+}
