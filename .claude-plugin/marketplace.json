@@ -1,0 +1,16 @@
+{
+  "name": "dinamize",
+  "owner": {
+    "name": "Dinamize"
+  },
+  "metadata": {
+    "description": "Plugins oficiais da Dinamize para o Claude."
+  },
+  "plugins": [
+    {
+      "name": "dinamize-copilot",
+      "source": "./plugins/dinamize-copilot",
+      "description": "Especialista em Dinamize Marketing e CRM para o Claude."
+    }
+  ]
+}
